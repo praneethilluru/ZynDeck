@@ -199,15 +199,15 @@ void GuiRuntime::PollIdJoin(const std::shared_ptr<RemoteSession>& props) {
     case MiniRtcJoinProgressSubmitted:
     case MiniRtcJoinProgressReceived:
       return;
-    case MiniRtcJoinProgressLoginTimeout: props->join_error_ = "连接信令服务器超时，请检查网络后重试。"; break;
-    case MiniRtcJoinProgressResponseTimeout: props->join_error_ = "等待连接应答超时，请重试。"; break;
-    case MiniRtcJoinProgressReceivedTimeout: props->join_error_ = "对端已收到请求，但未能开始连接，请重试。"; break;
-    case MiniRtcJoinProgressCertificateError: props->join_error_ = "服务器 TLS 证书校验失败"; break;
-    case MiniRtcJoinProgressSignalInterrupted: props->join_error_ = "信令连接失败"; break;
-    case MiniRtcJoinProgressSendFailed: props->join_error_ = "连接请求发送失败，请重试。"; break;
-    case MiniRtcJoinProgressRemoteLeft: props->join_error_ = "设备离线"; break;
+    case MiniRtcJoinProgressLoginTimeout: props->join_error_ = "Signaling connection timed out. Check your network and try again."; break;
+    case MiniRtcJoinProgressResponseTimeout: props->join_error_ = "Connection response timed out. Try again."; break;
+    case MiniRtcJoinProgressReceivedTimeout: props->join_error_ = "Peer received the request, but failed to start the connection. Try again."; break;
+    case MiniRtcJoinProgressCertificateError: props->join_error_ = "Server TLS certificate verification failed"; break;
+    case MiniRtcJoinProgressSignalInterrupted: props->join_error_ = "Signaling connection failed"; break;
+    case MiniRtcJoinProgressSendFailed: props->join_error_ = "Failed to send connection request. Try again."; break;
+    case MiniRtcJoinProgressRemoteLeft: props->join_error_ = "Device is offline"; break;
     case MiniRtcJoinProgressInvalidOffer:
-    case MiniRtcJoinProgressUnknown: props->join_error_ = "对等连接失败"; break;
+    case MiniRtcJoinProgressUnknown: props->join_error_ = "P2P connection failed"; break;
     case MiniRtcJoinProgressNegotiating:
       props->join_handed_off_ = true;
       break;
@@ -823,7 +823,7 @@ void GuiRuntime::HandleSessionCleanup() {
     } catch (const std::exception& error) {
       LOG_ERROR("Session cleanup failed: {}", error.what());
       if (const auto pending = pending_reconnects_.find(it->first); pending != pending_reconnects_.end())
-        reconnect_errors_[it->first] = {"上一次连接清理失败，请稍后重试。", pending->second.mode};
+        reconnect_errors_[it->first] = {"Previous connection cleanup failed. Try again shortly.", pending->second.mode};
     }
     it = session_cleanup_tasks_.erase(it);
     reload_recent_connections_ = true;
@@ -835,10 +835,10 @@ void GuiRuntime::HandleSessionCleanup() {
     const auto& id = it->first;
     const auto* close = FindIdPeerClose(id);
     if (close && !close->completion.valid())
-      reconnect_errors_[id] = {"上一次连接清理失败，请稍后重试。", it->second.mode};
+      reconnect_errors_[id] = {"Previous connection cleanup failed. Try again shortly.", it->second.mode};
     if (!reconnect_errors_.count(id)) {
       if (now >= it->second.deadline)
-        reconnect_errors_[id] = {"上一次连接仍在清理，请稍后重试。", it->second.mode};
+        reconnect_errors_[id] = {"Previous connection is still cleaning up. Try again shortly.", it->second.mode};
       else if (close || session_cleanup_tasks_.count(id)) {
         ++it;
         continue;
@@ -1069,7 +1069,7 @@ int GuiRuntime::ConnectTo(const std::string& remote_id, const char* password,
         if (!background) show_connection_status_window_ = true;
 
         if (!props->peer_) {
-          props->join_error_ = "对等连接失败";
+          props->join_error_ = "P2P connection failed";
           props->connection_status_ = MiniRtcConnectionFailed;
           LOG_INFO("Create peer instance failed");
           return -1;

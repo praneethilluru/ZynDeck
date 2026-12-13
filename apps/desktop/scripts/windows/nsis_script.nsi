@@ -12,7 +12,7 @@
 !define PRODUCT_VERSION "${VERSION}"
 !define PRODUCT_VERSION_NUMERIC "${VERSION_NUMERIC}"
 !define PRODUCT_PUBLISHER "Praneeth Reddy"
-!define PRODUCT_WEB_SITE "https://zyndeck.io/"
+!define PRODUCT_WEB_SITE "https://github.com/praneethilluru/ZynDeck"
 !define APP_NAME "ZynDeck"
 !define UNINSTALL_REG_KEY "ZynDeck"
 !define UNLOCK_CLSID "{FBEC31A3-7425-4EB0-9A95-C0F61B79CF3A}"
@@ -20,7 +20,7 @@
 !define UNLOCK_COM "Software\Classes\CLSID\${UNLOCK_CLSID}"
 !define PRODUCT_SERVICE_NAME "ZynDeckService"
 !define REPAIR_FILENAME "Repair-ZynDeck-Service.cmd"
-!define REPAIR_SHORTCUT "ZynDeck 服务修复.lnk"
+!define REPAIR_SHORTCUT "Repair ZynDeck Service.lnk"
 
 ; Installer icon path
 !define MUI_ICON "${__FILEDIR__}\..\..\resources\windows\zyndeck.ico"
@@ -35,7 +35,7 @@ RequestExecutionLevel admin
 !include "MUI.nsh"
 !include "nsDialogs.nsh"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "安装程序将安装 ZynDeck，并准备 Amyuni 虚拟显示驱动和 VB-Audio 的 VB-CABLE 虚拟声卡。已有驱动将直接复用。$\r$\n$\r$\nVB-CABLE 是捐赠软件，欢迎在 www.vb-cable.com 支持作者或购买许可。"
+!define MUI_WELCOMEPAGE_TEXT "Setup will install ZynDeck and prepare the Amyuni virtual display driver and VB-Audio VB-CABLE virtual audio driver. Existing drivers will be reused.$\r$\n$\r$\nVB-CABLE is donationware; feel free to support the author or purchase a license at www.vb-cable.com."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -49,7 +49,7 @@ RequestExecutionLevel admin
 !insertmacro MUI_PAGE_FINISH
 UninstPage custom un.DataPage un.LeaveDataPage
 !insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "SimpChinese"
+!insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_RESERVEFILE_INSTALLOPTIONS
 ; ------ End of MUI Definition ------
 
@@ -69,7 +69,7 @@ Var PurgeLocalData
 Function .onInit
     StrCpy $InstallFailureCode 1
     ${IfNot} ${AtLeastWin10}
-        MessageBox MB_ICONSTOP|MB_OK "ZynDeck 需要 Windows 10 或更高版本。" /SD IDOK
+        MessageBox MB_ICONSTOP|MB_OK "ZynDeck requires Windows 10 or newer." /SD IDOK
         SetErrorLevel 1
         Abort
     ${EndIf}
@@ -285,7 +285,7 @@ uninstallApp:
         ExecWait '"$INSTDIR\ZynDeck.exe" --purge-local-data' $0
         ${If} ${Errors}
         ${OrIf} $0 != 0
-            MessageBox MB_ICONSTOP|MB_OK "未能清除全部 ZynDeck 数据。请关闭占用这些文件的程序，然后重新运行卸载。" /SD IDOK
+            MessageBox MB_ICONSTOP|MB_OK "Could not remove all ZynDeck data. Close any programs using those files and run the uninstaller again." /SD IDOK
             SetErrorLevel 1
             Quit
         ${EndIf}
@@ -323,14 +323,14 @@ SectionEnd
 
 ; ------ Functions ------
 !macro PrepareDriver name argument
-    DetailPrint "正在准备 ${name}"
+    DetailPrint "Preparing ${name}"
     ClearErrors
     ExecWait '"$INSTDIR\ZynDeck.exe" ${argument}' $0
     ${If} ${Errors}
         StrCpy $0 1603
     ${EndIf}
     ${If} $0 = 3010
-        DetailPrint "${name} 驱动已安装，等待 Windows 完成设备初始化（3010）。"
+        DetailPrint "${name} driver installed. Waiting for Windows device setup (3010)."
         ${If} $DriverSetupResult = 0
             StrCpy $DriverSetupResult 3010
         ${EndIf}
@@ -338,19 +338,19 @@ SectionEnd
         ${If} $DriverSetupResult != 1603
             StrCpy $DriverSetupResult 3017
         ${EndIf}
-        DetailPrint "${name} 旧驱动尚未完成卸载，本次已暂缓安装（3017）。"
+        DetailPrint "Previous ${name} driver removal is still pending; deferred installation (3017)."
     ${ElseIf} $0 != 0
         StrCpy $DriverSetupResult 1603
-        DetailPrint "${name} 驱动准备失败，错误码 $0。"
-        MessageBox MB_ICONEXCLAMATION|MB_OK "${name} 驱动准备失败（错误码 $0）。ZynDeck 将继续安装。可以重新运行安装包重试。" /SD IDOK
+        DetailPrint "${name} driver setup failed (code $0)."
+        MessageBox MB_ICONEXCLAMATION|MB_OK "${name} driver setup failed (code $0). ZynDeck will continue installing; you can rerun Setup to retry." /SD IDOK
     ${Else}
-        DetailPrint "${name} 驱动已安装。"
+        DetailPrint "${name} driver installed."
     ${EndIf}
 !macroend
 
 Function PrepareBundledDrivers
     StrCpy $DriverSetupResult 0
-    !insertmacro PrepareDriver "Amyuni 虚拟显示" "--install-display-driver"
+    !insertmacro PrepareDriver "Amyuni Virtual Display" "--install-display-driver"
     !insertmacro PrepareDriver "VB-CABLE" "--install-audio-driver"
 FunctionEnd
 
@@ -363,15 +363,15 @@ Function .onInstSuccess
 FunctionEnd
 
 Function un.DataPage
-    !insertmacro MUI_HEADER_TEXT "卸载 ZynDeck" "默认保留本地数据，供重新安装时使用。"
+    !insertmacro MUI_HEADER_TEXT "Uninstall ZynDeck" "Local data is preserved by default for future reinstallations."
     nsDialogs::Create 1018
     Pop $0
     ${If} $0 == error
         Abort
     ${EndIf}
-    ${NSD_CreateCheckbox} 0 4u 100% 14u "同时删除 ZynDeck 本地数据"
+    ${NSD_CreateCheckbox} 0 4u 100% 14u "Also delete ZynDeck local data"
     Pop $PurgeCheckbox
-    ${NSD_CreateLabel} 12u 23u 94% 42u "删除本机设备 ID、保存的密码、可信设备、当前用户的设置和连接记录，以及应用和服务日志。删除后无法恢复。"
+    ${NSD_CreateLabel} 12u 23u 94% 42u "Delete this device ID, saved passwords, trusted devices, settings, connection history, and app/service logs. This cannot be undone."
     Pop $0
     nsDialogs::Show
 FunctionEnd
@@ -431,15 +431,15 @@ Function RegisterInstalledService
     Pop $0
     StrCmp $0 "0" registered
     ${If} $0 == "error"
-        StrCpy $ServiceFailure "无法启动服务注册程序 zyndeck_service.exe。请检查安装文件和系统拦截记录。"
+        StrCpy $ServiceFailure "Failed to launch zyndeck_service.exe. Check the installation files and security software."
     ${Else}
-        StrCpy $ServiceFailure "ZynDeck 服务注册失败（退出码 $0）。请查看安装详情或日志：$\r$\n$LOCALAPPDATA\ZynDeck\logs\zyndeck-service-cli.log"
+        StrCpy $ServiceFailure "ZynDeck service registration failed (exit code $0). Check setup details or log:$\r$\n$LOCALAPPDATA\ZynDeck\logs\zyndeck-service-cli.log"
     ${EndIf}
     DetailPrint "$ServiceFailure"
     ${If} $UnattendedBeforeInstall = 1
         Call FailUnattendedUpgrade
     ${EndIf}
-    MessageBox MB_ICONSTOP|MB_OK "$ServiceFailure$\r$\n安装已中止。" /SD IDOK
+    MessageBox MB_ICONSTOP|MB_OK "$ServiceFailure$\r$\nInstallation aborted." /SD IDOK
     Abort
 
 registered:
@@ -452,8 +452,8 @@ missing_service_binary:
 FunctionEnd
 
 Function FailUnattendedUpgrade
-    DetailPrint "服务升级未完成。请从开始菜单打开“ZynDeck 服务修复”，或双击 $INSTDIR\${REPAIR_FILENAME}。"
-    MessageBox MB_ICONSTOP|MB_OK "$ServiceFailure$\r$\n请从开始菜单打开“ZynDeck 服务修复”，并允许管理员授权。也可以双击以下文件：$\r$\n$INSTDIR\${REPAIR_FILENAME}" /SD IDOK
+    DetailPrint "Service upgrade did not complete. Open 'Repair ZynDeck Service' from the Start Menu or double-click $INSTDIR\${REPAIR_FILENAME}."
+    MessageBox MB_ICONSTOP|MB_OK "$ServiceFailure$\r$\nPlease open 'Repair ZynDeck Service' from the Start Menu and grant administrator permission, or double-click:$\r$\n$INSTDIR\${REPAIR_FILENAME}" /SD IDOK
     StrCpy $InstallFailureCode 42
     SetErrorLevel 42
     Abort
@@ -477,7 +477,7 @@ Function VerifyUnattendedUpgrade
             Pop $0
             StrCmp $0 "0" verified_upgrade
         ${EndIf}
-        StrCpy $ServiceFailure "服务升级未完成。"
+        StrCpy $ServiceFailure "Service upgrade did not complete."
         Call FailUnattendedUpgrade
     ${EndIf}
 verified_upgrade:

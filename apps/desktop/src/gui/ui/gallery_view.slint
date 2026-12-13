@@ -11,7 +11,7 @@ import { RoundedLineEdit } from "rounded_line_edit.slint";
 import { CompactButton, SecondaryButton, IconButton, FontAwesomeIcons, ImGuiCheckBox, ControlStyle, ButtonStyle } from "common.slint";
 
 component GalleryButton inherits CompactButton {
-    border-radius: UiRadius.control;
+    border-radius: self.height / 2;
 }
 
 component GalleryToolbarButton inherits GalleryButton {

@@ -2,12 +2,12 @@ import { UiTheme } from "ui_theme.slint";
 
 // Flat surfaces share solid outlines in software and GPU renderers.
 export global UiSurface {
-    out property <color> edge: UiTheme.pick(#d7dfe9, #1e293b);
-    out property <color> hover: UiTheme.pick(#8eabd2, #38bdf880);
-    out property <color> focus: UiTheme.pick(#0284c7, #38bdf8);
-    out property <color> indigo: UiTheme.pick(#4f46e5, #6366f1);
-    out property <color> error: UiTheme.pick(#d65252, #f87171);
-    out property <color> separator: UiTheme.pick(#e1e7ef, #1e293b);
+    out property <color> edge: UiTheme.pick(#d2d2d7, #2c2c2e);
+    out property <color> hover: UiTheme.pick(#86868b, #2997ff80);
+    out property <color> focus: UiTheme.pick(#0071e3, #2997ff);
+    out property <color> indigo: UiTheme.pick(#0066cc, #2997ff);
+    out property <color> error: UiTheme.pick(#d70015, #ff453a);
+    out property <color> separator: UiTheme.pick(#e5e5ea, #2c2c2e);
 }
 
 export component FlatSurface inherits Rectangle {
@@ -20,6 +20,7 @@ export component FlatSurface inherits Rectangle {
     border-top-right-radius: root.border-radius;
     border-bottom-left-radius: root.border-radius;
     border-bottom-right-radius: root.border-radius;
+    animate background, border-color { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
 
     @children
 }

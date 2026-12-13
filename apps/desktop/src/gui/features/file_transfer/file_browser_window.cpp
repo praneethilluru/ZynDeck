@@ -53,12 +53,12 @@ bool Matches(const std::string& text, const std::string& filter) {
       [](unsigned char a, unsigned char b) { return std::tolower(a) == std::tolower(b); }) != text.end();
 }
 }
-std::string FileBrowserWindow::Tr(const char* chinese, const char* english) const { return chinese_ ? chinese : english; }
+std::string FileBrowserWindow::Tr(const char* /*chinese*/, const char* english) const { return english; }
 FileBrowserWindow::FileBrowserWindow(FileTransferManager& transfers, std::string remote,
     bool controller, int language)
     : transfers_(transfers), remote_(std::move(remote)),
       connection_generation_(transfers_.browser().Generation(remote_)),
-      chinese_(language == 0 || language == 3) {
+      chinese_(false) {
   transfers_.browser().TakeEvents(remote_);
   window_->window().window_handle().register_font_from_data(
       fa_solid_900_ttf, fa_solid_900_ttf_len);

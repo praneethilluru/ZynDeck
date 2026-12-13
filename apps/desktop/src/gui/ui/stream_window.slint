@@ -181,8 +181,8 @@ component ControlBarButton inherits Rectangle {
     private property <color> button-foreground: root.muted ? UiTheme.inactive-text(#8a8f96)
         : root.danger ? white : root.selected ? ControlStyle.selected-text : UiTheme.secondary-text(#303f55);
     animate button-fill, button-foreground {
-        duration: 90ms;
-        easing: ease-out;
+        duration: 180ms;
+        easing: cubic-bezier(0.22, 1.0, 0.36, 1.0);
         enabled: !root.show-logo;
     }
 
@@ -1288,7 +1288,7 @@ export component StreamWindow inherits Window {
     private property <length> file-panel-y: video.height - min(210px, video.height * 0.35);
     private property <length> file-panel-width: min(430px, video.width * 0.6);
     private property <length> file-panel-height: min(190px, video.height * 0.32);
-    private property <[string]> shortcuts: ["Ctrl+Alt+Del", "Win+L", "Win", "Privacy Curtain", "Sync Clipboard"];
+    private property <[string]> shortcuts: ["Ctrl+Alt+Del", "Win+L", "Win", "Privacy Curtain", "Sync Clipboard", "Screenshot"];
     private property <bool> shortcut-menu-open;
     private property <length> shortcut-menu-width: 196px;
     private property <length> shortcut-menu-height: root.shortcuts.length * 30px + 16px;
@@ -1356,8 +1356,8 @@ export component StreamWindow inherits Window {
         }
     }
     animate control-reveal-progress {
-        duration: root.control-expanded ? 160ms : root.control-collapse-duration;
-        easing: root.control-expanded ? ease-out : ease-in-out;
+        duration: root.control-expanded ? 220ms : root.control-collapse-duration;
+        easing: cubic-bezier(0.22, 1.0, 0.36, 1.0);
         enabled: root.control-animation-enabled;
     }
     control-reveal-timer := Timer {
@@ -2434,15 +2434,16 @@ export component StreamWindow inherits Window {
                         for preset[idx] in ["Low Latency", "Crisp 4:4:4", "Bandwidth Saver"]: Rectangle {
                             horizontal-stretch: 1;
                             height: 24px;
-                            border-radius: 6px;
-                            background: root.active-stream-preset == idx ? #0ea5e933 : preset-touch.has-hover ? #1e293b : #0f1521;
+                            border-radius: 12px;
+                            background: root.active-stream-preset == idx ? UiTheme.accent-fill(#e5f1fd) : preset-touch.has-hover ? ControlStyle.hover : UiTheme.pick(#f5f5f7, #1d1d1f);
                             border-width: 1px;
-                            border-color: root.active-stream-preset == idx ? #38bdf8 : #1e293b;
+                            border-color: root.active-stream-preset == idx ? UiSurface.focus : UiSurface.edge;
+                            animate background, border-color { duration: 180ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                             Text {
                                 text: preset;
                                 font-size: 10px;
                                 font-weight: root.active-stream-preset == idx ? 700 : 500;
-                                color: root.active-stream-preset == idx ? #38bdf8 : #94a3b8;
+                                color: root.active-stream-preset == idx ? UiTheme.accent-text(#0066cc) : UiTheme.muted-text;
                                 horizontal-alignment: center;
                                 vertical-alignment: center;
                                 overflow: elide;
@@ -2706,11 +2707,13 @@ export component StreamWindow inherits Window {
                         height: 29px;
                         private property <bool> available: (shortcut == "Privacy Curtain" && root.privacy-visible && root.privacy-can-toggle)
                             || (shortcut == "Sync Clipboard" && root.clipboard-globally-enabled && !root.view-only)
-                            || (shortcut != "Privacy Curtain" && shortcut != "Sync Clipboard" && root.shortcuts-enabled
+                            || (shortcut == "Screenshot" && root.session-connected)
+                            || (shortcut != "Privacy Curtain" && shortcut != "Sync Clipboard" && shortcut != "Screenshot" && root.shortcuts-enabled
                                 && (shortcut != "Ctrl+Alt+Del" || root.secure-attention-available));
                         border-radius: UiRadius.control;
                         background: !row.available ? transparent : touch.pressed ? ControlStyle.pressed
                             : touch.has-hover ? ControlStyle.hover : transparent;
+                        animate background { duration: 160ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                         accessible-role: button;
                         accessible-label: shortcut;
                         accessible-enabled: row.available;
@@ -2721,6 +2724,7 @@ export component StreamWindow inherits Window {
                                 input-focus.focus();
                                 if shortcut == "Privacy Curtain" { root.toggle-privacy(); }
                                 else if shortcut == "Sync Clipboard" { root.toggle-clipboard(); }
+                                else if shortcut == "Screenshot" { root.capture-screenshot(); }
                                 else { root.send-shortcut(shortcut); }
                             }
                         }

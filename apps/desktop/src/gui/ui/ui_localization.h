@@ -58,7 +58,6 @@ inline int ApplyMainWindowStrings(
   std::vector<slint::SharedString> languages;
   for (const auto& option : localization::GetSupportedLanguages())
     languages.push_back(Text(option.display_name));
-  languages.push_back(Text(localization::Literal("跟随系统", language)));
   window->set_language_options(std::make_shared<slint::VectorModel<slint::SharedString>>(languages));
   window->set_theme_options(std::make_shared<slint::VectorModel<slint::SharedString>>(
       std::vector{Text(localization::Literal("跟随系统主题", language)),

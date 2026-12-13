@@ -1,19 +1,15 @@
 {
   "zh-CN": [
-    "1.7.10 更新内容",
-    "桌面端可创建带有效期和连接次数限制的临时密码邀请。通过设备 ID 邀请需要信令服务支持。",
-    "在两台已升级的电脑间，可把文件或文件夹从远程会话拖回本机，也可拖到远端目录。局域网大文件传输更快。",
-    "可从近期设备直接以「仅观看」模式连接。桌面端会按设备记住画质和帧率，独立显示器窗口也可单独全屏。",
-    "手机和平板可用双指滚动、三指平移放大的画面，也可固定虚拟鼠标指针，移动桌面对准目标。",
-    "修复快速重连或切换设备后粘贴出旧文本、双屏会话画面停住，以及 Windows 和 macOS 退出隐私屏后显示器未恢复的问题。"
+    "What’s New in ZynDeck 1.7.11",
+    "Redesigned desktop studio interface inspired by Apple clarity: crisp light and pro dark surfaces, pill controls, and smooth motion transitions.",
+    "English-only streamlined experience across Desktop, Windows Installer, and Android.",
+    "Built-in LAN Radar auto-discovery (mDNS/UDP), Instant QR Pairing, AI MCP Bridge with live permission gates & copyable client config, Ephemeral Browser Guest Links, and Live Session Quick Macros."
   ],
   "en-US": [
-    "What’s New in 1.7.10",
-    "Desktop hosts can issue temporary password invitations with an expiry and a connection limit. Device ID invitations require a compatible signaling server.",
-    "Drag files and folders out of a remote session to your computer or into a remote folder. Update both desktop clients to use two-way drag and drop. Large LAN transfers are faster.",
-    "Start a view-only session from a recent device. Desktop clients remember quality and frame rate per device, and detached monitor windows can go fullscreen independently.",
-    "On phones and tablets, scroll with two fingers or pan a zoomed view with three. Pin the virtual mouse pointer and move the desktop underneath to click small targets.",
-    "Fixed stale clipboard text after reconnecting or switching devices, frozen dual-monitor streams, and displays failing to recover after privacy mode on Windows and macOS."
+    "What’s New in ZynDeck 1.7.11",
+    "Redesigned desktop studio interface inspired by Apple clarity: crisp light and pro dark surfaces, pill controls, and smooth motion transitions.",
+    "English-only streamlined experience across Desktop, Windows Installer, and Android.",
+    "Built-in LAN Radar auto-discovery (mDNS/UDP), Instant QR Pairing, AI MCP Bridge with live permission gates & copyable client config, Ephemeral Browser Guest Links, and Live Session Quick Macros."
   ],
   "zh-Hant": [
     "1.7.10 更新內容",

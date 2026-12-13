@@ -59,46 +59,7 @@ inline int MatchPreferredLanguages(const std::vector<std::string>& tags) {
 }
 
 inline int DetectSystemLanguage() {
-  std::vector<std::string> tags;
-#if defined(_WIN32)
-  ULONG count = 0, length = 0;
-  GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, nullptr, &length);
-  std::vector<wchar_t> names(length);
-  if (length && GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, &count, names.data(), &length)) {
-    for (const wchar_t* name = names.data(); *name; name += wcslen(name) + 1) {
-      std::string tag;
-      for (const wchar_t* c = name; *c; ++c) tag += static_cast<char>(*c);
-      tags.push_back(tag);
-    }
-  }
-#elif defined(__APPLE__)
-  if (CFArrayRef names = CFLocaleCopyPreferredLanguages()) {
-    for (CFIndex i = 0; i < CFArrayGetCount(names); ++i) {
-      char tag[128] = {};
-      auto name = static_cast<CFStringRef>(CFArrayGetValueAtIndex(names, i));
-      if (CFStringGetCString(name, tag, sizeof(tag), kCFStringEncodingUTF8)) tags.emplace_back(tag);
-    }
-    CFRelease(names);
-  }
-#else
-  // The Harmony desktop host supplies LANGUAGE from the system i18n API.
-  const char* locale = std::getenv("LC_ALL");
-  if (!locale || !*locale) locale = std::getenv("LC_MESSAGES");
-  if (!locale || !*locale) locale = std::getenv("LANG");
-  if (locale && (std::string(locale) == "C" || std::string(locale) == "POSIX")) return kEnglishLanguage;
-  if (const char* preferred = std::getenv("LANGUAGE")) {
-    std::string list(preferred);
-    size_t start = 0;
-    do {
-      const auto end = list.find(':', start);
-      tags.push_back(list.substr(start, end - start));
-      if (end == std::string::npos) break;
-      start = end + 1;
-    } while (start < list.size());
-  }
-  if (locale) tags.emplace_back(locale);
-#endif
-  return MatchPreferredLanguages(tags);
+  return kEnglishLanguage;
 }
 
 inline int SystemLanguage() {

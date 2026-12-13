@@ -124,10 +124,8 @@ ConfigCenter::ConfigCenter(const std::filesystem::path& config_path, LoadMode mo
 
 ConfigCenter::~ConfigCenter() {}
 
-ConfigCenter::LANGUAGE ConfigCenter::LanguageFromSetting(long value) {
-  if (value == kSystemLanguageSetting) return LANGUAGE::SYSTEM;
-  if (value < 0 || value > static_cast<long>(LANGUAGE::SYSTEM)) return LANGUAGE::ENGLISH;
-  return static_cast<LANGUAGE>(value > kSystemLanguageSetting ? value - 1 : value);
+ConfigCenter::LANGUAGE ConfigCenter::LanguageFromSetting(long /*value*/) {
+  return LANGUAGE::ENGLISH;
 }
 
 int ConfigCenter::LanguageSettingValue(LANGUAGE language) {
@@ -185,7 +183,7 @@ int ConfigCenter::Load(LoadMode mode) {
 
   language_ = LanguageFromSetting(
       ini_->GetLongValue(section_, "language", LanguageSettingValue(language_)));
-  theme_preference_ = ParseThemePreference(ini_->GetValue(section_, "theme", "dark"));
+  theme_preference_ = ParseThemePreference(ini_->GetValue(section_, "theme", "light"));
 
   enable_ip_direct_ = ini_->GetBoolValue(section_, "enable_ip_direct", true);
   ip_direct_only_ = ini_->GetBoolValue(section_, "ip_direct_only", false);

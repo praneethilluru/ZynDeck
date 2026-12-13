@@ -4,18 +4,18 @@ import { ControlStyle, ButtonStyle } from "common.slint";
 import { UiTheme } from "ui_theme.slint";
 
 export global WorkbenchStyle {
-    out property <color> canvas: UiTheme.pick(#edf2f8, #0b0f17);
+    out property <color> canvas: UiTheme.pick(#f5f5f7, #000000);
     out property <color> surface: UiTheme.surface;
-    out property <color> field-surface: UiTheme.pick(#f5f7fb, #0f1521);
+    out property <color> field-surface: UiTheme.pick(#f5f5f7, #1d1d1f);
     out property <color> hover-surface: ControlStyle.hover;
     out property <color> pressed-surface: ControlStyle.pressed;
     out property <color> separator: UiSurface.separator;
-    out property <color> text: UiTheme.primary-text(#1c2940);
-    out property <color> muted: UiTheme.pick(#69788e, #94a3b8);
-    out property <color> muted-text: UiTheme.secondary-text(#5f6b7a);
+    out property <color> text: UiTheme.primary-text(#1d1d1f);
+    out property <color> muted: UiTheme.pick(#6e6e73, #86868b);
+    out property <color> muted-text: UiTheme.secondary-text(#6e6e73);
     out property <color> accent: UiSurface.focus;
     out property <color> indigo: UiSurface.indigo;
-    out property <color> success: UiTheme.pick(#18835a, #34d399);
+    out property <color> success: UiTheme.pick(#248a3d, #30d158);
 }
 
 // Instantiate while the anchor is hovered or keyboard-focused.
@@ -77,6 +77,7 @@ export component WorkbenchButton inherits FlatSurface {
     in property <bool> destructive: false;
     in property <bool> soft: false;
     in property <bool> quiet: false;
+    in property <bool> pill: true;
     in property <bool> enabled: true;
     in property <MouseCursor> mouse-cursor: pointer;
     out property <bool> has-focus: button-focus.has-focus;
@@ -92,7 +93,7 @@ export component WorkbenchButton inherits FlatSurface {
     callback clicked;
     width: 112px;
     height: 36px;
-    border-radius: UiRadius.control;
+    border-radius: root.pill ? self.height / 2 : UiRadius.control;
     outline-enabled: root.show-focus || (!root.quiet && !root.soft && !root.primary && !root.destructive);
     outline-focused: root.show-focus;
     outline-color: !root.enabled ? ButtonStyle.disabled-border
@@ -100,17 +101,17 @@ export component WorkbenchButton inherits FlatSurface {
         : touch.pressed ? ButtonStyle.pressed-border
         : touch.has-hover ? ButtonStyle.hover-border : root.normal-outline-color;
     background: root.destructive
-        ? (touch.pressed ? #912018 : touch.has-hover ? #b42318 : #d92d20)
+        ? (touch.pressed ? #b30012 : touch.has-hover ? #e01b24 : #d70015)
         : root.soft
         ? (root.primary
             ? (touch.pressed ? ButtonStyle.selected-pressed
-                : touch.has-hover || root.show-focus ? ButtonStyle.selected : UiTheme.pick(#dce7ff, #243655))
+                : touch.has-hover || root.show-focus ? ButtonStyle.selected : UiTheme.pick(#e5f1fd, #0a2a4a))
             : (touch.pressed ? root.pressed-background : touch.has-hover ? root.hover-background : root.normal-background))
         : root.primary
         ? (touch.pressed ? ButtonStyle.selected-pressed : touch.has-hover ? ButtonStyle.selected-hover : ButtonStyle.selected)
         : (touch.pressed ? root.pressed-background : touch.has-hover ? root.hover-background : root.quiet ? transparent : root.normal-background);
     opacity: root.enabled ? 1 : 0.45;
-    animate background, outline-color { duration: 120ms; }
+    animate background, outline-color, opacity { duration: 220ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
     forward-focus: button-focus;
     accessible-role: button;
     accessible-label: root.tooltip != "" ? root.tooltip : root.text;

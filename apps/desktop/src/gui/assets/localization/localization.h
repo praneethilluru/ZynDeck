@@ -37,19 +37,14 @@ class LocalizedString {
 
 inline const std::vector<LanguageOption>& GetSupportedLanguages() {
   static const std::vector<LanguageOption> kSupportedLanguages = {
-      {"zh-CN", "简体中文"}, {"en-US", "English"}, {"ru-RU", "Русский"},
-      {"zh-Hant", "繁體中文"}, {"ja", "日本語"}, {"ko", "한국어"},
-      {"de", "Deutsch"}, {"fr", "Français"}, {"es", "Español"},
-      {"pt-BR", "Português (Brasil)"}, {"tr", "Türkçe"}, {"he", "עברית"}};
+      {"en-US", "English (Auto)"}, {"en-US", "English"}};
   return kSupportedLanguages;
 }
 
 namespace detail {
 
-inline int ClampLanguageIndex(int language_index) {
-  if (language_index == kSystemLanguage) return SystemLanguage();
-  return language_index >= 0 && language_index < kSystemLanguage
-             ? language_index : kEnglishLanguage;
+inline int ClampLanguageIndex(int /*language_index*/) {
+  return kEnglishLanguage;
 }
 
 using TranslationTable = std::unordered_map<std::string, std::vector<std::string>>;

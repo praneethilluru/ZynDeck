@@ -87,11 +87,11 @@ component ModeSwitch inherits WorkbenchButton {
         + max(left-label-metrics.preferred-width, right-label-metrics.preferred-width)));
     private property <length> label-inset: 4px;
     height: 28px;
-    normal-background: UiTheme.pick(#eeeff0, WorkbenchStyle.field-surface);
-    hover-background: UiTheme.pick(#e9eaeb, ButtonStyle.hover);
-    pressed-background: UiTheme.pick(#e4e5e6, ButtonStyle.pressed);
-    normal-outline-color: UiTheme.pick(#d8dadd, ButtonStyle.border);
-    outline-color: self.outline-focused ? WorkbenchStyle.muted-text : self.normal-outline-color;
+    normal-background: UiTheme.pick(#e8e8ed, #1d1d1f);
+    hover-background: UiTheme.pick(#dedee5, #2c2c2e);
+    pressed-background: UiTheme.pick(#d2d2d7, #3a3a3c);
+    normal-outline-color: UiTheme.pick(#d2d2d7, #2c2c2e);
+    outline-color: self.outline-focused ? WorkbenchStyle.accent : self.normal-outline-color;
     accessible-role: switch;
     accessible-label: root.right-label;
     accessible-checked: root.checked;
@@ -106,11 +106,11 @@ component ModeSwitch inherits WorkbenchButton {
         y: 2px;
         width: (parent.width - 6px) / 2;
         height: parent.height - 4px;
-        border-radius: UiRadius.control;
+        border-radius: self.height / 2;
         background: WorkbenchStyle.surface;
         border-width: 1px;
-        border-color: root.normal-outline-color;
-        animate x { duration: 180ms; easing: ease-in-out; }
+        border-color: UiTheme.pick(#d2d2d7, #3a3a3c);
+        animate x { duration: 240ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
     }
     left-label-metrics := Text {
         visible: false; accessible-role: none;
@@ -666,6 +666,8 @@ export component MainWindow inherits Window {
     callback lan-discovery-probe;
     callback lan-discovery-connect(string, int, bool);
     callback toggle-recent-favorite(string);
+    in-out property <bool> recent-favorites-only: false;
+    in-out property <bool> mcp-config-copied: false;
     callback send-wol(string);
     callback recent-open-files(string);
     callback copy-text-value(string) -> bool;
@@ -1596,6 +1598,18 @@ export component MainWindow inherits Window {
             z: 7;
         }
 
+        // Frosted Apple-inspired studio header strip (40px height, hairline border)
+        Rectangle {
+            visible: !root.gallery-mode;
+            x: 0px; y: 0px; width: parent.width; height: 39px;
+            background: UiTheme.pick(#fafafce6, #161617e6);
+            z: 6;
+            SurfaceSeparator {
+                x: 0px; y: parent.height; width: parent.width; height: 1px;
+                outline-color: UiSurface.separator;
+            }
+        }
+
         // ZynDeck Studio Header Bar: geometric mark, mode switch, DeckWall, AI MCP, QR Pair, Guest Link, Menu.
         HorizontalLayout {
             visible: !root.gallery-mode;
@@ -2186,8 +2200,9 @@ export component MainWindow inherits Window {
                         for peer in root.lan-discovered-devices: FlatSurface {
                             width: peer-row.preferred-width + 18px; height: 26px;
                             border-radius: 13px;
-                            background: peer-touch.has-hover ? UiTheme.accent-fill(#e7f1fd) : UiTheme.surface;
+                            background: peer-touch.has-hover ? UiTheme.accent-fill(#e5f1fd) : UiTheme.surface;
                             outline-color: peer-touch.has-hover ? WorkbenchStyle.accent : UiSurface.edge;
+                            animate background, outline-color { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                             peer-row := HorizontalLayout {
                                 x: 9px; spacing: 5px;
                                 Rectangle {
@@ -2239,20 +2254,35 @@ export component MainWindow inherits Window {
 
             recent-heading := Text {
                 x: 20px; y: 0px; height: 32px;
-                width: min(self.preferred-width, recent-group-filter.x - history-switch.width - self.x - 24px);
+                width: min(self.preferred-width, recent-favorites-pill.x - history-switch.width - self.x - 24px);
                 text: UiStrings.recent-connections; font-size: 15px; font-weight: 600;
                 color: WorkbenchStyle.text; vertical-alignment: center; overflow: elide;
             }
             history-switch := ModeSwitch {
                 x: recent-heading.x + recent-heading.width + 12px;
                 y: (recent-heading.height - self.height) / 2;
-                width: min(max(174px, self.label-width), recent-group-filter.x - 134px);
+                width: min(max(174px, self.label-width), recent-favorites-pill.x - 134px);
                 checked: root.recent-incoming;
                 left-label: GalleryStrings.texts[245];
                 right-label: GalleryStrings.texts[242];
                 tooltip: self.checked ? self.left-label : self.right-label;
                 z: 1;
                 toggled(incoming) => { root.select-history-direction(incoming); }
+            }
+            recent-favorites-pill := WorkbenchButton {
+                visible: !root.recent-incoming;
+                x: recent-group-filter.x - self.width - 8px;
+                y: 2px;
+                width: max(82px, self.content-width); height: 28px;
+                normal-background: root.recent-favorites-only ? UiTheme.pick(#fff8d6, #302607) : UiTheme.surface;
+                normal-outline-color: root.recent-favorites-only ? #f59e0b : UiSurface.edge;
+                text-color: root.recent-favorites-only ? UiTheme.pick(#b25000, #ffd60a) : WorkbenchStyle.muted-text;
+                icon-color: root.recent-favorites-only ? #f59e0b : WorkbenchStyle.muted;
+                icon: FontAwesomeIcons.star;
+                text: "Starred";
+                tooltip: root.recent-favorites-only ? "Show all recent devices" : "Show starred favorites only";
+                text-size: 11px;
+                clicked => { root.recent-favorites-only = !root.recent-favorites-only; }
             }
             recent-group-filter := GroupFilter {
                 visible: !root.recent-incoming;
@@ -2323,9 +2353,12 @@ export component MainWindow inherits Window {
                     spacing: 12px;
                     alignment: start;
                     for connection[index] in root.recent-connections: connection-card := Rectangle {
-                        width: root.recent-preview-width;
+                        visible: !root.recent-favorites-only || connection.incoming || connection.favorite;
+                        width: self.visible ? root.recent-preview-width : 0px;
                         height: root.recent-card-height + 2px;
+                        clip: !self.visible;
                         background: transparent;
+                        animate width { duration: 220ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                         private property <bool> available: connection.lan || connection.online || connection.connected;
                         private property <string> source: connection.incoming ? connection.source
                             : connection.lan ? connection.endpoint : connection.remote-id;
@@ -2358,10 +2391,10 @@ export component MainWindow inherits Window {
                                 width: parent.width;
                                 height: root.recent-preview-height;
                                 background: !connection.incoming && !connection-card.available ? DeviceCardStyle.offline-preview :
-                                    connection.platform == "windows" ? #296ebc :
-                                    connection.platform == "macos" ? #7d57b9 :
-                                    connection.platform == "linux" ? #ad591a :
-                                    connection.platform == "ios" ? #19786f : #667282;
+                                    connection.platform == "windows" ? #0071e3 :
+                                    connection.platform == "macos" ? #6e42c1 :
+                                    connection.platform == "linux" ? #d96b1f :
+                                    connection.platform == "ios" ? #0a84ff : #424245;
                                 if connection.has-thumbnail: Image {
                                     width: parent.width;
                                     height: parent.height;
@@ -2415,9 +2448,9 @@ export component MainWindow inherits Window {
                                 if !connection.incoming: Rectangle {
                                     x: 8px; y: parent.height - 24px;
                                     width: os-badge-label.preferred-width + 12px; height: 18px;
-                                    border-radius: 5px;
-                                    background: #0b0f17d9;
-                                    border-width: 1px; border-color: #38bdf844;
+                                    border-radius: self.height / 2;
+                                    background: #1d1d1fd9;
+                                    border-width: 1px; border-color: #2997ff55;
                                     os-badge-label := Text {
                                         text: connection.platform == "windows" ? "Win"
                                             : connection.platform == "macos" ? "macOS"
@@ -2425,7 +2458,7 @@ export component MainWindow inherits Window {
                                             : connection.platform == "android" ? "Android"
                                             : connection.platform == "ios" ? "iOS"
                                             : connection.platform == "harmonyos" ? "Harmony" : "Host";
-                                        color: #38bdf8; font-size: 9px; font-weight: 700;
+                                        color: #2997ff; font-size: 9px; font-weight: 700;
                                         horizontal-alignment: center; vertical-alignment: center;
                                     }
                                 }
@@ -3896,14 +3929,14 @@ export component MainWindow inherits Window {
             FlatSurface {
                 x: settings-dialog.content-inset; y: 62px;
                 width: parent.width - 2 * settings-dialog.content-inset; height: 28px;
-                background: WorkbenchStyle.field-surface; border-radius: UiRadius.control;
-                border-width: 1px; border-color: WorkbenchStyle.accent;
+                background: WorkbenchStyle.field-surface; border-radius: self.height / 2;
+                border-width: 1px; border-color: UiSurface.edge;
                 outline-color: UiSurface.edge;
                 Rectangle {
                     x: root.settings-tab == 1 ? parent.width / 2 + 1px : 2px;
                     y: 2px; width: (parent.width - 6px) / 2; height: parent.height - 4px;
-                    background: ButtonStyle.selected; border-radius: UiRadius.control;
-                    animate x { duration: 180ms; easing: ease-in-out; }
+                    background: ButtonStyle.selected; border-radius: self.height / 2;
+                    animate x { duration: 240ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                 }
                 for label[index] in [GalleryStrings.texts[113], GalleryStrings.texts[54]]: Rectangle {
                     x: index == 1 ? parent.width / 2 + 1px : 2px;
@@ -5249,7 +5282,18 @@ export component MainWindow inherits Window {
                         WorkbenchButton {
                             width: 68px; height: 28px;
                             text: "Copy";
-                            clicked => { root.copy-text-value(root.mcp-endpoint); }
+                            clicked => {
+                                root.mcp-config-copied = false;
+                                root.copy-text-value(root.mcp-endpoint);
+                            }
+                        }
+                        WorkbenchButton {
+                            width: 112px; height: 28px;
+                            text: root.mcp-config-copied ? "Copied JSON" : "Copy Config";
+                            soft: true; primary: root.mcp-config-copied;
+                            clicked => {
+                                root.mcp-config-copied = root.copy-text-value("{\"mcpServers\":{\"zyndeck\":{\"url\":\"" + root.mcp-endpoint + "\"}}}");
+                            }
                         }
                         WorkbenchButton {
                             width: 86px; height: 28px;
@@ -5272,14 +5316,15 @@ export component MainWindow inherits Window {
                         "Prompt Approval (Recommended)",
                         "Autonomous Control",
                     ]: Rectangle {
-                        horizontal-stretch: 1; height: 28px; border-radius: 6px;
-                        background: root.mcp-permission-mode == idx ? #38bdf822 : WorkbenchStyle.field-surface;
+                        horizontal-stretch: 1; height: 28px; border-radius: 14px;
+                        background: root.mcp-permission-mode == idx ? UiTheme.accent-fill(#e5f1fd) : WorkbenchStyle.field-surface;
                         border-width: 1px;
-                        border-color: root.mcp-permission-mode == idx ? #38bdf8 : UiSurface.edge;
+                        border-color: root.mcp-permission-mode == idx ? WorkbenchStyle.accent : UiSurface.edge;
+                        animate background, border-color { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                         Text {
                             text: mode-item;
                             font-size: 11px; font-weight: root.mcp-permission-mode == idx ? 600 : 400;
-                            color: root.mcp-permission-mode == idx ? #38bdf8 : WorkbenchStyle.text;
+                            color: root.mcp-permission-mode == idx ? WorkbenchStyle.accent : WorkbenchStyle.text;
                             horizontal-alignment: center; vertical-alignment: center;
                         }
                         TouchArea {
@@ -5476,14 +5521,15 @@ export component MainWindow inherits Window {
                         color: WorkbenchStyle.muted-text; vertical-alignment: center;
                     }
                     for label[idx] in ["View-Only", "Interactive Control"]: Rectangle {
-                        horizontal-stretch: 1; height: 28px; border-radius: 6px;
+                        horizontal-stretch: 1; height: 28px; border-radius: 14px;
                         property <bool> is-selected: (idx == 0 && root.guest-link-view-only) || (idx == 1 && !root.guest-link-view-only);
-                        background: self.is-selected ? #38bdf822 : WorkbenchStyle.field-surface;
+                        background: self.is-selected ? UiTheme.accent-fill(#e5f1fd) : WorkbenchStyle.field-surface;
                         border-width: 1px;
-                        border-color: self.is-selected ? #38bdf8 : UiSurface.edge;
+                        border-color: self.is-selected ? WorkbenchStyle.accent : UiSurface.edge;
+                        animate background, border-color { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                         Text {
                             text: label; font-size: 11px;
-                            color: parent.is-selected ? #38bdf8 : WorkbenchStyle.text;
+                            color: parent.is-selected ? WorkbenchStyle.accent : WorkbenchStyle.text;
                             horizontal-alignment: center; vertical-alignment: center;
                         }
                         TouchArea {
@@ -5499,13 +5545,14 @@ export component MainWindow inherits Window {
                         color: WorkbenchStyle.muted-text; vertical-alignment: center;
                     }
                     for ttl[idx] in ["15 min", "1 hour", "4 hours"]: Rectangle {
-                        horizontal-stretch: 1; height: 28px; border-radius: 6px;
-                        background: root.guest-link-expiry-index == idx ? #6366f128 : WorkbenchStyle.field-surface;
+                        horizontal-stretch: 1; height: 28px; border-radius: 14px;
+                        background: root.guest-link-expiry-index == idx ? UiTheme.accent-fill(#e5f1fd) : WorkbenchStyle.field-surface;
                         border-width: 1px;
-                        border-color: root.guest-link-expiry-index == idx ? #818cf8 : UiSurface.edge;
+                        border-color: root.guest-link-expiry-index == idx ? WorkbenchStyle.accent : UiSurface.edge;
+                        animate background, border-color { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
                         Text {
                             text: ttl; font-size: 11px;
-                            color: root.guest-link-expiry-index == idx ? #a5b4fc : WorkbenchStyle.text;
+                            color: root.guest-link-expiry-index == idx ? WorkbenchStyle.accent : WorkbenchStyle.text;
                             horizontal-alignment: center; vertical-alignment: center;
                         }
                         TouchArea {

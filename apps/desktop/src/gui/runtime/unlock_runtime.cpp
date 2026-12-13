@@ -217,7 +217,7 @@ void GuiRuntime::HandleSessionUnlockMessage(const std::string& id, PeerEventHand
       state.step = Step::rejected;
     else if (status == "expired") {
       if (state.offer.IsLinux() && state.step == Step::submitted)
-        state.notice = "请在远端登录界面完成解锁。";
+        state.notice = "Please finish unlocking on the remote login screen.";
       state.to_save.reset();
       state.step = Step::done;
     }
@@ -245,7 +245,7 @@ void GuiRuntime::SubmitSessionUnlock(const std::shared_ptr<RemoteSession>& sessi
       packet.update(json{{"type", state.offer.MessageType()}, {"op", "submit"}, {"nonce", state.offer.nonce}});
       message = packet.dump();
     } catch (const std::exception&) {
-      state.notice = state.offer.IsLinux() ? "无法提交 Linux 密码。" : "无法提交 Windows 密码。";
+      state.notice = state.offer.IsLinux() ? "Could not submit Linux password." : "Could not submit Windows password.";
       return;
     }
     state.step = Step::submitted;
@@ -258,7 +258,7 @@ void GuiRuntime::SubmitSessionUnlock(const std::shared_ptr<RemoteSession>& sessi
     std::lock_guard lock(state.mutex);
     state.to_save.reset();
     state.step = Step::done;
-    state.notice = state.offer.IsLinux() ? "无法提交 Linux 密码。" : "无法提交 Windows 密码。";
+    state.notice = state.offer.IsLinux() ? "Could not submit Linux password." : "Could not submit Windows password.";
   }
 }
 }  // namespace crossdesk

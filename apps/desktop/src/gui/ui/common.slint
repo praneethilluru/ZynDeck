@@ -57,36 +57,36 @@ export global FloatingBarStyle {
 
 // Fields and selection controls share a muted fill.
 export global ControlStyle {
-    out property <color> surface: UiTheme.pick(#dce6f3, #1a2334);
-    out property <color> hover: UiTheme.pick(#cedef1, #222e44);
-    out property <color> pressed: UiTheme.pick(#bfd2ec, #2b3a55);
-    out property <color> selected: UiTheme.pick(#bcd4f7, #112c47);
-    out property <color> selected-hover: UiTheme.pick(#adcaf1, #173a5e);
-    out property <color> selected-pressed: UiTheme.pick(#99bce8, #1d4975);
-    out property <color> selected-text: UiTheme.pick(#1d4e9e, #e0f2fe);
-    out property <color> disabled: UiTheme.pick(#f0f2f5, #161d2b);
-    out property <color> icon: UiTheme.pick(#52657f, #94a3b8);
-    out property <color> input-surface: UiTheme.pick(#dee7f2, #0b101b);
-    out property <color> input-focused: UiTheme.pick(#e5ecf5, #0f1624);
-    out property <color> input-placeholder: UiTheme.pick(#566a84, #64748b);
+    out property <color> surface: UiTheme.pick(#f5f5f7, #1d1d1f);
+    out property <color> hover: UiTheme.pick(#e8e8ed, #2c2c2e);
+    out property <color> pressed: UiTheme.pick(#dcdce2, #3a3a3c);
+    out property <color> selected: UiTheme.pick(#e5f1fd, #0a2a4a);
+    out property <color> selected-hover: UiTheme.pick(#d6e9fc, #0f3861);
+    out property <color> selected-pressed: UiTheme.pick(#c2defb, #154778);
+    out property <color> selected-text: UiTheme.pick(#0066cc, #2997ff);
+    out property <color> disabled: UiTheme.pick(#f5f5f7, #161617);
+    out property <color> icon: UiTheme.pick(#424245, #a1a1a6);
+    out property <color> input-surface: UiTheme.pick(#f5f5f7, #1d1d1f);
+    out property <color> input-focused: UiTheme.pick(#ffffff, #242426);
+    out property <color> input-placeholder: UiTheme.pick(#86868b, #6e6e73);
     // Tint the standard Fluent editor to match the custom fields.
-    out property <color> input-tint: UiTheme.pick(#235eaa26, #38bdf80e);
-    out property <color> input-focus-tint: UiTheme.pick(#235eaa1e, #38bdf81a);
+    out property <color> input-tint: UiTheme.pick(#0071e30d, #2997ff0f);
+    out property <color> input-focus-tint: UiTheme.pick(#0071e318, #2997ff1c);
 }
 
 // Keep the button surface distinct from the field fill.
 export global ButtonStyle {
     out property <color> surface: UiTheme.surface;
-    out property <color> hover: UiTheme.pick(#f0f5ff, #1a2436);
-    out property <color> pressed: UiTheme.pick(#dfe9fa, #233047);
-    out property <color> border: UiTheme.pick(#b8c7db, #273449);
-    out property <color> hover-border: UiTheme.pick(#7e9fd1, #38bdf880);
-    out property <color> pressed-border: UiTheme.pick(#6488bf, #38bdf8);
-    out property <color> disabled-border: UiTheme.pick(#dce2eb, #1e293b);
-    out property <color> selected: UiTheme.pick(#0284c7, #0ea5e9);
-    out property <color> selected-hover: UiTheme.pick(#0369a1, #38bdf8);
-    out property <color> selected-pressed: UiTheme.pick(#075985, #0284c7);
-    out property <color> danger-hover: #dc2626;
+    out property <color> hover: UiTheme.pick(#f5f5f7, #242426);
+    out property <color> pressed: UiTheme.pick(#e8e8ed, #323234);
+    out property <color> border: UiTheme.pick(#d2d2d7, #38383a);
+    out property <color> hover-border: UiTheme.pick(#86868b, #2997ff80);
+    out property <color> pressed-border: UiTheme.pick(#0071e3, #2997ff);
+    out property <color> disabled-border: UiTheme.pick(#e5e5ea, #2c2c2e);
+    out property <color> selected: #0071e3;
+    out property <color> selected-hover: #0076df;
+    out property <color> selected-pressed: #006edb;
+    out property <color> danger-hover: #d70015;
 }
 
 // ImGui loads a 32px font atlas and applies per-window font scales. These
@@ -483,6 +483,7 @@ export component MiniToggleSwitch inherits Rectangle {
     background: !root.enabled ? (root.checked ? UiTheme.pick(#6e9ddacc, #466aa3cc) : UiTheme.pick(#9a9a9acc, #62656ccc))
               : root.checked ? UiTheme.pick(#2463c7, ButtonStyle.selected) : UiTheme.pick(#9a9a9a, #62656c);
     border-radius: 8px;
+    animate background { duration: 180ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
     Rectangle {
         x: root.checked ? parent.width - self.width - 2px : 2px;
         y: 2px;
@@ -490,6 +491,7 @@ export component MiniToggleSwitch inherits Rectangle {
         height: 12px;
         border-radius: 6px;
         background: white;
+        animate x { duration: 180ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
     }
     if root.interactive: TouchArea {
         enabled: root.enabled;
@@ -537,13 +539,13 @@ export component PrimaryButton inherits FlatSurface {
 
     min-width: 72px;
     height: 32px;
-    background: !root.enabled ? UiTheme.pick(#b8c1d1, #52555c)
+    background: !root.enabled ? UiTheme.pick(#d2d2d7, #3a3a3c)
               : touch.pressed ? ButtonStyle.selected-pressed
               : touch.has-hover ? ButtonStyle.selected-hover
               : ButtonStyle.selected;
     outline-enabled: false;
-    border-radius: UiRadius.control;
-    animate background { duration: 100ms; }
+    border-radius: self.height / 2;
+    animate background { duration: 180ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
 
     Text {
         text: root.text;
@@ -574,8 +576,8 @@ export component SecondaryButton inherits FlatSurface {
     outline-color: !root.enabled ? ButtonStyle.disabled-border
         : touch.pressed ? ButtonStyle.pressed-border
         : touch.has-hover ? ButtonStyle.hover-border : ButtonStyle.border;
-    border-radius: UiRadius.control;
-    animate background, outline-color { duration: 100ms; }
+    border-radius: self.height / 2;
+    animate background, outline-color { duration: 180ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
 
     Text {
         text: root.text;
@@ -602,8 +604,9 @@ export component ToggleSwitch inherits Rectangle {
 
     width: 36px;
     height: 20px;
-    background: !root.enabled ? UiTheme.pick(#d0d5dd, #404248) : root.checked ? UiTheme.pick(#2463c7, ButtonStyle.selected) : UiTheme.inactive-text(#98a2b3);
+    background: !root.enabled ? UiTheme.pick(#d2d2d7, #3a3a3c) : root.checked ? UiTheme.pick(#0071e3, #30d158) : UiTheme.inactive-text(#86868b);
     border-radius: self.height / 2;
+    animate background { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
 
     Rectangle {
         x: root.checked ? parent.width - self.width - 3px : 3px;
@@ -612,7 +615,7 @@ export component ToggleSwitch inherits Rectangle {
         height: 14px;
         border-radius: 7px;
         background: white;
-        animate x { duration: 100ms; easing: ease-in-out; }
+        animate x { duration: 200ms; easing: cubic-bezier(0.22, 1.0, 0.36, 1.0); }
     }
 
     TouchArea {
