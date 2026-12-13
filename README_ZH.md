@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/images/zyndeck-banner.svg" width="420" alt="ZynDeck 标志：图标在左，双色文字在右" />
+  <img src="docs/images/zyndeck-banner-dark.svg" width="420" alt="ZynDeck 标志：图标在左，双色文字在右" />
   <p>轻量、跨平台的远程桌面，支持电脑、浏览器、移动端和终端连接，用桌面墙集中查看与操控多台设备。</p>
-  <p><a href="https://zyndeck.io/">官方网站</a> · <a href="https://github.com/zyndeck/zyndeck/releases">下载客户端</a> · <a href="#quick-start">快速连接</a> · <a href="#build">构建指南</a> · <a href="https://web.zyndeck.io/">打开 Web 客户端</a> · <a href="README.md">English</a> · <a href="README_RU.md">Русский</a> · <a href="README_JA.md">日本語</a></p>
+  <p><a href="https://github.com/praneethilluru/ZynDeck/releases">下载客户端</a> · <a href="#quick-start">快速连接</a> · <a href="#build">构建指南</a> · <a href="https://github.com/praneethilluru/ZynDeck">打开 Web 客户端</a> · <a href="README.md">English</a> · <a href="README_RU.md">Русский</a> · <a href="README_JA.md">日本語</a></p>
 </div>
 
 <div align="center">
@@ -10,11 +10,11 @@
 
 [![Clients](https://img.shields.io/badge/client-Desktop%20%7C%20Mobile%20%7C%20Web%20%7C%20CLI-2ea44f?style=flat)](#download)
 
-[![Release](https://img.shields.io/github/v/release/zyndeck/zyndeck?style=flat)](https://github.com/zyndeck/zyndeck/releases)
+[![Release](https://img.shields.io/github/v/release/praneethilluru/ZynDeck?style=flat)](https://github.com/praneethilluru/ZynDeck/releases)
 [![npm](https://img.shields.io/npm/v/%40chunkdash%2Fzyndeck-cli?style=flat)](https://www.npmjs.com/package/@zyndeck/cli)
-[![Build](https://img.shields.io/github/actions/workflow/status/zyndeck/zyndeck/build.yml?style=flat&label=build)](https://github.com/zyndeck/zyndeck/actions/workflows/build.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/praneethilluru/ZynDeck/build.yml?style=flat&label=build)](https://github.com/praneethilluru/ZynDeck/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/zyndeck/zyndeck?style=flat&label=stars)](https://github.com/zyndeck/zyndeck/stargazers)
+[![Stars](https://img.shields.io/github/stars/praneethilluru/ZynDeck?style=flat&label=stars)](https://github.com/praneethilluru/ZynDeck/stargazers)
 
 </div>
 
@@ -83,7 +83,7 @@ ZynDeck 让你从电脑、浏览器、手机或终端（桌面 CLI）连接远�
 
 ## 下载与平台支持
 
-从 [官方网站](https://zyndeck.io/) 或 [GitHub Releases](https://github.com/zyndeck/zyndeck/releases) 下载与你的系统和 CPU 架构匹配的安装包；也可直接打开 [Web 客户端](https://web.zyndeck.io/)。
+从 [GitHub Releases](https://github.com/praneethilluru/ZynDeck/releases) 下载与你的系统和 CPU 架构匹配的安装包；也可直接打开 [Web 客户端](https://github.com/praneethilluru/ZynDeck)。
 
 | 平台 | 支持范围与安装要求 |
 | --- | --- |
@@ -112,7 +112,7 @@ ZynDeck 让你从电脑、浏览器、手机或终端（桌面 CLI）连接远�
 桌面客户端使用 Xmake 构建。准备 Git、Xmake 3.1.1 或更新版本，并按对应平台安装编译工具链与依赖，然后获取源码及子模块：
 
 ```bash
-git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
+git clone --recurse-submodules https://github.com/praneethilluru/ZynDeck.git
 cd zyndeck
 ```
 
@@ -127,7 +127,7 @@ cd zyndeck
 ### 通过设备 ID 连接
 
 1. **准备被控电脑。** 安装并运行 ZynDeck，切换至 ID 连接模式，等待显示“已连接服务器”，查看“本桌面”中的本机 ID 和密码。
-2. **发起连接。** 在另一台电脑的 ZynDeck 中输入被控电脑的 9 位 ID，点击“连接”；也可使用原生移动端或 [Web 客户端](https://web.zyndeck.io/)。
+2. **发起连接。** 在另一台电脑的 ZynDeck 中输入被控电脑的 9 位 ID，点击“连接”；也可使用原生移动端或 [Web 客户端](https://github.com/praneethilluru/ZynDeck)。
 3. **验证密码。** 输入被控电脑的密码。使用固定密码时，可勾选 **记住密码**，下次从 **近期连接** 重连。
 
 临时邀请另一台桌面客户端时，在被控电脑上展开 **固定密码 → 临时密码**，选择有效期和可连接次数。生成后点击 **复制邀请**，对方在连接密码框输入临时密码即可。过期或撤销后，临时密码不能再用于新连接，已建立的会话可继续使用。ID 模式的临时邀请需要信令服务支持。
@@ -320,11 +320,11 @@ CLI 通过设备 ID 连接，暂不提供 IP 直连、音频播放、文件传�
 
 ```sh
 # Codex
-codex plugin marketplace add zyndeck/zyndeck
+codex plugin marketplace add praneethilluru/ZynDeck
 codex plugin add zyndeck@zyndeck
 
 # Claude Code
-claude plugin marketplace add zyndeck/zyndeck
+claude plugin marketplace add praneethilluru/ZynDeck
 claude plugin install zyndeck@zyndeck
 ```
 
@@ -376,7 +376,7 @@ PC 端可控制和被控制，复用桌面界面与桌面墙；手机和平板�
 
 可自行部署信令与 TURN 中继服务，并在客户端“设置 → 常规 → 信令服务器”中启用。控制端与被控端需要接入同一服务。
 
-[部署指南](docs/SELF_HOSTING.md) · [客户端配置](docs/USER_GUIDE.md#self-hosting) · [服务端源码](https://github.com/zyndeck/zyndeck-server) · [Web 客户端部署](https://github.com/zyndeck/zyndeck-web-client)
+[部署指南](docs/SELF_HOSTING.md) · [客户端配置](docs/USER_GUIDE.md#self-hosting) · [服务端源码](https://github.com/praneethilluru/ZynDeck-server) · [Web 客户端部署](https://github.com/praneethilluru/ZynDeck-web-client)
 
 <a id="development"></a>
 
@@ -390,7 +390,7 @@ PC 端可控制和被控制，复用桌面界面与桌面墙；手机和平板�
 - [架构与集成](docs/README.md#构建与集成)：GUI 和连接架构、CLI / MCP 接口、各平台适配。
 - [版本与发布](docs/VERSIONING.md)：组件版本同步、发布编号及更新清单。
 
-在桌面端打开 **主菜单 → 反馈与建议 → 导出诊断日志**。在 iOS、Android 或鸿蒙移动端排查 ID 连接问题时，可在 **设置 → 关于** 中复制诊断 ID 或最近故障信息。提交问题时请注明故障时间、两端系统和版本、连接方式及复现步骤，分享前请检查日志和截图中的私人信息。[提交问题](https://github.com/zyndeck/zyndeck/issues) · [桌面诊断日志说明](docs/USER_GUIDE.md#feedback)
+在桌面端打开 **主菜单 → 反馈与建议 → 导出诊断日志**。在 iOS、Android 或鸿蒙移动端排查 ID 连接问题时，可在 **设置 → 关于** 中复制诊断 ID 或最近故障信息。提交问题时请注明故障时间、两端系统和版本、连接方式及复现步骤，分享前请检查日志和截图中的私人信息。[提交问题](https://github.com/praneethilluru/ZynDeck/issues) · [桌面诊断日志说明](docs/USER_GUIDE.md#feedback)
 
 <a id="sponsor"></a>
 

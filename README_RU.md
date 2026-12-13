@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/images/zyndeck-banner.svg" width="420" alt="Логотип ZynDeck" />
+  <img src="docs/images/zyndeck-banner-dark.svg" width="420" alt="Логотип ZynDeck" />
   <p>Лёгкий кроссплатформенный клиент удалённого рабочего стола для компьютера, браузера, телефона и терминала. В DeskHub можно видеть экраны нескольких компьютеров и управлять ими из одного окна.</p>
-  <p><a href="https://zyndeck.io/">Сайт</a> · <a href="https://github.com/zyndeck/zyndeck/releases">Скачать</a> · <a href="#quick-start">Быстрый старт</a> · <a href="#build">Сборка</a> · <a href="https://web.zyndeck.io/">Открыть веб-клиент</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_JA.md">日本語</a></p>
+  <p><a href="https://github.com/praneethilluru/ZynDeck/releases">Скачать</a> · <a href="#quick-start">Быстрый старт</a> · <a href="#build">Сборка</a> · <a href="https://github.com/praneethilluru/ZynDeck">Открыть веб-клиент</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_JA.md">日本語</a></p>
 </div>
 
 <div align="center">
@@ -10,11 +10,11 @@
 
 [![Клиенты](https://img.shields.io/badge/client-Desktop%20%7C%20Mobile%20%7C%20Web%20%7C%20CLI-2ea44f?style=flat)](#download)
 
-[![Релиз](https://img.shields.io/github/v/release/zyndeck/zyndeck?style=flat)](https://github.com/zyndeck/zyndeck/releases)
+[![Релиз](https://img.shields.io/github/v/release/praneethilluru/ZynDeck?style=flat)](https://github.com/praneethilluru/ZynDeck/releases)
 [![npm](https://img.shields.io/npm/v/%40chunkdash%2Fzyndeck-cli?style=flat)](https://www.npmjs.com/package/@zyndeck/cli)
-[![Сборка](https://img.shields.io/github/actions/workflow/status/zyndeck/zyndeck/build.yml?style=flat&label=build)](https://github.com/zyndeck/zyndeck/actions/workflows/build.yml)
+[![Сборка](https://img.shields.io/github/actions/workflow/status/praneethilluru/ZynDeck/build.yml?style=flat&label=build)](https://github.com/praneethilluru/ZynDeck/actions/workflows/build.yml)
 [![Лицензия GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat)](LICENSE)
-[![Звёзды на GitHub](https://img.shields.io/github/stars/zyndeck/zyndeck?style=flat&label=stars)](https://github.com/zyndeck/zyndeck/stargazers)
+[![Звёзды на GitHub](https://img.shields.io/github/stars/praneethilluru/ZynDeck?style=flat&label=stars)](https://github.com/praneethilluru/ZynDeck/stargazers)
 
 </div>
 
@@ -83,7 +83,7 @@ ZynDeck позволяет подключаться к компьютеру из
 
 ## Загрузка и поддерживаемые платформы
 
-Скачайте пакет для своей ОС и архитектуры процессора с [сайта проекта](https://zyndeck.io/) или со [страницы релизов GitHub](https://github.com/zyndeck/zyndeck/releases). Для подключения из браузера откройте [веб-клиент](https://web.zyndeck.io/).
+Скачайте пакет для своей ОС и архитектуры процессора с со [страницы релизов GitHub](https://github.com/praneethilluru/ZynDeck/releases). Для подключения из браузера откройте [веб-клиент](https://github.com/praneethilluru/ZynDeck).
 
 | Платформа | Что поддерживается и как установить |
 | --- | --- |
@@ -112,7 +112,7 @@ ZynDeck позволяет подключаться к компьютеру из
 Для настольного клиента установите Git, Xmake версии 3.1.1 или новее, инструменты сборки и зависимости для своей платформы. Затем клонируйте репозиторий вместе с подмодулями.
 
 ```bash
-git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
+git clone --recurse-submodules https://github.com/praneethilluru/ZynDeck.git
 cd zyndeck
 ```
 
@@ -127,7 +127,7 @@ cd zyndeck
 ### Подключение по ID устройства
 
 1. **Подготовьте удалённый компьютер.** Установите и запустите на нём ZynDeck, выберите режим ID и дождитесь подключения к серверу. В разделе **Локальный рабочий стол** появятся ID и пароль.
-2. **Начните подключение.** На другом компьютере введите девятизначный ID удалённого компьютера и нажмите **Подключиться**. Для подключения также можно использовать мобильное приложение или [веб-клиент](https://web.zyndeck.io/).
+2. **Начните подключение.** На другом компьютере введите девятизначный ID удалённого компьютера и нажмите **Подключиться**. Для подключения также можно использовать мобильное приложение или [веб-клиент](https://github.com/praneethilluru/ZynDeck).
 3. **Введите пароль.** Введите пароль удалённого компьютера. Если пароль постоянный, выберите **Запомнить пароль**, чтобы в следующий раз подключиться из раздела **Недавние подключения**.
 
 Чтобы временно предоставить доступ другому настольному клиенту, откройте на принимающем компьютере **Постоянный пароль → Временный пароль**. Укажите срок действия и число подключений, создайте пароль и нажмите **Копировать приглашение**. Получатель вводит его в обычном поле пароля. Истечение срока или отзыв приглашения блокирует новые подключения и сохраняет текущие сеансы. Для приглашений в режиме ID требуется совместимый сервер сигнализации.
@@ -320,11 +320,11 @@ zyndeck-cli 123456789 --renderer kitty
 
 ```sh
 # Codex
-codex plugin marketplace add zyndeck/zyndeck
+codex plugin marketplace add praneethilluru/ZynDeck
 codex plugin add zyndeck@zyndeck
 
 # Claude Code
-claude plugin marketplace add zyndeck/zyndeck
+claude plugin marketplace add praneethilluru/ZynDeck
 claude plugin install zyndeck@zyndeck
 ```
 
@@ -376,7 +376,7 @@ claude plugin install zyndeck@zyndeck
 
 Разверните собственные службы сигнализации и TURN. Затем в разделе **Настройки → Общие → Сервер сигнализации** добавьте и выберите сервер. Управляющее устройство и удалённый компьютер должны использовать один и тот же сервер.
 
-[Развёртывание сервера](docs/SELF_HOSTING_EN.md) · [Настройка клиента](docs/USER_GUIDE_EN.md#self-hosting) · [Исходный код сервера](https://github.com/zyndeck/zyndeck-server) · [Развёртывание веб-клиента](https://github.com/zyndeck/zyndeck-web-client)
+[Развёртывание сервера](docs/SELF_HOSTING_EN.md) · [Настройка клиента](docs/USER_GUIDE_EN.md#self-hosting) · [Исходный код сервера](https://github.com/praneethilluru/ZynDeck-server) · [Развёртывание веб-клиента](https://github.com/praneethilluru/ZynDeck-web-client)
 
 <a id="development"></a>
 
@@ -391,7 +391,7 @@ claude plugin install zyndeck@zyndeck
 - [Архитектура и интеграция](docs/README.md#构建与集成) (на китайском) — устройство графического клиента, установление соединений, интерфейсы CLI и MCP и поддержка платформ.
 - [Версии и релизы](docs/VERSIONING.md) (на китайском) — согласование версий компонентов, нумерация релизов и манифесты обновлений.
 
-В настольном клиенте откройте **Главное меню → Отзывы и предложения → Экспорт журналов диагностики**. При сбое подключения по ID в мобильном клиенте для iOS, Android или HarmonyOS откройте **Настройки → О программе**, чтобы скопировать диагностический ID или сведения о последней ошибке. В отчёте укажите время сбоя, ОС и версию клиента на обоих устройствах, режим подключения и шаги для воспроизведения. Перед публикацией проверьте журналы и снимки экрана на наличие личных данных. [Сообщить о проблеме](https://github.com/zyndeck/zyndeck/issues) · [Диагностические журналы настольного клиента](docs/USER_GUIDE_EN.md#feedback)
+В настольном клиенте откройте **Главное меню → Отзывы и предложения → Экспорт журналов диагностики**. При сбое подключения по ID в мобильном клиенте для iOS, Android или HarmonyOS откройте **Настройки → О программе**, чтобы скопировать диагностический ID или сведения о последней ошибке. В отчёте укажите время сбоя, ОС и версию клиента на обоих устройствах, режим подключения и шаги для воспроизведения. Перед публикацией проверьте журналы и снимки экрана на наличие личных данных. [Сообщить о проблеме](https://github.com/praneethilluru/ZynDeck/issues) · [Диагностические журналы настольного клиента](docs/USER_GUIDE_EN.md#feedback)
 
 <a id="sponsor"></a>
 

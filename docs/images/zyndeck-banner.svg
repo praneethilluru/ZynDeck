@@ -1,78 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="104" viewBox="0 0 468 104" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">ZynDeck</title>
-  <desc id="desc">ZynDeck logo and geometric wordmark</desc>
-  <defs>
-    <radialGradient id="ambientGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 32) rotate(52) scale(86)">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
-      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bgGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#151E30"/>
-      <stop offset="55%" stop-color="#0D1320"/>
-      <stop offset="100%" stop-color="#070A12"/>
-    </linearGradient>
-    <linearGradient id="rimGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.65"/>
-    </linearGradient>
-    <linearGradient id="topBlade" x1="28" y1="30" x2="96" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#67E8F9"/>
-      <stop offset="45%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#0EA5E9"/>
-    </linearGradient>
-    <linearGradient id="diagRibbon" x1="94" y1="30" x2="34" y2="98" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7DD3FC"/>
-      <stop offset="48%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#9333EA"/>
-    </linearGradient>
-    <linearGradient id="botBlade" x1="32" y1="80" x2="100" y2="98" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#A855F7"/>
-    </linearGradient>
-    <linearGradient id="zynGrad" x1="116" y1="18" x2="262" y2="86" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="55%" stop-color="#4F8CF6"/>
-      <stop offset="100%" stop-color="#6366F1"/>
-    </linearGradient>
-    <linearGradient id="deckGrad" x1="268" y1="18" x2="458" y2="86" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#818CF8"/>
-      <stop offset="60%" stop-color="#7C8BE6"/>
-      <stop offset="100%" stop-color="#94A3B8"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Emblem (84x84 at 10,10) -->
-  <g transform="translate(10, 10) scale(0.65625)">
-    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)"/>
-    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#ambientGlow)"/>
-    <rect x="6" y="6" width="116" height="116" rx="28" stroke="url(#rimGrad)" stroke-width="2.6"/>
-    <rect x="8.5" y="8.5" width="111" height="111" rx="25.5" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
-    <path d="M30 34C30 30.686 32.686 28 36 28H92C96.4 28 98.8 33.1 95.9 36.4L88.4 44H36C32.686 44 30 41.314 30 38V34Z" fill="url(#topBlade)"/>
-    <path d="M98 94C98 97.314 95.314 100 92 100H36C31.6 100 29.2 94.9 32.1 91.6L39.6 84H92C95.314 84 98 86.686 98 90V94Z" fill="url(#botBlade)"/>
-    <path d="M77.5 28H94.5C97.8 28 99.6 31.9 97.4 34.4L50.5 100H33.5C30.2 100 28.4 96.1 30.6 93.6L77.5 28Z" fill="url(#diagRibbon)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="72" viewBox="0 0 286 72" fill="none" role="img" aria-label="ZynDeck">
+  <g transform="translate(4, 6) scale(1.0)">
+    
+    <!-- Top display plane -->
+    <path d="M9 12H51.5L42.5 22.5H9V12Z" fill="#38BDF8"/>
+    <!-- Bottom display plane -->
+    <path d="M21.5 41.5H55V52H12.5L21.5 41.5Z" fill="#2563EB"/>
+    <!-- Precision diagonal fold ribbon -->
+    <path d="M39.5 12H54.5L24.5 52H9.5L39.5 12Z" fill="#0284C7"/>
+    <!-- Clean architectural bevel facets -->
+    <path d="M39.5 12H54.5L46.5 22.5H31.6L39.5 12Z" fill="#60A5FA" fill-opacity="0.55"/>
+    <path d="M24.5 52H9.5L17.5 41.5H32.4L24.5 52Z" fill="#1D4ED8" fill-opacity="0.65"/>
   </g>
-
-  <!-- Vector Wordmark: Zyn (Cyan -> Indigo) -->
-  <g fill="url(#zynGrad)">
-    <!-- Z -->
-    <path d="M116 22H158V31.5L128.5 68.5H158.5V78H115V68.5L144.5 31.5H116V22Z"/>
-    <!-- y -->
-    <path d="M167 38H177.5L186.5 64.5L195.5 38H205.5L190 81.5C187.3 89.2 182.5 93.5 175 93.5C172.3 93.5 169.8 93 168 92.2V83.6C169.6 84.2 171.3 84.5 172.9 84.5C176.7 84.5 178.9 82.6 180.5 78.2L181.1 76.5L167 38Z"/>
-    <!-- n -->
-    <path d="M214 38H224V43.8C226.8 39.6 231.2 37.2 236.8 37.2C245.5 37.2 251 43.2 251 53.5V78H241V55.2C241 48.8 237.6 45.6 232.6 45.6C227.3 45.6 224 49.4 224 56V78H214V38Z"/>
-  </g>
-
-  <!-- Vector Wordmark: Deck (Indigo -> Cool Periwinkle) -->
-  <g fill="url(#deckGrad)">
-    <!-- D -->
-    <path fill-rule="evenodd" d="M268 22H288C304.5 22 315 33 315 50C315 67 304.5 78 288 78H268V22ZM278.5 31.5V68.5H287.8C298.2 68.5 304.3 61.5 304.3 50C304.3 38.5 298.2 31.5 287.8 31.5H278.5Z"/>
-    <!-- e -->
-    <path fill-rule="evenodd" d="M342.5 37.2C354.6 37.2 362.2 46 362.2 58.6V61.2H333C333.8 67.3 338 70.8 344.1 70.8C348.8 70.8 352.2 69.1 354.8 66.2L360.8 71.7C357 76.4 351 78.8 343.7 78.8C330.8 78.8 322.8 70.2 322.8 58C322.8 45.6 330.8 37.2 342.5 37.2ZM333.2 53.8H352.2C351.7 48.2 348.2 44.8 342.7 44.8C337.4 44.8 334 48.2 333.2 53.8Z"/>
-    <!-- c -->
-    <path d="M389.5 37.2C397.5 37.2 403.5 41.1 406.2 47.6L397.5 51.6C395.9 47.7 393.2 45.6 389.3 45.6C383.2 45.6 379.5 50.4 379.5 58C379.5 65.6 383.2 70.4 389.3 70.4C393.4 70.4 396.2 68.2 397.9 64.2L406.5 68.2C403.6 74.9 397.6 78.8 389.5 78.8C377.1 78.8 369.2 70.3 369.2 58C369.2 45.7 377.1 37.2 389.5 37.2Z"/>
-    <!-- k -->
-    <path d="M415 20H425V54.8L441.5 38H454L437 55.2L455 78H442.4L429.8 61.8L425 66.5V78H415V20Z"/>
-  </g>
+  <path d="M102.78 54L76.67 54L76.67 48.86L94 24L77.68 24L77.68 18.24L102.30 18.24L102.30 23.38L85.02 48.24L102.78 48.24 M108.50 64.56Q107.45 64.56 106.44 64.39Q105.43 64.22 104.62 63.79L104.62 58.56Q105.24 58.70 106.13 58.85Q107.02 58.99 107.78 58.99Q109.94 58.99 110.93 58.01Q111.91 57.02 112.68 55.39L113.26 54L102.94 27.89L109.70 27.89L116.47 45.89L123.19 27.89L130.01 27.89L118.63 56.64Q117.62 59.14 116.18 60.91Q114.74 62.69 112.85 63.62Q110.95 64.56 108.50 64.56 M138.75 54L132.46 54L132.46 27.89L138.37 27.89L138.37 31.10Q139.28 29.47 140.91 28.51Q142.98 27.31 145.76 27.31Q148.64 27.31 150.87 28.56Q153.10 29.81 154.35 32.04Q155.60 34.27 155.60 37.20L155.60 54L149.31 54L149.31 38.69Q149.31 36.96 148.64 35.71Q147.97 34.46 146.79 33.77Q145.62 33.07 144.03 33.07Q142.50 33.07 141.30 33.77Q140.10 34.46 139.42 35.71Q138.75 36.96 138.75 38.69 M172.12 54L160.46 54L160.46 18.24L172.12 18.24Q177.78 18.24 181.98 20.52Q186.18 22.80 188.49 26.81Q190.79 30.82 190.79 36.10Q190.79 41.33 188.49 45.38Q186.18 49.44 181.98 51.72Q177.78 54 172.12 54M166.98 24L166.98 48.24L172.26 48.24Q175.91 48.24 178.58 46.73Q181.24 45.22 182.73 42.50Q184.22 39.79 184.22 36.10Q184.22 32.35 182.73 29.66Q181.24 26.98 178.58 25.49Q175.91 24 172.26 24 M206.83 54.58Q202.80 54.58 199.78 52.75Q196.75 50.93 195.07 47.81Q193.39 44.69 193.39 40.90Q193.39 36.96 195.10 33.91Q196.80 30.86 199.75 29.09Q202.70 27.31 206.35 27.31Q209.42 27.31 211.75 28.32Q214.08 29.33 215.71 31.10Q217.34 32.88 218.21 35.16Q219.07 37.44 219.07 40.08Q219.07 40.75 219 41.47Q218.93 42.19 218.74 42.72L199.92 42.72Q200.06 44.06 200.59 45.17Q201.41 47.04 203.06 48.05Q204.72 49.06 206.88 49.06Q209.04 49.06 210.55 48.14Q212.06 47.23 212.93 45.70L218.02 48.19Q217.25 50.06 215.62 51.50Q213.98 52.94 211.75 53.76Q209.52 54.58 206.83 54.58M200.06 37.92L212.35 37.92Q212.30 37.01 212.02 36.24Q211.34 34.51 209.88 33.50Q208.42 32.50 206.35 32.50Q204.38 32.50 202.85 33.48Q201.31 34.46 200.54 36.34Q200.21 37.10 200.06 37.92 M235.40 54.58Q231.51 54.58 228.42 52.78Q225.32 50.98 223.54 47.88Q221.77 44.78 221.77 40.90Q221.77 37.01 223.54 33.94Q225.32 30.86 228.42 29.09Q231.51 27.31 235.40 27.31Q238.18 27.31 240.58 28.30Q242.98 29.28 244.74 30.98Q246.49 32.69 247.26 35.04L241.74 37.44Q241.02 35.47 239.31 34.27Q237.61 33.07 235.40 33.07Q233.34 33.07 231.73 34.08Q230.12 35.09 229.21 36.86Q228.30 38.64 228.30 40.94Q228.30 43.25 229.21 45.02Q230.12 46.80 231.73 47.81Q233.34 48.82 235.40 48.82Q237.66 48.82 239.34 47.62Q241.02 46.42 241.74 44.40L247.26 46.90Q246.49 49.10 244.76 50.86Q243.03 52.61 240.63 53.59Q238.23 54.58 235.40 54.58 M257.30 54L251.01 54L251.01 17.66L257.30 17.66L257.30 38.26L267.18 27.89L275.01 27.89L265.36 38.40L275.20 54L268 54L260.66 42.38L257.30 46.03" fill="#F8FAFC"/>
 </svg>

@@ -3086,7 +3086,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     const std::string link(url);
     if (link.starts_with("https://")) OpenUrl(link);
   });
-  main->on_open_website([this] { OpenUrl("https://zyndeck.io"); });
+  main->on_open_website([this] { OpenUrl("https://github.com/praneethilluru/ZynDeck/releases"); });
   main->on_prepare_vb_cable([this] {
 #ifdef _WIN32
     std::lock_guard lock(incoming_microphone_mutex_);
@@ -3094,7 +3094,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_open_feedback_github([this, main] {
-    if (!OpenUrl("https://github.com/zyndeck/zyndeck/issues/new/choose")) {
+    if (!OpenUrl("https://github.com/praneethilluru/ZynDeck/issues/new/choose")) {
       main->set_feedback_succeeded(false);
       main->set_feedback_status(UiText(localization::Literal(
           "无法打开浏览器，请访问 GitHub 项目页面。", localization_language_index_)));
@@ -3304,28 +3304,38 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     }
     const std::string uri = lan::LanDiscovery::BuildPairingUri(
         local_id, lan_ip, lan_port, ClientPlatform(), password_saved_);
-    main->set_qr_pairing_uri(UiText(uri));
+    for (const auto& w : {ui_->main, ui_->wall}) {
+      w->set_qr_pairing_uri(UiText(uri));
+    }
     const auto qr_bitmap = qr::Encode(uri);
     const auto rgba = qr_bitmap.RenderRgba(6, 2);
     const int dim = (qr_bitmap.size + 4) * 6;
     if (!rgba.empty() && dim > 0) {
-      slint::SharedPixelBuffer<slint::Rgba8Pixel> pixels(dim, dim);
-      std::memcpy(pixels.begin(), rgba.data(), rgba.size());
-      main->set_qr_image(slint::Image(std::move(pixels)));
+      for (const auto& w : {ui_->main, ui_->wall}) {
+        slint::SharedPixelBuffer<slint::Rgba8Pixel> pixels(dim, dim);
+        std::memcpy(pixels.begin(), rgba.data(), rgba.size());
+        w->set_qr_image(slint::Image(std::move(pixels)));
+      }
     }
   });
   main->on_generate_guest_link([this, main](bool view_only, int expiry_idx) {
     const int minutes = expiry_idx == 0 ? 15 : (expiry_idx == 2 ? 240 : 60);
-    ui_->guest_link.Generate(client_id_, view_only, minutes);
-    main->set_guest_link_active(ui_->guest_link.active);
-    main->set_guest_link_url(UiText(ui_->guest_link.url));
-    main->set_guest_link_expires(UiText(ui_->guest_link.RemainingLabel()));
+    const std::string lan_ip = std::string(main->get_lan_listener_ip());
+    const std::string host_hint = lan_ip.empty() ? "" : ("http://" + lan_ip + ":8080");
+    ui_->guest_link.Generate(client_id_, host_hint, view_only, minutes);
+    for (const auto& w : {ui_->main, ui_->wall}) {
+      w->set_guest_link_active(ui_->guest_link.active);
+      w->set_guest_link_url(UiText(ui_->guest_link.url));
+      w->set_guest_link_expires(UiText(ui_->guest_link.RemainingLabel()));
+    }
   });
-  main->on_revoke_guest_link([this, main] {
+  main->on_revoke_guest_link([this] {
     ui_->guest_link.Revoke();
-    main->set_guest_link_active(false);
-    main->set_guest_link_url("");
-    main->set_guest_link_expires("Inactive");
+    for (const auto& w : {ui_->main, ui_->wall}) {
+      w->set_guest_link_active(false);
+      w->set_guest_link_url("");
+      w->set_guest_link_expires("Inactive");
+    }
   });
   main->on_toggle_mcp_bridge([this](bool enabled) {
     ui_->mcp_bridge.SetEnabled(enabled);

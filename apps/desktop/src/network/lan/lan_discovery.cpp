@@ -9,6 +9,7 @@
 #include <array>
 #include <cctype>
 #include <cstdio>
+#include <functional>
 #include <sstream>
 
 #include "lan_identity.h"

@@ -22,14 +22,14 @@ def git(*args, cwd=ROOT):
 
 def write_pages(output, catalog, additional, revision, minirtc):
     """Small navigation catalog and separate, offline-selectable license documents."""
-    source = f'https://github.com/zyndeck/zyndeck/tree/{revision}'
+    source = f'https://github.com/praneethilluru/ZynDeck/tree/{revision}'
     mini_source = f'https://github.com/kunkundi/minirtc/tree/{minirtc}'
     components = []
     for entry in catalog['components']:
-        if entry['id'] not in COMPONENTS | {'crossdesk'}:
+        if entry['id'] not in COMPONENTS | {'zyndeck'}:
             continue
         component = dict(entry)
-        if component['id'] == 'crossdesk':
+        if component['id'] == 'zyndeck':
             component['sourceURL'] = source
             component['documents'] = [
                 {'title': 'LICENSE', 'text': (ROOT / 'LICENSE').read_text()},

@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/images/zyndeck-banner.svg" width="420" alt="左にアイコン、右に 2 色のワードマークを配した ZynDeck のロゴ" />
+  <img src="docs/images/zyndeck-banner-dark.svg" width="420" alt="左にアイコン、右に 2 色のワードマークを配した ZynDeck のロゴ" />
   <p>コンピューター、ブラウザ、モバイルデバイス、ターミナルから使える軽量なクロスプラットフォームのリモートデスクトップです。DeskHub で複数のデスクトップをまとめて表示・操作できます。</p>
-  <p><a href="https://zyndeck.io/">Web サイト</a> · <a href="https://github.com/zyndeck/zyndeck/releases">ダウンロード</a> · <a href="#quick-start">クイックスタート</a> · <a href="#build">ビルドガイド</a> · <a href="https://web.zyndeck.io/">Web クライアントを開く</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_RU.md">Русский</a></p>
+  <p><a href="https://github.com/praneethilluru/ZynDeck/releases">ダウンロード</a> · <a href="#quick-start">クイックスタート</a> · <a href="#build">ビルドガイド</a> · <a href="https://github.com/praneethilluru/ZynDeck">Web クライアントを開く</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_RU.md">Русский</a></p>
 </div>
 
 <div align="center">
@@ -10,11 +10,11 @@
 
 [![Clients](https://img.shields.io/badge/client-Desktop%20%7C%20Mobile%20%7C%20Web%20%7C%20CLI-2ea44f?style=flat)](#download)
 
-[![Release](https://img.shields.io/github/v/release/zyndeck/zyndeck?style=flat)](https://github.com/zyndeck/zyndeck/releases)
+[![Release](https://img.shields.io/github/v/release/praneethilluru/ZynDeck?style=flat)](https://github.com/praneethilluru/ZynDeck/releases)
 [![npm](https://img.shields.io/npm/v/%40chunkdash%2Fzyndeck-cli?style=flat)](https://www.npmjs.com/package/@zyndeck/cli)
-[![Build](https://img.shields.io/github/actions/workflow/status/zyndeck/zyndeck/build.yml?style=flat&label=build)](https://github.com/zyndeck/zyndeck/actions/workflows/build.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/praneethilluru/ZynDeck/build.yml?style=flat&label=build)](https://github.com/praneethilluru/ZynDeck/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/zyndeck/zyndeck?style=flat&label=stars)](https://github.com/zyndeck/zyndeck/stargazers)
+[![Stars](https://img.shields.io/github/stars/praneethilluru/ZynDeck?style=flat&label=stars)](https://github.com/praneethilluru/ZynDeck/stargazers)
 
 </div>
 
@@ -83,7 +83,7 @@ ZynDeck は、デスクトップ、ブラウザ、モバイル、ターミナル
 
 ## ダウンロードと対応プラットフォーム
 
-[Web サイト](https://zyndeck.io/) または [GitHub Releases](https://github.com/zyndeck/zyndeck/releases) から、お使いの OS と CPU アーキテクチャに合ったパッケージを入手するか、[Web クライアント](https://web.zyndeck.io/) を直接開いてください。
+[GitHub Releases](https://github.com/praneethilluru/ZynDeck/releases) から、お使いの OS と CPU アーキテクチャに合ったパッケージを入手するか、[Web クライアント](https://github.com/praneethilluru/ZynDeck) を直接開いてください。
 
 | プラットフォーム | 対応状況とインストール |
 | --- | --- |
@@ -112,7 +112,7 @@ ZynDeck は、デスクトップ、ブラウザ、モバイル、ターミナル
 デスクトップクライアントは Xmake を使用します。Git、Xmake 3.1.1 以降、お使いのプラットフォーム用のツールチェーンと依存関係をインストールしてから、ソースとサブモジュールをクローンします。
 
 ```bash
-git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
+git clone --recurse-submodules https://github.com/praneethilluru/ZynDeck.git
 cd zyndeck
 ```
 
@@ -127,7 +127,7 @@ cd zyndeck
 ### デバイス ID で接続する
 
 1. **ホストを準備します。** 操作したいコンピューターに ZynDeck をインストールして起動し、ID モードを選択して、サーバーに接続済みの状態になるまで待ちます。その後、**ローカルデスクトップ** で ID とパスワードを確認します。
-2. **接続します。** 別のコンピューターでホストの 9 桁の ID を入力し、**接続** をクリックします。ネイティブのモバイルクライアントや [Web クライアント](https://web.zyndeck.io/) からも接続できます。
+2. **接続します。** 別のコンピューターでホストの 9 桁の ID を入力し、**接続** をクリックします。ネイティブのモバイルクライアントや [Web クライアント](https://github.com/praneethilluru/ZynDeck) からも接続できます。
 3. **パスワードを入力します。** ホストのパスワードを入力します。固定パスワードの場合は **パスワードを記憶する** を選ぶと、次回は **最近の接続** から再接続できます。
 
 別のデスクトップから一時的に接続するには、ホスト側で **固定パスワード → 一時パスワード** を開き、有効期間と接続回数を指定してパスワードを生成します。**招待をコピー** で共有し、相手には通常のパスワード欄に入力してもらいます。期限切れや取り消しの後も、接続済みのセッションは継続します。ID モードでの招待には対応するシグナリングサーバーが必要です。
@@ -320,11 +320,11 @@ Codex と Claude Code 向けの ZynDeck プラグインには、デスクトッ�
 
 ```sh
 # Codex
-codex plugin marketplace add zyndeck/zyndeck
+codex plugin marketplace add praneethilluru/ZynDeck
 codex plugin add zyndeck@zyndeck
 
 # Claude Code
-claude plugin marketplace add zyndeck/zyndeck
+claude plugin marketplace add praneethilluru/ZynDeck
 claude plugin install zyndeck@zyndeck
 ```
 
@@ -376,7 +376,7 @@ PC 版クライアントは操作側とホストの両方として動作し、�
 
 独自のシグナリングサービスと TURN サービスをホストし、**設定 → 一般 → シグナリングサーバー** でサーバーを追加して選択します。操作側とホストの両方が同じサービスを使用する必要があります。
 
-[デプロイガイド](docs/SELF_HOSTING_EN.md) · [クライアントの設定](docs/USER_GUIDE_EN.md#self-hosting) · [サーバーのソース](https://github.com/zyndeck/zyndeck-server) · [Web クライアントのデプロイ](https://github.com/zyndeck/zyndeck-web-client)
+[デプロイガイド](docs/SELF_HOSTING_EN.md) · [クライアントの設定](docs/USER_GUIDE_EN.md#self-hosting) · [サーバーのソース](https://github.com/praneethilluru/ZynDeck-server) · [Web クライアントのデプロイ](https://github.com/praneethilluru/ZynDeck-web-client)
 
 <a id="development"></a>
 
@@ -391,7 +391,7 @@ PC 版クライアントは操作側とホストの両方として動作し、�
 - [アーキテクチャと連携](docs/README.md#构建与集成)（中国語）: GUI と接続のアーキテクチャ、CLI / MCP のインターフェイス、対応プラットフォーム。
 - [バージョンとリリース](docs/VERSIONING.md)（中国語）: コンポーネントのバージョン同期、リリース番号、更新マニフェスト。
 
-デスクトップでは **メインメニュー → フィードバック・ご提案 → 診断ログをエクスポート** を開きます。iOS、Android、HarmonyOS のモバイル端末で ID 接続に問題がある場合は、**設定 → 概要** で診断 ID や直近のエラー情報をコピーできます。報告には発生時刻、両端の OS とクライアントのバージョン、接続モード、再現手順を添えてください。共有前にログとスクリーンショットに個人情報が含まれていないか確認してください。[問題を報告](https://github.com/zyndeck/zyndeck/issues) · [デスクトップの診断ログ](docs/USER_GUIDE_EN.md#feedback)
+デスクトップでは **メインメニュー → フィードバック・ご提案 → 診断ログをエクスポート** を開きます。iOS、Android、HarmonyOS のモバイル端末で ID 接続に問題がある場合は、**設定 → 概要** で診断 ID や直近のエラー情報をコピーできます。報告には発生時刻、両端の OS とクライアントのバージョン、接続モード、再現手順を添えてください。共有前にログとスクリーンショットに個人情報が含まれていないか確認してください。[問題を報告](https://github.com/praneethilluru/ZynDeck/issues) · [デスクトップの診断ログ](docs/USER_GUIDE_EN.md#feedback)
 
 <a id="sponsor"></a>
 

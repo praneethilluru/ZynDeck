@@ -1,9 +1,12 @@
 <div align="center">
-  <img src="docs/images/zyndeck-banner.svg" width="440" alt="ZynDeck logo and wordmark" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/zyndeck-banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/zyndeck-banner-light.svg" />
+    <img src="docs/images/zyndeck-banner-dark.svg" width="380" alt="ZynDeck" />
+  </picture>
   <p><strong>Hardware-accelerated, zero-latency cross-platform remote desktop with AI MCP control, multi-device wall, and instant P2P workflows.</strong></p>
   <p>
-    <a href="https://zyndeck.io/">Website</a> ·
-    <a href="https://github.com/zyndeck/zyndeck/releases">Download</a> ·
+    <a href="https://github.com/praneethilluru/ZynDeck/releases">Download</a> ·
     <a href="#feature-comparison">Compare vs AnyDesk &amp; TeamViewer</a> ·
     <a href="#ai-agent--mcp-bridge">MCP Integration</a> ·
     <a href="#local-build">Build Guide</a> ·

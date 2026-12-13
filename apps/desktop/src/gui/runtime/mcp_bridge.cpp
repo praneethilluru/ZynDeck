@@ -1,11 +1,14 @@
 #include "mcp_bridge.h"
 
 #include <asio/ip/tcp.hpp>
+#include <asio/read.hpp>
 #include <asio/read_until.hpp>
 #include <asio/streambuf.hpp>
 #include <asio/write.hpp>
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <ctime>
 #include <sstream>
@@ -146,8 +149,45 @@ void McpBridge::RunServer() {
     if (ec) continue;
 
     std::istream req_stream(&req_buf);
-    std::string method, path;
-    req_stream >> method >> path;
+    std::string method, path, version;
+    req_stream >> method >> path >> version;
+    std::string rest_line;
+    std::getline(req_stream, rest_line);
+
+    size_t content_length = 0;
+    std::string header_line;
+    while (std::getline(req_stream, header_line)) {
+      if (!header_line.empty() && header_line.back() == '\r') {
+        header_line.pop_back();
+      }
+      if (header_line.empty()) break;
+      const auto colon = header_line.find(':');
+      if (colon == std::string::npos) continue;
+      std::string key = header_line.substr(0, colon);
+      for (auto& ch : key) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+      if (key == "content-length") {
+        try {
+          content_length = static_cast<size_t>(std::stoul(header_line.substr(colon + 1)));
+        } catch (...) {
+          content_length = 0;
+        }
+      }
+    }
+
+    std::string req_body;
+    if (content_length > 0 && content_length <= 65536) {
+      req_body.resize(content_length);
+      const size_t already = req_buf.size();
+      const size_t copy_len = std::min(already, content_length);
+      if (copy_len > 0) {
+        req_stream.read(req_body.data(), static_cast<std::streamsize>(copy_len));
+      }
+      if (copy_len < content_length) {
+        asio::read(client,
+                   asio::buffer(req_body.data() + copy_len, content_length - copy_len),
+                   ec);
+      }
+    }
 
     nlohmann::json body{
         {"app", "ZynDeck"},
@@ -159,7 +199,64 @@ void McpBridge::RunServer() {
                    "zyndeck_action", "zyndeck_clipboard_sync", "zyndeck_files_transfer"}},
     };
 
-    if (path.rfind("/mcp/request", 0) == 0) {
+    if (method == "POST" && !req_body.empty()) {
+      try {
+        const auto rpc = nlohmann::json::parse(req_body);
+        const std::string rpc_method = rpc.value("method", std::string{});
+        const auto rpc_id = rpc.contains("id") ? rpc["id"] : nlohmann::json(nullptr);
+        if (rpc_method == "initialize") {
+          body = {
+              {"jsonrpc", "2.0"},
+              {"id", rpc_id},
+              {"result", {
+                  {"protocolVersion", "2024-11-05"},
+                  {"capabilities", {{"tools", {{"listChanged", false}}}}},
+                  {"serverInfo", {{"name", "zyndeck-bridge"}, {"version", "1.7.10"}}},
+              }},
+          };
+          RecordAction("MCP Client", "initialize", "Connected", "approved");
+        } else if (rpc_method == "tools/list") {
+          body = {
+              {"jsonrpc", "2.0"},
+              {"id", rpc_id},
+              {"result", {
+                  {"tools", nlohmann::json::array({
+                      {{"name", "zyndeck_list_devices"}, {"description", "List local LAN & recent ZynDeck devices"}},
+                      {{"name", "zyndeck_screenshot"}, {"description", "Capture active session frame"}},
+                      {{"name", "zyndeck_action"}, {"description", "Send gated pointer/keyboard automation step"}},
+                      {{"name", "zyndeck_clipboard_sync"}, {"description", "Read or sync session clipboard"}},
+                  })},
+              }},
+          };
+        } else if (rpc_method == "tools/call") {
+          const auto params = rpc.value("params", nlohmann::json::object());
+          const std::string tool_name = params.value("name", std::string{"zyndeck_action"});
+          const int mode = permission_mode_.load();
+          std::string outcome = "approved";
+          if (mode == 0 && tool_name != "zyndeck_list_devices" && tool_name != "zyndeck_screenshot") {
+            outcome = "blocked";
+            RecordAction("MCP Agent", tool_name, "Blocked (Observe Only)", "blocked");
+          } else if (mode == 1 && tool_name != "zyndeck_list_devices") {
+            outcome = "pending_user_approval";
+            EnqueueApproval("MCP Agent", tool_name, "Requested permission via JSON-RPC");
+          } else {
+            RecordAction("MCP Agent", tool_name, "Auto-approved", "approved");
+          }
+          body = {
+              {"jsonrpc", "2.0"},
+              {"id", rpc_id},
+              {"result", {
+                  {"content", nlohmann::json::array({{{"type", "text"}, {"text", outcome}}})},
+                  {"isError", outcome == "blocked"},
+              }},
+          };
+        } else {
+          body = {{"jsonrpc", "2.0"}, {"id", rpc_id}, {"result", nlohmann::json::object()}};
+        }
+      } catch (...) {
+        body = {{"jsonrpc", "2.0"}, {"error", {{"code", -32700}, {"message", "Parse error"}}}};
+      }
+    } else if (path.rfind("/mcp/request", 0) == 0) {
       const int mode = permission_mode_.load();
       if (mode == 0) {
         RecordAction("External Agent", "control.request", "Denied (Observe Only)", "blocked");

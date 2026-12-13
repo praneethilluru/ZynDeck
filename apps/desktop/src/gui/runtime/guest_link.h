@@ -22,8 +22,8 @@ struct GuestLinkSession {
   std::string url;
   uint64_t expires_epoch_s = 0;
 
-  void Generate(const std::string& device_id, bool view_only_mode,
-                int minutes) {
+  void Generate(const std::string& device_id, const std::string& host_hint,
+                bool view_only_mode, int minutes) {
     unsigned char raw[12]{};
     RAND_bytes(raw, sizeof(raw));
     static constexpr char kHex[] = "0123456789abcdef";
@@ -46,7 +46,8 @@ struct GuestLinkSession {
     for (char c : device_id) {
       if (c >= '0' && c <= '9') compact_id.push_back(c);
     }
-    url = "https://web.zyndeck.io/#guest=" + token +
+    const std::string base = host_hint.empty() ? "http://127.0.0.1:8080" : host_hint;
+    url = base + "/#guest=" + token +
           (compact_id.empty() ? "" : "&id=" + compact_id) +
           "&mode=" + (view_only ? "observe" : "control") +
           "&exp=" + std::to_string(expires_epoch_s);
