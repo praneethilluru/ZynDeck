@@ -3817,7 +3817,7 @@ void GuiApplication::BindStreamCallbacks(StreamView& view) {
         std::chrono::system_clock::now().time_since_epoch()).count();
     const std::string filename = "zyndeck_" + std::to_string(epoch_s) + ".png";
     const auto file_path = dir / filename;
-    if (stbi_write_png(Utf8FromPath(file_path).c_str(), width, height, 4,
+    if (stbi_write_png(PathToUtf8(file_path).c_str(), width, height, 4,
                        rgba.data(), width * 4) != 0) {
       stream->set_screenshot_notice(UiText("Saved screenshot: " + filename));
     } else {
@@ -5217,8 +5217,10 @@ void GuiApplication::SyncMainWindow() {
       unsigned lan_port = 52888;
       if (lan_) {
         try {
-          const auto addrs = lan_->identity().Addresses();
-          if (!addrs.empty()) lan_port = lan_->PortFor(addrs.front());
+          const auto interfaces = lan::LocalIpInterfaces();
+          if (!interfaces.empty()) {
+            lan_port = lan_->PortFor(interfaces.front().address);
+          }
         } catch (...) {
         }
       }
