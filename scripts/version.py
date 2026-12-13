@@ -113,7 +113,7 @@ def fields(snapshot, component):
         return {"version": [Field("apps/desktop/xmake/options.lua", r'option\("CROSSDESK_VERSION"\)\s*set_default\("(?P<value>[^"\n]+)"\)')]}
     if component == "android":
         return {key: [Field("apps/android/gradle.properties", rf'^{prop}=(?P<value>[^\r\n]+)\r?$')]
-                for key, prop in (("version", "crossdeskVersionName"), ("build", "crossdeskVersionCode"))}
+                for key, prop in (("version", "zyndeckVersionName"), ("build", "zyndeckVersionCode"))}
     if component == "ios":
         return {key: [Field("apps/ios/ZynDeckMobile.xcodeproj/project.pbxproj",
                             rf'^\s*{prop} = (?P<value>[^;\r\n]+);', multiple=True)]

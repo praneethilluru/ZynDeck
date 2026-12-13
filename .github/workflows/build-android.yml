@@ -232,8 +232,8 @@ jobs:
           log="${RUNNER_TEMP}/gradle-assemble.log"
           for attempt in 1 2 3; do
             if ./gradlew --no-daemon --stacktrace \
-                -PcrossdeskVersionName="${ANDROID_VERSION_NAME}" \
-                -PcrossdeskVersionCode="${ANDROID_VERSION_CODE}" \
+                -PzyndeckVersionName="${ANDROID_VERSION_NAME}" \
+                -PzyndeckVersionCode="${ANDROID_VERSION_CODE}" \
                 :app:assembleDebug :app:assembleRelease 2>&1 | tee "$log"; then
               break
             else
