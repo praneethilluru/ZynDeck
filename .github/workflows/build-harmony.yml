@@ -1,25 +1,10 @@
 name: Build HarmonyOS
 
 on:
+  push:
+    tags: ["harmony-v*"]
   workflow_dispatch:
   workflow_call:
-  pull_request:
-    paths:
-      - ".github/workflows/build-harmony.yml"
-      - ".github/workflows/build.yml"
-      - ".gitmodules"
-      - "LICENSE"
-      - "PRIVACY.md"
-      - "apps/harmony/**"
-      - "apps/desktop/**"
-      - "apps/android/licenses/**"
-      - "apps/ios/ZynDeckMobile/Resources/ThirdPartyLicenses.json"
-      - "deps/submodules/minirtc"
-      - "deps/thirdparty/slint/**"
-      - "libs/**"
-      - "localization/catalog.json"
-      - "scripts/version.py"
-      - "version.json"
 
 permissions:
   contents: read

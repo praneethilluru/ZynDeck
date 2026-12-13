@@ -181,8 +181,10 @@ jobs:
 
       - name: Install Linux headless runtime dependencies
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends xvfb xfce4 dbus
+          if ! dpkg -s xvfb xfce4 dbus >/dev/null 2>&1; then
+            apt-get update
+            apt-get install -y --no-install-recommends xvfb xfce4 dbus
+          fi
 
       - name: Package
         run: |
@@ -241,7 +243,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && fromJSON('[{"arch":"x64","binary_arch":"x86_64","runner":"macos-26-intel","cache-key":"intel-macos26-xcode26.6-min14","out-dir":"./build/macosx/x86_64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_x64.sh"},{"arch":"arm64","binary_arch":"arm64","runner":"macos-26","cache-key":"arm-macos26-xcode26.6-min14","out-dir":"./build/macosx/arm64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_arm64.sh"}]') || fromJSON('[{"arch":"arm64","binary_arch":"arm64","runner":"macos-26","cache-key":"arm-macos26-xcode26.6-min14","out-dir":"./build/macosx/arm64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_arm64.sh"}]') }}
+        include:
+          - arch: x64
+            binary_arch: x86_64
+            runner: macos-26-intel
+            cache-key: intel-macos26-xcode26.6-min14
+            out-dir: ./build/macosx/x86_64/release/zyndeck
+            package_script: ./apps/desktop/scripts/macos/pkg_x64.sh
+          - arch: arm64
+            binary_arch: arm64
+            runner: macos-26
+            cache-key: arm-macos26-xcode26.6-min14
+            out-dir: ./build/macosx/arm64/release/zyndeck
+            package_script: ./apps/desktop/scripts/macos/pkg_arm64.sh
 
     steps:
       - name: Validate macOS signing secrets
@@ -276,12 +290,14 @@ jobs:
             exit 1
           fi
 
-      - name: Cache xmake dependencies
-        uses: actions/cache@v5
+      - name: Restore xmake dependencies
+        id: macos-deps-cache
+        uses: actions/cache/restore@v5
         with:
           path: ~/.xmake/packages
-          key: "${{ runner.os }}-xmake-deps-${{ matrix.cache-key }}-${{ github.run_id }}"
+          key: ${{ runner.os }}-xmake-deps-v2-${{ matrix.cache-key }}-${{ hashFiles('xmake.lua', 'apps/desktop/xmake/**', 'deps/submodules/minirtc/xmake.lua', 'deps/submodules/minirtc/thirdparty/**', 'deps/thirdparty/**') }}
           restore-keys: |
+            ${{ runner.os }}-xmake-deps-v2-${{ matrix.cache-key }}-
             ${{ runner.os }}-xmake-deps-${{ matrix.cache-key }}-
 
       - name: Checkout code
@@ -295,13 +311,22 @@ jobs:
         with:
           minimum-version: ${{ env.XMAKE_MIN_VERSION }}
 
-      - name: Update xmake repositories
-        run: xmake repo -u
+      - name: Configure and prepare xmake dependencies
+        run: |
+          if [[ "${{ steps.macos-deps-cache.outputs.cache-hit }}" != "true" ]]; then
+            xmake repo -u
+          fi
+          xmake f --target_minver=${MACOSX_DEPLOYMENT_TARGET} --ZYNDECK_VERSION=${VERSION_NUM} --USE_CUDA=false -y
+
+      - name: Save xmake dependencies
+        if: steps.macos-deps-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.xmake/packages
+          key: ${{ steps.macos-deps-cache.outputs.cache-primary-key }}
 
       - name: Build ZynDeck
-        run: |
-          xmake f --target_minver=${MACOSX_DEPLOYMENT_TARGET} --ZYNDECK_VERSION=${VERSION_NUM} --USE_CUDA=false -y
-          xmake b -y zyndeck
+        run: xmake b -y zyndeck
 
       - name: Import Developer ID certificates and notarization credentials
         id: macos_signing
@@ -398,13 +423,6 @@ jobs:
     permissions:
       contents: read
 
-  # HarmonyOS mobile (also available as a standalone workflow)
-  build-harmony:
-    name: Build HarmonyOS Mobile
-    uses: ./.github/workflows/build-harmony.yml
-    permissions:
-      contents: read
-
   # Windows
   build-windows:
     name: Build on Windows ${{ matrix.arch }}
@@ -412,7 +430,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && fromJSON('[{"arch":"x64","cuda":"true","cache":"intel"},{"arch":"x86","cuda":"false","cache":"x86"}]') || fromJSON('[{"arch":"x64","cuda":"true","cache":"intel"}]') }}
+        include:
+          - arch: x64
+            cuda: "true"
+            cache: intel
+          - arch: x86
+            cuda: "false"
+            cache: x86
     runs-on: windows-2022
     env:
       VERSION_NUM: ${{ needs.prepare-version.outputs.version }}
@@ -421,12 +445,14 @@ jobs:
       AMD_AMF_SDK_DIR: ${{ github.workspace }}/build/amf-sdk
       XMAKE_GLOBALDIR: D:\xmake_global
     steps:
-      - name: Cache xmake dependencies
-        uses: actions/cache@v5
+      - name: Restore xmake dependencies
+        id: win-deps-cache
+        uses: actions/cache/restore@v5
         with:
           path: D:\xmake_global\.xmake\packages
-          key: "${{ runner.os }}-xmake-deps-${{ matrix.cache }}-${{ github.run_id }}"
+          key: ${{ runner.os }}-xmake-deps-v2-${{ matrix.cache }}-${{ hashFiles('xmake.lua', 'apps/desktop/xmake/**', 'deps/submodules/minirtc/xmake.lua', 'deps/submodules/minirtc/thirdparty/**', 'deps/thirdparty/**') }}
           restore-keys: |
+            ${{ runner.os }}-xmake-deps-v2-${{ matrix.cache }}-
             ${{ runner.os }}-xmake-deps-${{ matrix.cache }}-
 
       - name: Checkout code
@@ -454,13 +480,15 @@ jobs:
         if: matrix.arch == 'x64'
         working-directory: ${{ runner.temp }}
         run: |
-          xmake repo -u
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ("${{ steps.win-deps-cache.outputs.cache-hit }}" -ne "true") {
+            xmake repo -u
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           xmake create cuda
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Push-Location cuda
           xmake g --theme=plain
-          xmake require -vy '--extra={system=false}' "cuda 12.6.3"
+          xmake require -y '--extra={system=false}' "cuda 12.6.3"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $info = xmake require --info '--extra={system=false}' "cuda 12.6.3"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -472,7 +500,7 @@ jobs:
           Write-Host "Resolved CUDA_PATH = $cudaPath"
           Pop-Location
 
-      - name: Build and package Windows installer
+      - name: Configure and prepare Windows xmake dependencies
         shell: pwsh
         run: |
           $amfArgs = @()
@@ -481,6 +509,17 @@ jobs:
           }
           xmake f -p windows -a $env:WINDOWS_ARCH -m release --ZYNDECK_VERSION=$env:VERSION_NUM --ZYNDECK_PORTABLE=false --USE_CUDA=$env:USE_CUDA @amfArgs -y
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Save xmake dependencies
+        if: steps.win-deps-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: D:\xmake_global\.xmake\packages
+          key: ${{ steps.win-deps-cache.outputs.cache-primary-key }}
+
+      - name: Build and package Windows installer
+        shell: pwsh
+        run: |
           xmake b -y zyndeck
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./apps/desktop/scripts/windows/pkg.ps1 -Version $env:VERSION_NUM -Arch $env:WINDOWS_ARCH
@@ -575,7 +614,7 @@ jobs:
   release:
     name: Publish Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [prepare-version, build-linux, build-macos, build-android, sign-android, build-windows, build-harmony]
+    needs: [prepare-version, build-linux, build-macos, build-android, sign-android, build-windows]
     runs-on: ubuntu-latest
     concurrency:
       group: publish-release-metadata
