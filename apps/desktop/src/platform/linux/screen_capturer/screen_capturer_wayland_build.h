@@ -9,7 +9,7 @@
 
 #if defined(CROSSDESK_HAS_WAYLAND_CAPTURER) && CROSSDESK_HAS_WAYLAND_CAPTURER
 
-#define CROSSDESK_WAYLAND_BUILD_ENABLED 1
+#define ZYNDECK_WAYLAND_BUILD_ENABLED 1
 
 #include <dbus/dbus.h>
 #include <pipewire/keys.h>
@@ -39,7 +39,7 @@
 
 #else
 
-#define CROSSDESK_WAYLAND_BUILD_ENABLED 0
+#define ZYNDECK_WAYLAND_BUILD_ENABLED 0
 
 #endif
 

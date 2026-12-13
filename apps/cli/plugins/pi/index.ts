@@ -34,10 +34,10 @@ export default function crossdesk(pi: ExtensionAPI) {
         return;
       }
       if (stop) { ctx.ui.notify("A ZynDeck view is already open", "warning"); return; }
-      const configuredAspect = process.env.CROSSDESK_CELL_ASPECT?.trim();
+      const configuredAspect = process.env.ZYNDECK_CELL_ASPECT?.trim();
       const manualAspect = !configuredAspect || configuredAspect === "auto" ? undefined : Number(configuredAspect);
       if (manualAspect !== undefined && !validAspect(manualAspect)) {
-        ctx.ui.notify("CROSSDESK_CELL_ASPECT must be auto or a width/height ratio from 0.2 to 2", "warning");
+        ctx.ui.notify("ZYNDECK_CELL_ASPECT must be auto or a width/height ratio from 0.2 to 2", "warning");
         return;
       }
       const device = (args.trim() || await ctx.ui.input("ZynDeck device ID", "9 digits"))?.trim();
@@ -95,7 +95,7 @@ export default function crossdesk(pi: ExtensionAPI) {
           const finish = () => { if (closed) return; closed = true; cleanup(); stop = undefined; lines = []; done(); };
           stop = finish;
           const fail = (reason: string) => { bridgeStopped = true; error = clean(reason); cleanup(); tui.requestRender(); };
-          child = spawn(process.env.CROSSDESK_CLI || "zyndeck-cli", ["bridge", "--stdio", "--password-fd", "3"], {
+          child = spawn(process.env.ZYNDECK_CLI || "zyndeck-cli", ["bridge", "--stdio", "--password-fd", "3"], {
             shell: false, stdio: ["pipe", "pipe", "pipe", "pipe"],
           });
           const processChild = child;
@@ -114,7 +114,7 @@ export default function crossdesk(pi: ExtensionAPI) {
           secrets.on("error", () => fail("Credential channel closed"));
           secrets.end(password + "\n"); password = undefined;
           child.stderr?.resume(); // Never insert native diagnostics in the TUI or chat.
-          child.on("error", () => fail("Cannot start zyndeck-cli; check CROSSDESK_CLI or PATH"));
+          child.on("error", () => fail("Cannot start zyndeck-cli; check ZYNDECK_CLI or PATH"));
           child.on("exit", (code) => {
             if (child === processChild) child = undefined;
             stopGeometry?.(); stopGeometry = undefined;

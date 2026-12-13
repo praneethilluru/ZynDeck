@@ -4,7 +4,7 @@
 #include <video_frame_rates.h>
 #include "screen_capturer_wayland_build.h"
 
-#if CROSSDESK_WAYLAND_BUILD_ENABLED
+#if ZYNDECK_WAYLAND_BUILD_ENABLED
 
 #include <dlfcn.h>
 #include <unistd.h>

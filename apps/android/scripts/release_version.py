@@ -49,7 +49,7 @@ def main():
     properties = dict(line.split("=", 1) for line in
                       (Path(__file__).resolve().parents[1] / "gradle.properties").read_text().splitlines()
                       if "=" in line and not line.lstrip().startswith("#"))
-    tag = os.environ.get("CROSSDESK_SOURCE_TAG", "")
+    tag = os.environ.get("ZYNDECK_SOURCE_TAG", "")
     if not tag and os.environ.get("GITHUB_REF_TYPE") == "tag":
         ref_name = os.environ["GITHUB_REF_NAME"]
         # Moving aliases such as "latest" are builds, not versioned releases.

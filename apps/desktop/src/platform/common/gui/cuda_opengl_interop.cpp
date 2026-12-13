@@ -8,7 +8,7 @@
 
 namespace crossdesk {
 
-#if CROSSDESK_HAS_CUDA_DRIVER
+#if ZYNDECK_HAS_CUDA_DRIVER
 
 namespace {
 

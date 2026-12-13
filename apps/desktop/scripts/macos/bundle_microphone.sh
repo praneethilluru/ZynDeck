@@ -16,18 +16,18 @@ xcrun --sdk macosx clang++ -std=c++17 -O2 -bundle -fvisibility=hidden \
     "$desktop_dir/src/platform/macos/virtual_microphone/crossdesk_microphone.cpp" \
     -framework CoreFoundation -framework CoreAudio -o "$driver/Contents/MacOS/ZynDeckMicrophone"
 
-identity="${CROSSDESK_MACOS_SIGN_IDENTITY:--}"
+identity="${ZYNDECK_MACOS_SIGN_IDENTITY:--}"
 sign_args=(--force --sign "$identity")
 pkg_args=()
 if [[ "$identity" != "-" ]]; then
     sign_args+=(--options runtime --timestamp)
 fi
-if [[ -n "${CROSSDESK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
-    pkg_args+=(--sign "$CROSSDESK_MACOS_INSTALLER_IDENTITY" --timestamp)
+if [[ -n "${ZYNDECK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
+    pkg_args+=(--sign "$ZYNDECK_MACOS_INSTALLER_IDENTITY" --timestamp)
 fi
-if [[ -n "${CROSSDESK_MACOS_KEYCHAIN:-}" ]]; then
-    sign_args+=(--keychain "$CROSSDESK_MACOS_KEYCHAIN")
-    pkg_args+=(--keychain "$CROSSDESK_MACOS_KEYCHAIN")
+if [[ -n "${ZYNDECK_MACOS_KEYCHAIN:-}" ]]; then
+    sign_args+=(--keychain "$ZYNDECK_MACOS_KEYCHAIN")
+    pkg_args+=(--keychain "$ZYNDECK_MACOS_KEYCHAIN")
 fi
 echo "Signing the virtual microphone driver"
 codesign "${sign_args[@]}" "$driver"

@@ -71,8 +71,8 @@ jobs:
       - name: Verify public downloads and merge release metadata
         shell: bash
         env:
-          CROSSDESK_UPDATE_PUBLIC_KEY: ${{ vars.CROSSDESK_UPDATE_PUBLIC_KEY }}
-          CROSSDESK_UPDATE_PRIVATE_KEY: ${{ secrets.CROSSDESK_UPDATE_PRIVATE_KEY }}
+          ZYNDECK_UPDATE_PUBLIC_KEY: ${{ vars.ZYNDECK_UPDATE_PUBLIC_KEY }}
+          ZYNDECK_UPDATE_PRIVATE_KEY: ${{ secrets.ZYNDECK_UPDATE_PRIVATE_KEY }}
         run: |
           python3 .github/scripts/update_version_manifest.py \
             --current current-version.json --output version.json --artifacts release --verify-downloads \

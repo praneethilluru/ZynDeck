@@ -249,7 +249,7 @@ void WaitForApplicationExit(const fs::path& application) {
 
 void InstallPackage(const fs::path& package, const fs::path& application) {
   // NSIS requires /D to be the final argument, without quotes around its value.
-  std::wstring command = Quote(package.wstring()) + L" /S /CROSSDESK_UPDATE /D=" +
+  std::wstring command = Quote(package.wstring()) + L" /S /ZYNDECK_UPDATE /D=" +
                          application.parent_path().wstring();
   STARTUPINFOW startup{sizeof(startup)};
   PROCESS_INFORMATION process{};

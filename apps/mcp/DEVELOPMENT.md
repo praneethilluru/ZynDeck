@@ -16,7 +16,7 @@ CLI、MCP 包 `@zyndeck/mcp` 和内置 DSH 插件共用版本，当前均为 0.2
 
 ```sh
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
+cd zyndeck
 ```
 
 ```sh
@@ -33,7 +33,7 @@ npm run build
 例如，macOS arm64 Release 构建后可先检查：
 
 ```sh
-/absolute/path/crossdesk/build/macosx/arm64/release/zyndeck-cli doctor --json
+/absolute/path/zyndeck/build/macosx/arm64/release/zyndeck-cli doctor --json
 ```
 
 Windows、Linux、x64 或 Debug 构建使用自己的实际产物路径。`--native-binary` 必须指向可执行文件，不接受 shell 命令；也可用 `ZYNDECK_NATIVE_BINARY` 指定。原生程序需要提供 MCP 所需的 automation、terminal、video 协议；仅能运行交互式 CLI 不代表版本兼容。
@@ -54,10 +54,10 @@ Windows、Linux、x64 或 Debug 构建使用自己的实际产物路径。`--nat
 
 ```toml
 args = [
-  "/absolute/path/crossdesk/apps/mcp/dist/main.js",
+  "/absolute/path/zyndeck/apps/mcp/dist/main.js",
   "serve", "--stdio",
   "--panel=browser", "--browser-launch=host",
-  "--native-binary", "/absolute/path/crossdesk/build/macosx/arm64/release/zyndeck-cli"
+  "--native-binary", "/absolute/path/zyndeck/build/macosx/arm64/release/zyndeck-cli"
 ]
 ```
 
@@ -68,15 +68,15 @@ args = [
 源码用户先完成上方 [源码构建](#从源码运行)，再安装 **MCP 根目录**：
 
 ```sh
-dsh plugin --profile desktop add /absolute/path/crossdesk/apps/mcp
+dsh plugin --profile desktop add /absolute/path/zyndeck/apps/mcp
 ```
 
-源码目录不内含原生程序，需要在 `~/.dsh/profiles/desktop/cordis.patch.yml` 中为 `crossdesk` 添加配置；使用自定义 `DSH_HOME` 或 profile 时改为对应路径。将条目合并到现有列表，原生路径替换为本机实际构建产物：
+源码目录不内含原生程序，需要在 `~/.dsh/profiles/desktop/cordis.patch.yml` 中为 `zyndeck` 添加配置；使用自定义 `DSH_HOME` 或 profile 时改为对应路径。将条目合并到现有列表，原生路径替换为本机实际构建产物：
 
 ```yaml
-- id: crossdesk
+- id: zyndeck
   config:
-    nativeBinary: /absolute/path/crossdesk/build/macosx/arm64/release/zyndeck-cli
+    nativeBinary: /absolute/path/zyndeck/build/macosx/arm64/release/zyndeck-cli
 ```
 
 插件配置只需在修改默认值时填写：
@@ -84,12 +84,12 @@ dsh plugin --profile desktop add /absolute/path/crossdesk/apps/mcp
 | 字段 | 默认值 | 用途 |
 | --- | --- | --- |
 | `nativeBinary` | 包内原生程序，或固定版本的平台依赖 | 源码开发或显式使用兼容 CLI，必须为绝对路径 |
-| `configDir` | `~/.config/crossdesk/mcp/` | 指定设备配置目录，必须为绝对路径 |
-| `serverName` | `crossdesk` | MCP 工具命名空间；侧栏会同步使用该名称 |
+| `configDir` | `~/.config/zyndeck/mcp/` | 指定设备配置目录，必须为绝对路径 |
+| `serverName` | `zyndeck` | MCP 工具命名空间；侧栏会同步使用该名称 |
 
 用户配置覆盖整个 `config` 时需保留仍然需要的字段。Windows 路径可用 `C:/.../zyndeck-cli.exe`。集成机制参考 [Harness bundle](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/boot/app-boot#profiles) 与 [MCP Client](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/mcp/mcp-client)。
 
-DSH 源码位于 `integrations/deepseek-harness/src/`：`plugin.js` 管理原生检查和 MCP 生命周期，`host.js` 交接工具结果，`client.js` 打开对应对话的侧栏。构建入口生成 `dist/harness.js` 和 `dist/harness-client.js`，包根目录的 `cordis.patch.yml` 注册 `crossdesk` 组件。宿主提供 MCP Client，复用其工具权限、命名空间保留、图像处理和连接清理行为。
+DSH 源码位于 `integrations/deepseek-harness/src/`：`plugin.js` 管理原生检查和 MCP 生命周期，`host.js` 交接工具结果，`client.js` 打开对应对话的侧栏。构建入口生成 `dist/harness.js` 和 `dist/harness-client.js`，包根目录的 `cordis.patch.yml` 注册 `zyndeck` 组件。宿主提供 MCP Client，复用其工具权限、命名空间保留、图像处理和连接清理行为。
 
 ## 通用包与原生依赖
 
@@ -240,7 +240,7 @@ Harness 的 `browser_launch_url` 为本机 `/launch/<随机标识>`，在 60 秒
 zyndeck-mcp setup
 ```
 
-配置默认存放于 `~/.config/crossdesk/mcp/`，可用 `--config-dir` 或 `ZYNDECK_MCP_CONFIG_DIR` 覆盖。`devices.json` 包含设备、面板/视频选项及凭据引用；密码保存到 macOS Keychain、Windows 凭据库或 Linux Secret Service。凭据库不可用就返回明确错误，没有明文文件降级。面板的临时连接仍可使用用户现场输入的密码。持久保存失败会保留已建立连接，并在面板显示错误。
+配置默认存放于 `~/.config/zyndeck/mcp/`，可用 `--config-dir` 或 `ZYNDECK_MCP_CONFIG_DIR` 覆盖。`devices.json` 包含设备、面板/视频选项及凭据引用；密码保存到 macOS Keychain、Windows 凭据库或 Linux Secret Service。凭据库不可用就返回明确错误，没有明文文件降级。面板的临时连接仍可使用用户现场输入的密码。持久保存失败会保留已建立连接，并在面板显示错误。
 
 也可在 `setup` 中指定外部密码环境变量名称，服务读取该变量作为凭据提供器。示例配置（没有密码值）：
 
@@ -456,7 +456,7 @@ macOS 使用 AX，需要系统辅助功能权限。Windows 使用 UI Automation�
 
 `video.decoder` 默认 `auto`：优先使用可用硬件解码器，不支持时使用软件。`software` 禁用本程序的硬件选择与硬件回退。浏览器路径使用 WebCodecs 的 `prefer-hardware` / `prefer-software`；这些值是浏览器 API 的偏好，浏览器可以忽略，不能据此宣称已确认物理硬件或软件后端。原生路径由 MiniRTC 的解码器工厂选择，本机 macOS 使用 VideoToolbox 或 OpenH264；其他平台使用 MiniRTC 已支持的后端。状态中的 `native_video_decoder` 返回 MiniRTC 报告的后端名称（统计可用前为空），不代表浏览器后端。
 
-在 `~/.config/crossdesk/mcp/devices.json` 的根对象中加入：
+在 `~/.config/zyndeck/mcp/devices.json` 的根对象中加入：
 
 ```json
 "video": {
@@ -529,7 +529,7 @@ MCP 标签不触发独立的桌面、CLI 或重复 MCP 构建。手动运行入�
 | 字段 | 值 |
 | --- | --- |
 | Organization or user | `kunkundi` |
-| Repository | `crossdesk` |
+| Repository | `zyndeck` |
 | Workflow filename | `release-mcp.yml` |
 | Environment name | `npm` |
 | Allowed actions | 勾选 **Allow npm publish** |

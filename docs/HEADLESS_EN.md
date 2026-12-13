@@ -17,9 +17,9 @@ Use the [installation guide](USER_GUIDE_EN.md#installation) to choose the standa
 Start ZynDeck normally. It automatically discovers and selects your existing desktop, preserving its Dock, panel, wallpaper and open applications. No display number or `DISPLAY` configuration is required:
 
 ```bash
-crossdesk
+zyndeck
 # Source build:
-xmake r crossdesk
+xmake r zyndeck
 ```
 
 With multiple desktops, selection prefers the startup environment's desktop, then the current login session, the active primary desktop, other active desktops, and online desktops. Equal-priority desktops use a stable display order, also used when systemd/logind metadata is unavailable. Inaccessible sessions and bare Xvfb displays without a window manager are excluded from existing-desktop selection.
@@ -31,7 +31,7 @@ Discovery combines the current user's login-session metadata with their X11 sock
 `--headless` explicitly requests automatic selection, for example when the shell has stale Wayland environment variables. The display override is retained only for advanced use and debugging:
 
 ```bash
-crossdesk --headless-display :10  # Example display, not needed for normal startup.
+zyndeck --headless-display :10  # Example display, not needed for normal startup.
 ```
 
 The override fails if the specified desktop is inaccessible or has no window manager; it never substitutes a blank Xvfb.
@@ -43,7 +43,7 @@ Do not add `--headless-size` or `--headless-session` to reuse an existing deskto
 Headless mode keeps routine logs in files and displays the device ID, connection password, online status and command results in the terminal. SSH launches without a graphical environment enable this automatically; to request it explicitly:
 
 ```bash
-xmake r crossdesk --headless
+xmake r zyndeck --headless
 ```
 
 Enter commands in that terminal while ZynDeck is running:
@@ -97,13 +97,13 @@ Connection settings cannot change while a remote session is connected/connecting
 
 Password changes require a signaling connection. The console reports submission, server confirmation and reconnection, using the GUI's existing persistence and timeout recovery flow. Invalid input, offline changes and pending requests produce concise messages. A password change reconnects the host.
 
-The console prints the ZynDeck log path at startup. Look in `crossdesk.log` for startup and desktop selection, and in `minirtc.log` for transport diagnostics. Each log rotates at 5 MiB, keeps up to three backups and reuses the same files across restarts. The interactive console displays the device ID and password directly. Noninteractive output hides the plaintext password, and a background service continues running when standard input closes.
+The console prints the ZynDeck log path at startup. Look in `zyndeck.log` for startup and desktop selection, and in `minirtc.log` for transport diagnostics. Each log rotates at 5 MiB, keeps up to three backups and reuses the same files across restarts. The interactive console displays the device ID and password directly. Noninteractive output hides the plaintext password, and a background service continues running when standard input closes.
 
 The interactive console stays in the foreground regardless of the built-in daemon setting. Exit any older instance and start the new build to use these commands.
 
 ## Create a separate virtual desktop
 
-The standard Debian/Ubuntu package, `crossdesk`, does not depend on Xvfb or Xfce; reusing an existing desktop needs neither. For a complete independent desktop, choose `zyndeck-virtual-desktop-xfce`. It contains the same ZynDeck application and requires Xvfb, Xfce and D-Bus session tools through `Depends`, so APT installs them even with `--no-install-recommends`. These components come from the system repositories; the package is not a complete offline desktop environment.
+The standard Debian/Ubuntu package, `zyndeck`, does not depend on Xvfb or Xfce; reusing an existing desktop needs neither. For a complete independent desktop, choose `zyndeck-virtual-desktop-xfce`. It contains the same ZynDeck application and requires Xvfb, Xfce and D-Bus session tools through `Depends`, so APT installs them even with `--no-install-recommends`. These components come from the system repositories; the package is not a complete offline desktop environment.
 
 Install only one package. Exit ZynDeck, use `sudo apt install ./chosen-package.deb` to upgrade or switch variants, then restart the app; user settings are preserved. Installation and switching do not start a virtual session, change the default desktop or remove previously installed Xfce components. Update downloads retain the installed package type. If its download is missing or incomplete, the app opens the Releases list instead of selecting another package type.
 
@@ -111,7 +111,7 @@ For a host without a desktop session, or to start an independent Xfce session (t
 
 ```bash
 sudo apt install xvfb xfce4 dbus
-crossdesk --headless-size 1920x1080 --headless-session startxfce4
+zyndeck --headless-size 1920x1080 --headless-session startxfce4
 ```
 
 The default size is 1920×1080; dimensions must be even, between 320 and 8192. `--headless-session` accepts an executable name or path and runs it under a private `dbus-run-session`. Use an executable script ending in `exec` if arguments are required.
@@ -120,7 +120,7 @@ For capture debugging, explicitly request a bare display:
 
 ```bash
 sudo apt install xvfb
-crossdesk --headless-session none
+zyndeck --headless-session none
 ```
 
 Bare Xvfb only provides a screen. It has no Dock, panel or existing application windows. Specifying only `--headless-size` also creates a bare display and records a diagnostic in the log. This explains a screen that shows ZynDeck against a black background.
@@ -145,7 +145,7 @@ Description=ZynDeck virtual desktop
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/crossdesk --headless-size 1920x1080 --headless-session startxfce4
+ExecStart=/usr/bin/zyndeck --headless-size 1920x1080 --headless-session startxfce4
 Restart=on-failure
 RestartSec=5
 KillMode=mixed
@@ -161,7 +161,7 @@ systemctl --user enable --now zyndeck-headless.service
 journalctl --user -u zyndeck-headless.service -f
 ```
 
-To reuse an existing desktop instead, set `ExecStart=/usr/bin/crossdesk`; discovery and selection are automatic, but a graphical session must already be logged in. An administrator can enable a user service before login with `sudo loginctl enable-linger USERNAME`. The built-in daemon setting is bypassed when creating a private Xvfb; systemd can restart the whole session. Save work before stopping the service, which also closes applications on the virtual desktop.
+To reuse an existing desktop instead, set `ExecStart=/usr/bin/zyndeck`; discovery and selection are automatic, but a graphical session must already be logged in. An administrator can enable a user service before login with `sudo loginctl enable-linger USERNAME`. The built-in daemon setting is bypassed when creating a private Xvfb; systemd can restart the whole session. Save work before stopping the service, which also closes applications on the virtual desktop.
 
 ## Runtime limitations
 

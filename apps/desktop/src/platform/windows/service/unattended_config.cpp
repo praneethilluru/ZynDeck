@@ -174,7 +174,7 @@ std::string WindowsHostBuildId() {
   const auto& source = GetBuildIdentity();
   // This object is linked into both executables. Include its compile stamp
   // to distinguish local builds without Git metadata or with uncommitted edits.
-  return std::string(CROSSDESK_VERSION) + (sizeof(void*) == 8 ? "/x64/" : "/x86/") +
+  return std::string(ZYNDECK_VERSION) + (sizeof(void*) == 8 ? "/x64/" : "/x86/") +
       source.crossdesk_revision + "/" + source.crossdesk_state + "/" +
       source.minirtc_revision + "/" + source.minirtc_state + "/" + __DATE__ " " __TIME__;
 }

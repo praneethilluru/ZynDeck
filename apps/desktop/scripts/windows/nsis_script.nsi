@@ -82,7 +82,7 @@ Function .onInit
     !endif
     ${GetParameters} $0
     ClearErrors
-    ${GetOptions} $0 "/CROSSDESK_UPDATE" $1
+    ${GetOptions} $0 "/ZYNDECK_UPDATE" $1
     StrCpy $UpdateMode 0
     ${IfNot} ${Errors}
         StrCpy $UpdateMode 1

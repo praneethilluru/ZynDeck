@@ -1,18 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="zdBg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B0F17"/>
-      <stop offset="100%" stop-color="#131A26"/>
+    <radialGradient id="ambientGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 32) rotate(52) scale(86)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151E30"/>
+      <stop offset="55%" stop-color="#0D1320"/>
+      <stop offset="100%" stop-color="#070A12"/>
     </linearGradient>
-    <linearGradient id="zdAccent" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#6366F1"/>
+    <linearGradient id="rimGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="topBlade" x1="28" y1="30" x2="96" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="diagRibbon" x1="94" y1="30" x2="34" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="48%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="botBlade" x1="32" y1="80" x2="100" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#zdBg)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
-  <path d="M26 42C26 35.373 31.373 30 38 30H72V40H38C36.895 40 36 40.895 36 42V66H26V42Z" fill="url(#zdAccent)"/>
-  <path d="M102 86C102 92.627 96.627 98 90 98H56V88H90C91.105 88 92 87.105 92 86V62H102V86Z" fill="url(#zdAccent)"/>
-  <path d="M40 46H88L46 82H88" stroke="url(#zdAccent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="96" cy="34" r="6" fill="#38BDF8"/>
-  <circle cx="32" cy="94" r="6" fill="#818CF8"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#ambientGlow)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" stroke="url(#rimGrad)" stroke-width="2.2"/>
+  <rect x="8.5" y="8.5" width="111" height="111" rx="25.5" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+  <!-- Top horizontal prism bar -->
+  <path d="M30 34C30 30.686 32.686 28 36 28H92C96.4 28 98.8 33.1 95.9 36.4L88.4 44H36C32.686 44 30 41.314 30 38V34Z" fill="url(#topBlade)"/>
+  <!-- Bottom horizontal prism bar -->
+  <path d="M98 94C98 97.314 95.314 100 92 100H36C31.6 100 29.2 94.9 32.1 91.6L39.6 84H92C95.314 84 98 86.686 98 90V94Z" fill="url(#botBlade)"/>
+  <!-- Precision diagonal energy bridge -->
+  <path d="M77.5 28H94.5C97.8 28 99.6 31.9 97.4 34.4L50.5 100H33.5C30.2 100 28.4 96.1 30.6 93.6L77.5 28Z" fill="url(#diagRibbon)"/>
 </svg>

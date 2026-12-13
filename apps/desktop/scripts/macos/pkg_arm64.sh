@@ -21,20 +21,20 @@ fi
 # For distribution, configure both full Developer ID certificate names.
 # Setting CROSSDESK_MACOS_NOTARY_PROFILE also notarizes and staples the pkg.
 PRODUCT_SIGN_ARGS=()
-if [[ -n "${CROSSDESK_MACOS_INSTALLER_IDENTITY:-}" || -n "${CROSSDESK_MACOS_NOTARY_PROFILE:-}" ||
-      "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" != "-" ]]; then
-    if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:-}" != "Developer ID Application: "* ||
-          "${CROSSDESK_MACOS_INSTALLER_IDENTITY:-}" != "Developer ID Installer: "* ]]; then
-        echo "Signed packaging requires CROSSDESK_MACOS_SIGN_IDENTITY and CROSSDESK_MACOS_INSTALLER_IDENTITY." >&2
+if [[ -n "${ZYNDECK_MACOS_INSTALLER_IDENTITY:-}" || -n "${CROSSDESK_MACOS_NOTARY_PROFILE:-}" ||
+      "${ZYNDECK_MACOS_SIGN_IDENTITY:--}" != "-" ]]; then
+    if [[ "${ZYNDECK_MACOS_SIGN_IDENTITY:-}" != "Developer ID Application: "* ||
+          "${ZYNDECK_MACOS_INSTALLER_IDENTITY:-}" != "Developer ID Installer: "* ]]; then
+        echo "Signed packaging requires ZYNDECK_MACOS_SIGN_IDENTITY and ZYNDECK_MACOS_INSTALLER_IDENTITY." >&2
         exit 1
     fi
-    if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY##* (}" != "${CROSSDESK_MACOS_INSTALLER_IDENTITY##* (}" ]]; then
+    if [[ "${ZYNDECK_MACOS_SIGN_IDENTITY##* (}" != "${ZYNDECK_MACOS_INSTALLER_IDENTITY##* (}" ]]; then
         echo "Application and installer certificates must belong to the same team." >&2
         exit 1
     fi
-    PRODUCT_SIGN_ARGS+=(--sign "$CROSSDESK_MACOS_INSTALLER_IDENTITY" --timestamp)
-    if [[ -n "${CROSSDESK_MACOS_KEYCHAIN:-}" ]]; then
-        PRODUCT_SIGN_ARGS+=(--keychain "$CROSSDESK_MACOS_KEYCHAIN")
+    PRODUCT_SIGN_ARGS+=(--sign "$ZYNDECK_MACOS_INSTALLER_IDENTITY" --timestamp)
+    if [[ -n "${ZYNDECK_MACOS_KEYCHAIN:-}" ]]; then
+        PRODUCT_SIGN_ARGS+=(--keychain "$ZYNDECK_MACOS_KEYCHAIN")
     fi
 fi
 
@@ -129,7 +129,7 @@ echo ".app created successfully."
 
 mkdir -p build_pkg_scripts
 install -m 0755 "${SCRIPT_DIR}/autostart_postinstall.sh" build_pkg_scripts/postinstall
-if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" != "-" ]]; then
+if [[ "${ZYNDECK_MACOS_SIGN_IDENTITY:--}" != "-" ]]; then
     install -m 0755 "${SCRIPT_DIR}/tcc_migration_preinstall.sh" build_pkg_scripts/preinstall
 fi
 
@@ -217,12 +217,12 @@ productbuild \
 
 echo "PKG package created: ${PKG_NAME}"
 
-if [[ -n "${CROSSDESK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
+if [[ -n "${ZYNDECK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
     pkgutil --check-signature "${PKG_NAME}"
 fi
 if [[ -n "${CROSSDESK_MACOS_NOTARY_PROFILE:-}" ]]; then
     bash "${SCRIPT_DIR}/notarize_pkg.sh" "${PKG_NAME}"
-elif [[ -n "${CROSSDESK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
+elif [[ -n "${ZYNDECK_MACOS_INSTALLER_IDENTITY:-}" ]]; then
     echo "Package is signed but not notarized. Set CROSSDESK_MACOS_NOTARY_PROFILE before public distribution."
 fi
 

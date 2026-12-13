@@ -46,7 +46,7 @@ export class TerminalPanel {
     this.starting ??= (async () => {
       const secret = token(), suffix = token().slice(0, 20);
       this.endpoint = process.platform === "win32"
-        ? `\\\\.\\pipe\\crossdesk-terminal-${suffix}`
+        ? `\\\\.\\pipe\\zyndeck-terminal-${suffix}`
         : join(tmpdir(), `cd-term-${suffix}.sock`);
       this.server = createServer((socket) => {
         this.sockets.add(socket);

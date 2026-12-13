@@ -35,7 +35,7 @@ ARTIFACTS = {
 def sign_update(payload, private_key, expected_public_key):
     """Sign exact UTF-8 JSON bytes using a PEM Ed25519 key, never shell text."""
     if not re.fullmatch(r"[0-9a-f]{64}", expected_public_key):
-        raise ValueError("CROSSDESK_UPDATE_PUBLIC_KEY must contain 64 lowercase hex characters")
+        raise ValueError("ZYNDECK_UPDATE_PUBLIC_KEY must contain 64 lowercase hex characters")
     with tempfile.TemporaryDirectory(prefix="zyndeck-sign-") as directory:
         root = Path(directory)
         key = root / "key.pem"
@@ -103,8 +103,8 @@ def release_order(metadata):
 
 def artifact_downloads(directory):
     downloads = {}
-    private_key = os.environ.get("CROSSDESK_UPDATE_PRIVATE_KEY", "")
-    public_key = os.environ.get("CROSSDESK_UPDATE_PUBLIC_KEY", "")
+    private_key = os.environ.get("ZYNDECK_UPDATE_PRIVATE_KEY", "")
+    public_key = os.environ.get("ZYNDECK_UPDATE_PUBLIC_KEY", "")
     for path in sorted(Path(directory).iterdir()):
         if not path.is_file():
             continue

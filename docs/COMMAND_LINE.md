@@ -14,7 +14,7 @@
 
 ## Linux Wayland：GTK 文本输入兼容模式
 
-如果 Android 系统键盘提交的中文在 GNOME Wayland 上没有进入 GTK 输入框，可退出被控端并用 `CROSSDESK_WAYLAND_GTK_TEXT_INPUT=1 crossdesk` 重新启动。此模式通过 RemoteDesktop Portal 发送 `Ctrl+Shift+U` Unicode 输入序列，不读取或覆盖剪贴板，也不会先发送一次键符。它默认关闭；移除环境变量并重启即可恢复默认方式。
+如果 Android 系统键盘提交的中文在 GNOME Wayland 上没有进入 GTK 输入框，可退出被控端并用 `ZYNDECK_WAYLAND_GTK_TEXT_INPUT=1 zyndeck` 重新启动。此模式通过 RemoteDesktop Portal 发送 `Ctrl+Shift+U` Unicode 输入序列，不读取或覆盖剪贴板，也不会先发送一次键符。它默认关闭；移除环境变量并重启即可恢复默认方式。
 
 目标应用和当前键盘布局必须支持该快捷键和十六进制输入，不保证适用于 Qt/KDE。每次可提交最多 16 KiB 的 UTF-8 文本。较长的文本会逐字输入，断开连接后会在字符边界停止。提交前应松开本地和远程按键。首次使用时，可在空白输入框中验证输入结果。
 
@@ -22,7 +22,7 @@
 
 无头模式只提供 ID 连接。如果主机已设为「仅 IP 直连」，程序会在进入控制台前退出。请先在桌面设置中切换到「仅 ID 连接」或「ID/IP 双模式」。双模式下，无头控制台也只查看和修改 ID 连接密码，IP 直连密码由普通桌面客户端单独管理。
 
-以运行 ZynDeck 的用户执行 `crossdesk --headless`，从源码目录启动则用 `xmake r crossdesk --headless`。等待控制台启动，再在**同一个终端**输入下表中的命令。直接执行 `crossdesk settings set …` 无法修改设置。
+以运行 ZynDeck 的用户执行 `zyndeck --headless`，从源码目录启动则用 `xmake r zyndeck --headless`。等待控制台启动，再在**同一个终端**输入下表中的命令。直接执行 `zyndeck settings set …` 无法修改设置。
 
 | 控制台命令 | 作用 |
 | --- | --- |

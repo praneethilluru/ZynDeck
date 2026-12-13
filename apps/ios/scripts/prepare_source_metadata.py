@@ -72,9 +72,9 @@ def source_metadata(require_release=False, tag=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--tag", default=os.environ.get("CROSSDESK_SOURCE_TAG") or None)
+    parser.add_argument("--tag", default=os.environ.get("ZYNDECK_SOURCE_TAG") or None)
     parser.add_argument("--require-release", action="store_true",
-                        default=os.environ.get("CROSSDESK_RELEASE_BUILD") == "YES")
+                        default=os.environ.get("ZYNDECK_RELEASE_BUILD") == "YES")
     args = parser.parse_args()
     metadata = source_metadata(args.require_release, args.tag)
     data = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode()

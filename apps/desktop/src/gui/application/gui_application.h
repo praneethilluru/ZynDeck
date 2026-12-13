@@ -226,7 +226,7 @@ private:
   void RefreshServerDraft(bool gallery, int index);
   std::string server_menu_signature_;
   std::string ServerCommand(const std::string& command);
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
   void CheckPortableWindowsService();
   void StartPortableWindowsServiceInstall();
   void JoinPortableWindowsServiceInstallThread();
@@ -268,7 +268,7 @@ private:
   std::unique_ptr<SlintUi> ui_;
   std::shared_ptr<std::function<void()>> drain_keyboard_;
   std::unique_ptr<UpdateChecker> update_checker_;
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
   std::unique_ptr<updater::Controller> updater_;
 #endif
   CursorStateProvider cursor_state_provider_;

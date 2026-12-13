@@ -8,7 +8,7 @@ After cloning, run build and packaging commands from the repository root. The [X
 
 ## Build requirements
 
-The default configuration builds the desktop client. Use `--CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y` for the terminal controller alone, or enable both options to build both clients. See the [CLI guide](../apps/cli/README.md) (Chinese) for dependency preparation, usage and installation.
+The default configuration builds the desktop client. Use `--ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y` for the terminal controller alone, or enable both options to build both clients. See the [CLI guide](../apps/cli/README.md) (Chinese) for dependency preparation, usage and installation.
 
 - Git, [Xmake](https://xmake.io/guide/quick-start.html) (3.1.1 or newer for both desktop and mobile), and the platform toolchain listed below.
 - The build scripts use Xmake to manage **CMake 3.x (≥ 3.21, < 4.0)**, **Rust 1.95.0**, and other dependencies. The first build downloads tools and source archives. See the [Slint package configuration](../deps/thirdparty/slint/xmake.lua) for the constraints.
@@ -21,10 +21,10 @@ Install Visual Studio 2022 with the **Desktop development with C++** workload, W
 
 ```powershell
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
-xmake f -c -p windows -a x64 -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+cd zyndeck
+xmake f -c -p windows -a x64 -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 Use `release` for performance measurements; `debug` keeps symbols and disables application compiler optimizations.
@@ -32,8 +32,8 @@ Use `release` for performance measurements; `debug` keeps symbols and disables a
 To build the x86 portable client for 32-bit Windows 10 on an x64 build machine:
 
 ```powershell
-xmake f -c -p windows -a x86 -m release --CROSSDESK_PORTABLE=true --USE_CUDA=false -y
-xmake b crossdesk
+xmake f -c -p windows -a x86 -m release --ZYNDECK_PORTABLE=true --USE_CUDA=false -y
+xmake b zyndeck
 .\build\windows\x86\release\ZynDeck.exe
 ```
 
@@ -42,8 +42,8 @@ Distribute the EXEs, DLLs and `usbmmidd_v2` folder from that output directory to
 Installer packaging requires NSIS with `makensis` on `PATH`. To build the x86 installer with the updater and Windows service, use a separate output directory for the non-portable build:
 
 ```powershell
-xmake f -c -p windows -a x86 -m release -o build/installer --CROSSDESK_VERSION=1.7.8 --CROSSDESK_PORTABLE=false --USE_CUDA=false -y
-xmake b crossdesk
+xmake f -c -p windows -a x86 -m release -o build/installer --ZYNDECK_VERSION=1.7.8 --ZYNDECK_PORTABLE=false --USE_CUDA=false -y
+xmake b zyndeck
 .\apps\desktop\scripts\windows\pkg.ps1 -Arch x86 -Version v1.7.8 -BuildRoot build/installer
 ```
 
@@ -59,10 +59,10 @@ Install Xcode and its command-line tools, plus Xmake, then run:
 
 ```bash
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
-xmake f -c -m release --target_minver=14.0 --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+cd zyndeck
+xmake f -c -m release --target_minver=14.0 --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 The current CI sets macOS 14.0 as the minimum target for both Intel and Apple Silicon. Check the [workflow](../.github/workflows/build.yml) for its Xcode/SDK versions. Package with the script matching your architecture:
@@ -85,12 +85,12 @@ Per-service progress is stored in `~/Library/Application Support/com.zyndeck.des
 By default, packaging uses ad-hoc app signatures and leaves the installer unsigned for local development. For distribution, install both `Developer ID Application` and `Developer ID Installer` certificates and their private keys from the same team in your keychain. Configure their full names and your team ID:
 
 ```bash
-export CROSSDESK_MACOS_SIGN_IDENTITY='Developer ID Application: Your Organization (TEAMID)'
-export CROSSDESK_MACOS_INSTALLER_IDENTITY='Developer ID Installer: Your Organization (TEAMID)'
+export ZYNDECK_MACOS_SIGN_IDENTITY='Developer ID Application: Your Organization (TEAMID)'
+export ZYNDECK_MACOS_INSTALLER_IDENTITY='Developer ID Installer: Your Organization (TEAMID)'
 
 # One-time setup: enter your Apple ID and app-specific password when prompted.
 xcrun notarytool store-credentials zyndeck-notary --team-id TEAMID
-export CROSSDESK_MACOS_NOTARY_PROFILE=zyndeck-notary
+export ZYNDECK_MACOS_NOTARY_PROFILE=zyndeck-notary
 
 # Build in release mode first, as above. Use pkg_x64.sh for Intel.
 ./apps/desktop/scripts/macos/pkg_arm64.sh 1.4.3
@@ -101,15 +101,15 @@ The scripts sign the Slint runtime, updater and app, enable Hardened Runtime wit
 To notarize an existing signed installer separately:
 
 ```bash
-CROSSDESK_MACOS_NOTARY_PROFILE=zyndeck-notary \
+ZYNDECK_MACOS_NOTARY_PROFILE=zyndeck-notary \
   bash apps/desktop/scripts/macos/notarize_pkg.sh zyndeck-macos-arm64-1.4.3.pkg
 ```
 
-After a successful upload, the submission ID is printed immediately and saved in `.notary-submit.json`. The result and log are saved next to the installer as `.notary.json` and `.notary-log.json`. Failure or timeout stops packaging and preserves the artifact and submission ID. The default wait is 30 minutes; override it with `CROSSDESK_MACOS_NOTARY_TIMEOUT`. After a timeout, resume waiting with `xcrun notarytool wait <submission-id> --keychain-profile zyndeck-notary`; after confirming `Accepted`, run `xcrun stapler staple <package>`, `xcrun stapler validate <package>` and `spctl --assess --type install --verbose=2 <package>`.
+After a successful upload, the submission ID is printed immediately and saved in `.notary-submit.json`. The result and log are saved next to the installer as `.notary.json` and `.notary-log.json`. Failure or timeout stops packaging and preserves the artifact and submission ID. The default wait is 30 minutes; override it with `ZYNDECK_MACOS_NOTARY_TIMEOUT`. After a timeout, resume waiting with `xcrun notarytool wait <submission-id> --keychain-profile zyndeck-notary`; after confirming `Accepted`, run `xcrun stapler staple <package>`, `xcrun stapler validate <package>` and `spctl --assess --type install --verbose=2 <package>`.
 
-If accelerated uploads time out, set `CROSSDESK_MACOS_NOTARY_S3_ACCELERATION=false` to retry using the standard S3 upload endpoint; the default is `true`. A failed upload may still allocate a submission record at Apple, so check `xcrun notarytool history --keychain-profile zyndeck-notary` before retrying.
+If accelerated uploads time out, set `ZYNDECK_MACOS_NOTARY_S3_ACCELERATION=false` to retry using the standard S3 upload endpoint; the default is `true`. A failed upload may still allocate a submission record at Apple, so check `xcrun notarytool history --keychain-profile zyndeck-notary` before retrying.
 
-Set `CROSSDESK_MACOS_KEYCHAIN` to use a custom keychain containing both signing identities and the notary profile. Never commit private keys, P12 files or passwords. See Apple's [Developer ID certificate guide](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) and [notarization requirements](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+Set `ZYNDECK_MACOS_KEYCHAIN` to use a custom keychain containing both signing identities and the notary profile. Never commit private keys, P12 files or passwords. See Apple's [Developer ID certificate guide](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) and [notarization requirements](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
 
 ### Signing and notarization in GitHub Actions
 
@@ -173,13 +173,13 @@ Clone the submodules and build a release binary:
 
 ```bash
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
+cd zyndeck
 
 # Run this when the repository has already been cloned
 git submodule update --init --recursive
 
-xmake f -c -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false --toolchain=gcc-10 -y
-xmake b -vy crossdesk
+xmake f -c -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false --toolchain=gcc-10 -y
+xmake b -vy zyndeck
 ```
 
 Use `--toolchain=gcc-10` so that both ZynDeck and third-party packages such
@@ -188,7 +188,7 @@ as libyuv, which xmake builds during configuration, use GCC 10. Specifying only
 `/bin/cc` and `/bin/c++`. Keep `-c` when switching compilers to clear the old
 configuration.
 
-The amd64 binary is written to `build/linux/x86_64/release/crossdesk`; the arm64 binary is written to `build/linux/arm64/release/crossdesk`.
+The amd64 binary is written to `build/linux/x86_64/release/zyndeck`; the arm64 binary is written to `build/linux/arm64/release/zyndeck`.
 
 The base X11 build uses D-Bus for power management during screen sharing. DRM capture also needs `libdrm-dev`, and Wayland capture needs the PipeWire development headers.
 Ubuntu 20.04 uses the repository's PipeWire header SDK; Ubuntu 22.04 and later
@@ -200,8 +200,8 @@ sudo apt-get install -y libdrm-dev
 sudo ./docker/linux-build/install-pipewire-sdk.sh
 
 xmake f -c -m release --USE_WAYLAND=true --USE_DRM=true --USE_CUDA=false \
-  --CROSSDESK_VERSION=1.4.3 --toolchain=gcc-10 -y
-xmake b -vy crossdesk
+  --ZYNDECK_VERSION=1.4.3 --toolchain=gcc-10 -y
+xmake b -vy zyndeck
 ```
 
 Build a Debian package after compiling a release binary on the matching architecture:
@@ -216,7 +216,7 @@ Build a Debian package after compiling a release binary on the matching architec
 
 Each packaging run uses the same compiled application to create the standard `zyndeck-linux-<arch>-<version>.deb` and `zyndeck-virtual-desktop-xfce-linux-<arch>-<version>.deb`. Both contain the complete application; only the latter requires Xvfb, Xfce and D-Bus session tools. Building and packaging need none of these optional runtime components. To run a complete virtual desktop from source, install them as described in [headless operation](HEADLESS_EN.md). The build image and CI can retain them for testing.
 
-The package scripts install the shared Slint runtime in the private `/usr/lib/crossdesk` directory, so users do not need to install `libslint_cpp.so` separately. The package-managed `package-name` file beside it identifies the update download variant without changing user settings.
+The package scripts install the shared Slint runtime in the private `/usr/lib/zyndeck` directory, so users do not need to install `libslint_cpp.so` separately. The package-managed `package-name` file beside it identifies the update download variant without changing user settings.
 PipeWire is not a mandatory runtime dependency. ZynDeck detects the host's
 PipeWire 0.3 runtime dynamically and can still use X11 capture (and DRM when
 enabled at build time) when it is unavailable.
@@ -227,43 +227,43 @@ enabled at build time) when it is unavailable.
 --USE_CUDA=true/false: Enable CUDA hardware codec acceleration, disabled by default
 --USE_WAYLAND=true/false: Enable Wayland/PipeWire capture on Linux, disabled by default
 --USE_DRM=true/false: Enable DRM capture on Linux, disabled by default
---CROSSDESK_PORTABLE=true/false: Build the portable variant, disabled by default
---CROSSDESK_VERSION=xxx: Set the ZynDeck version
---CROSSDESK_UPDATE_PUBLIC_KEY=xxx: Optional Ed25519 update verification key, 64 lowercase hex characters; empty by default, disabling in-app update installation
+--ZYNDECK_PORTABLE=true/false: Build the portable variant, disabled by default
+--ZYNDECK_VERSION=xxx: Set the ZynDeck version
+--ZYNDECK_UPDATE_PUBLIC_KEY=xxx: Optional Ed25519 update verification key, 64 lowercase hex characters; empty by default, disabling in-app update installation
 --MINIRTC_ENABLE_AOM=true/false: Build the optional libaom backend, disabled by default. AV1 software fallback uses SVT-AV1 and dav1d.
 
 # Example
-xmake f --CROSSDESK_VERSION=1.4.3 --USE_CUDA=true
+xmake f --ZYNDECK_VERSION=1.4.3 --USE_CUDA=true
 ```
 
 Run:
 
 ```bash
-xmake r crossdesk
+xmake r zyndeck
 ```
 
 <a id="update-public-key"></a>
 
 ### Update public key (optional)
 
-`CROSSDESK_UPDATE_PUBLIC_KEY` is embedded in the desktop client at build time to verify Ed25519 signatures on update manifests. Your own builds can omit it: the app still builds, runs, and checks for new versions, but only offers manual downloads without in-app update installation.
+`ZYNDECK_UPDATE_PUBLIC_KEY` is embedded in the desktop client at build time to verify Ed25519 signatures on update manifests. Your own builds can omit it: the app still builds, runs, and checks for new versions, but only offers manual downloads without in-app update installation.
 
 For in-app update installation, add this option to your platform's `xmake f` configuration command before building. For example, after configuring the platform, run the following with the placeholder replaced by your actual public key:
 
 ```sh
-xmake f --CROSSDESK_UPDATE_PUBLIC_KEY="<64 lowercase hex characters>"
-xmake b crossdesk
+xmake f --ZYNDECK_UPDATE_PUBLIC_KEY="<64 lowercase hex characters>"
+xmake b zyndeck
 ```
 
 You can also set the environment variable with the same name before building; the Xmake configuration value takes precedence. The value must encode a 32-byte Ed25519 public key as 64 lowercase hexadecimal characters. A nonempty value with an invalid format fails build configuration. Update manifests must be signed with the matching private key, and the installation must meet the other updater requirements, including a supported installation location. Portable builds always use manual downloads.
 
-GitHub Actions reads `CROSSDESK_UPDATE_PUBLIC_KEY` from repository variables. The matching private key is needed only when signing release manifests. See [updater build and release](UPDATER.md#升级器构建与发布) for key generation, manifest signing, and installation requirements.
+GitHub Actions reads `ZYNDECK_UPDATE_PUBLIC_KEY` from repository variables. The matching private key is needed only when signing release manifests. See [updater build and release](UPDATER.md#升级器构建与发布) for key generation, manifest signing, and installation requirements.
 
 <a id="build-without-cuda"></a>
 
 ## Build with CUDA on a machine without the toolkit
 
-For **Linux developers who do not have a CUDA environment installed and want to enable hardware codec feature**, a preconfigured [Ubuntu 20.04 compatibility build image](https://hub.docker.com/r/crossdesk/ubuntu20.04) is provided.
+For **Linux developers who do not have a CUDA environment installed and want to enable hardware codec feature**, a preconfigured [Ubuntu 20.04 compatibility build image](https://hub.docker.com/r/zyndeck/ubuntu20.04) is provided.
 This image contains the required build dependencies and produces both Linux package variants with the glibc 2.31 baseline.
 
 See the [build image notes](../docker/linux-build/README.md) for image tags and architecture differences. The CUDA example below targets the amd64 image. Inside the container, download the project and run:
@@ -272,8 +272,8 @@ See the [build image notes](../docker/linux-build/README.md) for image tags and 
 export CUDA_PATH=/usr/local/cuda
 export XMAKE_GLOBALDIR=/data
 
-xmake f --root -c -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=true --toolchain=gcc-10 -y
-xmake b --root -vy crossdesk
+xmake f --root -c -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=true --toolchain=gcc-10 -y
+xmake b --root -vy zyndeck
 ```
 
 For **Windows developers without a CUDA environment** installed, run the following command to install the CUDA build environment:
@@ -301,7 +301,7 @@ Then re-run:
 
 ```powershell
 xmake f --USE_CUDA=true
-xmake b -vy crossdesk
+xmake b -vy zyndeck
 ```
 
 ### Connection issues at runtime
@@ -344,14 +344,14 @@ xmake f -m debug
 -y : Automatically confirm prompts
 
 # Example
-xmake b -vy crossdesk
+xmake b -vy zyndeck
 ```
 
 ### Run Options
 
 ```bash
 # Launch the current build in a debugger; this does not select Debug build mode
-xmake r -d crossdesk
+xmake r -d zyndeck
 ```
 
 For more information, please refer to the [official Xmake documentation](https://xmake.io/guide/quick-start.html).

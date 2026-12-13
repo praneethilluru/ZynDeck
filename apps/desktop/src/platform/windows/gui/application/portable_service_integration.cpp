@@ -1,6 +1,6 @@
 #include "application/gui_application.h"
 
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
 
 #include <Windows.h>
 #include <shellapi.h>

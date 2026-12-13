@@ -1,13 +1,13 @@
 function setup_options_and_dependencies(enable_dependencies)
-    option("CROSSDESK_UPDATE_PUBLIC_KEY")
+    option("ZYNDECK_UPDATE_PUBLIC_KEY")
         set_showmenu(true)
         set_description("Ed25519 public key (64 lowercase hex characters); empty disables automatic installation")
     option_end()
 
-    option("CROSSDESK_VERSION")
+    option("ZYNDECK_VERSION")
         set_default("1.7.10")
         set_showmenu(true)
-        set_description("Set CROSSDESK_VERSION for build")
+        set_description("Set ZYNDECK_VERSION for build")
     option_end()
 
     option("USE_CUDA")
@@ -28,13 +28,13 @@ function setup_options_and_dependencies(enable_dependencies)
         set_description("Enable DRM capture on Linux (assumes dependencies are installed)")
     option_end()
 
-    option("CROSSDESK_PUBLIC_PROXY_WSS_PORT")
+    option("ZYNDECK_PUBLIC_PROXY_WSS_PORT")
         set_default("9099")
         set_showmenu(true)
         set_description("Public WSS ingress port for full-proxy desktop sessions")
     option_end()
 
-    option("CROSSDESK_PORTABLE")
+    option("ZYNDECK_PORTABLE")
         set_default(false)
         set_showmenu(true)
         set_description("Build ZynDeck as a portable package that stores data beside the executable")
@@ -54,7 +54,7 @@ function setup_options_and_dependencies(enable_dependencies)
     add_defines("USE_WAYLAND=" .. (is_config("USE_WAYLAND", true) and "1" or "0"))
     add_defines("USE_DRM=" .. (is_config("USE_DRM", true) and "1" or "0"))
     if is_mode("debug") then
-        add_defines("CROSSDESK_DEBUG", "SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_DEBUG")
+        add_defines("ZYNDECK_DEBUG", "SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_DEBUG")
     else
         add_defines("SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_INFO")
     end

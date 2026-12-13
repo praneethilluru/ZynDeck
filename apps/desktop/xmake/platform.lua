@@ -76,13 +76,13 @@ function setup_platform_settings()
 
         if is_config("USE_DRM", true) then
             add_links("drm")
-            add_defines("CROSSDESK_HAS_DRM=1")
+            add_defines("ZYNDECK_HAS_DRM=1")
             add_existing_include_dirs({
                 "/usr/include/libdrm",
                 "/usr/local/include/libdrm"
             }, {system = true})
         else
-            add_defines("CROSSDESK_HAS_DRM=0")
+            add_defines("ZYNDECK_HAS_DRM=0")
         end
 
         if is_config("USE_WAYLAND", true) then

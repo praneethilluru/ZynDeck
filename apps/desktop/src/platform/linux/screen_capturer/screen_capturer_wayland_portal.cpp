@@ -4,7 +4,7 @@
 #include "screen_capturer_wayland_build.h"
 #include "wayland_portal_shared.h"
 
-#if CROSSDESK_WAYLAND_BUILD_ENABLED
+#if ZYNDECK_WAYLAND_BUILD_ENABLED
 
 #include <chrono>
 #include <cstring>

@@ -5,8 +5,8 @@
 #if __has_include("build_identity_generated.h")
 #include "build_identity_generated.h"
 #else
-#define CROSSDESK_BUILD_REVISION "unknown"
-#define CROSSDESK_BUILD_STATE "unknown"
+#define ZYNDECK_BUILD_REVISION "unknown"
+#define ZYNDECK_BUILD_STATE "unknown"
 #define MINIRTC_BUILD_REVISION "unknown"
 #define MINIRTC_BUILD_STATE "unknown"
 #endif
@@ -56,8 +56,8 @@ std::filesystem::path NormalizeLogDirectory(const std::filesystem::path& log_dir
 }  // namespace
 
 const BuildIdentity& GetBuildIdentity() {
-  static constexpr BuildIdentity identity{CROSSDESK_BUILD_REVISION,
-                                           CROSSDESK_BUILD_STATE,
+  static constexpr BuildIdentity identity{ZYNDECK_BUILD_REVISION,
+                                           ZYNDECK_BUILD_STATE,
                                            MINIRTC_BUILD_REVISION,
                                            MINIRTC_BUILD_STATE};
   return identity;

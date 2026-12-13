@@ -20,14 +20,14 @@ cp env.example .env
 
 | 配置 | 填写内容 |
 | --- | --- |
-| `CROSSDESK_IMAGE` | 与下载的配置匹配的固定发布 tag |
+| `ZYNDECK_IMAGE` | 与下载的配置匹配的固定发布 tag |
 | `EXTERNAL_IP` / `INTERNAL_IP` | 服务器真实公网 / 内网 IP；不要直接使用示例地址 |
-| `CROSSDESK_SERVER_PORT` | 信令端口，例如 `9099` |
+| `ZYNDECK_SERVER_PORT` | 信令端口，例如 `9099` |
 | `COTURN_PORT` | 中继端口，例如 `3478` |
 | `MIN_PORT` / `MAX_PORT` | TURN 媒体端口范围 |
 | `COTURN_AUTH_SECRET` | 信令服务与 Coturn 的共享密钥；不填入客户端 |
 | `COTURN_STATELESS_NONCE_SECRET` | 独立生成、持久保存的 nonce 密钥 |
-| `CROSSDESK_DATA_DIR` / `CROSSDESK_LOG_DIR` | 数据、证书和日志的持久化位置 |
+| `ZYNDECK_DATA_DIR` / `ZYNDECK_LOG_DIR` | 数据、证书和日志的持久化位置 |
 
 两个密钥分别用 `openssl rand -hex 32` 生成。防火墙及云安全组需允许信令端口 TCP、中继端口 TCP/UDP，以及所选媒体端口范围 UDP。容器挂载和网络配置见 [官方 Compose 文件](https://github.com/zyndeck/zyndeck-server/blob/admin-dashboard/compose.yaml)。
 

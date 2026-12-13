@@ -132,7 +132,7 @@ UpdateCheckResult ParseManifest(const std::string& body) {
 #endif
 #ifndef __OHOS__
       const auto platform = updater::PlatformKey(updater::ExecutablePath(),
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
                                                  true
 #else
                                                  false
@@ -141,7 +141,7 @@ UpdateCheckResult ParseManifest(const std::string& body) {
 #if !defined(__linux__)
       info->download_url = updater::DownloadUrl(manifest.dump(), platform, info->version);
 #endif
-#if !CROSSDESK_PORTABLE
+#if !ZYNDECK_PORTABLE
       if (updater::DownloadUrl(manifest.dump(), platform, info->version) != "https://zyndeck.io")
         info->update_envelope = updater::SignedDownload(manifest.dump(), platform);
 #endif

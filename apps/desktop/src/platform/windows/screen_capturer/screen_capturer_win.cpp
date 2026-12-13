@@ -113,7 +113,7 @@ bool ConfigureBackendCursor(ScreenCapturer* capturer, bool requested, bool web_f
   return requested;
 }
 
-// Debug aid: CROSSDESK_FORCE_HEADLESS=1 makes a host that has monitors behave
+// Debug aid: ZYNDECK_FORCE_HEADLESS=1 makes a host that has monitors behave
 // as if it had none until a usbmmidd monitor is plugged, so the virtual
 // display path can be exercised without unplugging cables. Once the virtual
 // monitor is attached the real probe takes over again.
@@ -121,7 +121,7 @@ bool ForceHeadlessEnabled() {
   static const bool forced = [] {
     wchar_t value[8] = {0};
     const DWORD length =
-        GetEnvironmentVariableW(L"CROSSDESK_FORCE_HEADLESS", value, 8);
+        GetEnvironmentVariableW(L"ZYNDECK_FORCE_HEADLESS", value, 8);
     return length > 0 && length < 8 && value[0] == L'1';
   }();
   return forced;
@@ -206,7 +206,7 @@ bool DetectHeadlessDesktop(bool capture_stalled = false,
     if (prefer_gdi) *prefer_gdi = false;
     static std::atomic<bool> logged{false};
     if (!logged.exchange(true)) {
-      LOG_WARN("Windows capturer: CROSSDESK_FORCE_HEADLESS=1 set; treating the "
+      LOG_WARN("Windows capturer: ZYNDECK_FORCE_HEADLESS=1 set; treating the "
                "desktop as headless until a usbmmidd monitor is plugged");
     }
     return true;

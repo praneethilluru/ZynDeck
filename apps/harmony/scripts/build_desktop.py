@@ -103,7 +103,7 @@ def main():
     parser.add_argument('--install', action='store_true', help='Install/start the desktop app')
     parser.add_argument('--hap-only', action='store_true', help='Reuse MiniRTC dependencies; rebuild the desktop HAP')
     parser.add_argument('--release', action='store_true', help='Build a release HAP')
-    parser.add_argument('--version', default=os.environ.get('CROSSDESK_VERSION', '0.0.0'))
+    parser.add_argument('--version', default=os.environ.get('ZYNDECK_VERSION', '0.0.0'))
     parser.add_argument('--device', default='127.0.0.1:5555')
     parser.add_argument('--slint-compiler', default=os.environ.get('SLINT_COMPILER'))
     parser.add_argument('--desktop-permissions', action='store_true',
@@ -306,7 +306,7 @@ target_include_directories(slint_desktop PRIVATE
   {quote(ROOT / 'apps/desktop/src/gui/assets/fonts')})
 target_link_libraries(slint_desktop PRIVATE slint_cpp ace_napi.z hilog_ndk.z EGL GLESv3 native_window)
 '''
-    cmake += f'set(CROSSDESK_ROOT {quote(ROOT)})\nset(SLINT_DESKTOP_DEPS {quote(deps)})\nset(CROSSDESK_VERSION "{args.version}")\ninclude({quote(PORT / "CMakeLists.txt")})\n'
+    cmake += f'set(CROSSDESK_ROOT {quote(ROOT)})\nset(SLINT_DESKTOP_DEPS {quote(deps)})\nset(ZYNDECK_VERSION "{args.version}")\ninclude({quote(PORT / "CMakeLists.txt")})\n'
     write(PROJECT / 'entry/src/main/cpp/CMakeLists.txt', cmake)
     run([studio / 'tools/ohpm/bin/ohpm', 'install'], cwd=PROJECT, env=env)
     run([studio / 'tools/hvigor/bin/hvigorw', '--mode', 'module', '-p', 'product=default',

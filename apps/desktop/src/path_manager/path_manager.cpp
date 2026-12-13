@@ -5,13 +5,13 @@
 
 #include "platform/path_backend.h"
 
-#ifndef CROSSDESK_PORTABLE
-#define CROSSDESK_PORTABLE 0
+#ifndef ZYNDECK_PORTABLE
+#define ZYNDECK_PORTABLE 0
 #endif
 
 namespace {
 
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
 std::filesystem::path GetPortableRootPath() {
   std::filesystem::path executable_dir =
       crossdesk::platform::GetExecutableDirectory();
@@ -38,7 +38,7 @@ PathManager::PathManager(const std::string& app_name) : app_name_(app_name) {
 }
 
 std::filesystem::path PathManager::GetConfigPath() {
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
   return GetPortableRootPath() / "data";
 #else
   return platform::GetConfigPath(app_name_);
@@ -46,7 +46,7 @@ std::filesystem::path PathManager::GetConfigPath() {
 }
 
 std::filesystem::path PathManager::GetCachePath() {
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
   return GetPortableRootPath() / "data";
 #else
   return platform::GetCachePath(app_name_);
@@ -54,7 +54,7 @@ std::filesystem::path PathManager::GetCachePath() {
 }
 
 std::filesystem::path PathManager::GetLogPath() {
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
   return GetPortableRootPath() / "logs";
 #else
   return platform::GetLogPath(app_name_);

@@ -138,7 +138,7 @@ run_xmake() {
     NO_COLOR="${NO_COLOR:-}" \
     DEVELOPER_DIR="${XMAKE_DEVELOPER_DIR}" \
     XMAKE_PKG_INSTALLDIR="${XMAKE_PKG_INSTALLDIR}" \
-    CROSSDESK_SOURCE_DIR="${REPO_DIR}" \
+    ZYNDECK_SOURCE_DIR="${REPO_DIR}" \
     "${xmake_env[@]}" \
     "${XMAKE_BIN}" "$@"
 }
@@ -206,7 +206,7 @@ configure_xmake() {
 (
   cd "${WIRE_WORK_DIR}"
   configure_xmake "${WIRE_WORK_DIR}" "${WIRE_BUILD_DIR}" \
-    --CROSSDESK_BUILD_DESKTOP=false --CROSSDESK_BUILD_CLI=false
+    --ZYNDECK_BUILD_DESKTOP=false --ZYNDECK_BUILD_CLI=false
 )
 
 # CI can persist the installed packages before compiling either archive.

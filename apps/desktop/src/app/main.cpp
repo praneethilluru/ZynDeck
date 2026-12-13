@@ -1,5 +1,5 @@
 #ifdef _WIN32
-#ifdef CROSSDESK_DEBUG
+#ifdef ZYNDECK_DEBUG
 #pragma comment(linker, "/subsystem:\"console\"")
 #else
 #pragma comment(linker, "/subsystem:\"windows\" /entry:\"mainCRTStartup\"")
@@ -41,7 +41,7 @@
 #include "platform/single_instance.h"
 #include "rd_log.h"
 #include "render.h"
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
 #include "updater/update_platform.h"
 #endif
 
@@ -296,7 +296,7 @@ static int RunApplication(int argc, char* argv[], bool login_launch) {
   crossdesk::InitLogger(path_manager->GetLogPath());
 
 #ifdef _WIN32
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
   // The first configuration save runs before the GUI creates its cache.
   path_manager->CreateDirectories(path_manager->GetCachePath());
 #endif
@@ -518,7 +518,7 @@ int main(int argc, char* argv[]) {
 #endif
 
   using crossdesk::platform::InstanceResult;
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
   // Installer CLI commands above stay available during maintenance. Ordinary
   // launches (including daemon restarts) must not reopen the installation.
   try {

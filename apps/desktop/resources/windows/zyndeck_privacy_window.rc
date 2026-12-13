@@ -6,8 +6,8 @@
 
 IDI_CROSSDESK_LOGO ICON "zyndeck.ico"
 
-#define CROSSDESK_FILE_DESCRIPTION "ZynDeck Privacy Window"
+#define ZYNDECK_FILE_DESCRIPTION "ZynDeck Privacy Window"
 #define CROSSDESK_ORIGINAL_FILENAME "zyndeck_privacy_window.dll"
-#define CROSSDESK_FILE_TYPE VFT_DLL
+#define ZYNDECK_FILE_TYPE VFT_DLL
 
 #include "version_info.rcinc"

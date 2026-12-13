@@ -321,8 +321,8 @@ export class BrowserPanel {
       const client = this.client(req);
       if (
         !client ||
-        typeof req.headers["x-crossdesk-csrf"] !== "string" ||
-        !equal(client.csrf, req.headers["x-crossdesk-csrf"])
+        typeof req.headers["x-zyndeck-csrf"] !== "string" ||
+        !equal(client.csrf, req.headers["x-zyndeck-csrf"])
       )
         throw new Failure("PANEL_UNAUTHORIZED");
       if (typeof body.view_id !== "string" || !client.views.has(body.view_id))

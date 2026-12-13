@@ -10,7 +10,7 @@
 #if defined(USE_CUDA) && USE_CUDA && \
     (defined(_WIN32) || \
      (defined(__linux__) && (defined(__x86_64__) || defined(__amd64__))))
-#define CROSSDESK_HAS_CUDA_DRIVER 1
+#define ZYNDECK_HAS_CUDA_DRIVER 1
 
 #include <cuda.h>
 
@@ -57,7 +57,7 @@ class CudaDriver {
 
 }  // namespace crossdesk
 #else
-#define CROSSDESK_HAS_CUDA_DRIVER 0
+#define ZYNDECK_HAS_CUDA_DRIVER 0
 #endif
 
 #endif

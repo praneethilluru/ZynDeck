@@ -9,7 +9,7 @@ IDI_ICON1 ICON "zyndeck.ico"
 // from starting with CreateProcessAsUserW in installed release builds (740).
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "zyndeck_session_helper.manifest"
 
-#define CROSSDESK_FILE_DESCRIPTION "ZynDeck Session Helper"
+#define ZYNDECK_FILE_DESCRIPTION "ZynDeck Session Helper"
 #define CROSSDESK_ORIGINAL_FILENAME "zyndeck_session_helper.exe"
 
 #include "version_info.rcinc"

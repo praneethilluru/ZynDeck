@@ -100,9 +100,9 @@ xcrun notarytool store-credentials "$NOTARY_PROFILE" \
     --password "$APPLE_APP_SPECIFIC_PASSWORD" --keychain "$KEYCHAIN_PATH" --validate
 
 {
-    printf 'CROSSDESK_MACOS_KEYCHAIN=%s\n' "$KEYCHAIN_PATH"
-    printf 'CROSSDESK_MACOS_SIGN_IDENTITY=%s\n' "$APP_IDENTITY"
-    printf 'CROSSDESK_MACOS_INSTALLER_IDENTITY=%s\n' "$INSTALLER_IDENTITY"
+    printf 'ZYNDECK_MACOS_KEYCHAIN=%s\n' "$KEYCHAIN_PATH"
+    printf 'ZYNDECK_MACOS_SIGN_IDENTITY=%s\n' "$APP_IDENTITY"
+    printf 'ZYNDECK_MACOS_INSTALLER_IDENTITY=%s\n' "$INSTALLER_IDENTITY"
 } >> "$GITHUB_ENV"
 # Keep notarization separate from packaging so CI can retain a signed package
 # and the submission ID when Apple's processing exceeds the wait timeout.

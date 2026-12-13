@@ -39,7 +39,7 @@ CLI 通过设备 ID 控制电脑，默认只读、静音。它不提供 IP 直�
 环境为 macOS arm64、Xcode SDK 27.0、Xmake 3.1.1、C++17，关闭 CUDA。CLI 源码整合到 ZynDeck 的 `apps/cli`，共享现有 wire 与 MiniRTC；未新增或修改工程内测试。
 
 - CLI 单独配置和 release 构建通过，目标为 `zyndeck-cli`；`doctor --json` 返回有效 JSON，动态链接依赖仅为系统库及框架，无 Slint / SDL。
-- 同时启用桌面与 CLI 时，debug 配置下 `crossdesk`、`zyndeck-cli` 均编译通过。
+- 同时启用桌面与 CLI 时，debug 配置下 `zyndeck`、`zyndeck-cli` 均编译通过。
 - 原有仓库结构、wire 和键盘状态测试通过，未修改测试源码。
 - 工程外桥接检查通过：JSON 协议、版本校验、分片、EOF、消息上限、慢消费者、本地信令失败、凭据描述符和非 TTY 拒绝。
 - 工程外 POSIX PTY 检查通过：隐藏密码、无 DISPLAY/WAYLAND_DISPLAY、原始模式恢复、Kitty 探测超时和 tmux 下明确拒绝 Kitty。

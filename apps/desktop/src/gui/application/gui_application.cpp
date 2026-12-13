@@ -129,7 +129,7 @@
 #include "ui/ui_localization.h"
 #include "ui/ui_theme.h"
 #include "update_checker.h"
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
 #include "updater/update_controller.h"
 #endif
 #include "window_geometry.h"
@@ -1799,7 +1799,7 @@ int GuiApplication::Run(bool login_launch) {
   StartMacPermissionMigration(false);
 #endif
 
-  LOG_INFO("ZynDeck version: {} (Slint UI)", CROSSDESK_VERSION);
+  LOG_INFO("ZynDeck version: {} (Slint UI)", ZYNDECK_VERSION);
 
   strncpy(signal_server_ip_self_, config_center_->GetSignalServerHost().c_str(),
           sizeof(signal_server_ip_self_) - 1);
@@ -1874,9 +1874,9 @@ int GuiApplication::Run(bool login_launch) {
   LOG_INFO("Slint backend: {}; {}", backend.backend, backend.diagnostic);
 #endif
   InitializeModules();
-  update_checker_ = std::make_unique<UpdateChecker>(CROSSDESK_VERSION,
+  update_checker_ = std::make_unique<UpdateChecker>(ZYNDECK_VERSION,
       [this] { return CheckUpdateViaProxy(config_center_->GetUpdateProxy()); });
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
   updater_ = std::make_unique<updater::Controller>(path_manager_->GetCachePath());
 #endif
   InitializeUi();
@@ -2143,7 +2143,7 @@ void GuiApplication::InitializeUi() {
 #endif
   const auto last_presented = config_center_->GetLastPresentedRelease();
   ui_->main->set_release_welcome_pending(
-      last_presented.empty() || IsNewerVersion(last_presented, CROSSDESK_VERSION));
+      last_presented.empty() || IsNewerVersion(last_presented, ZYNDECK_VERSION));
 #if defined(__APPLE__)
   SetMacStreamImmersiveFullscreen(config_center_->IsMacosImmersiveFullscreenEnabled());
   ui_->video_scheduler.Start([this](double queued_ms) {
@@ -3041,7 +3041,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     SwitchServer(change.target, choice, change.expected_id);
   });
   main->on_cancel_update([this] {
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
     if (updater_ && updater_->busy()) updater_->Cancel();
 #endif
   });
@@ -3051,7 +3051,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
                                                    : "https://zyndeck.io");
   });
   main->on_open_download([this, main] {
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
     const auto& latest = update_checker_->latest();
     if (updater_ && updater_->busy()) return;
     if (updater_ && latest && updater_->Available(latest->update_envelope)) {
@@ -3067,7 +3067,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     if (!main->get_update_confirm_open()) return;
     for (const auto& window : {ui_->main, ui_->wall})
       window->set_update_confirm_open(false);
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
     const auto& latest = update_checker_->latest();
     if (!updater_ || updater_->busy() || !latest ||
         !updater_->Available(latest->update_envelope)) return;
@@ -3118,8 +3118,8 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
   main->on_dismiss_release_welcome([this] {
     ui_->main->set_release_welcome_open(false);
     // Retry if the initial write failed while the dialog was on screen.
-    if (config_center_->GetLastPresentedRelease() != CROSSDESK_VERSION &&
-        config_center_->SetLastPresentedRelease(CROSSDESK_VERSION) != 0) {
+    if (config_center_->GetLastPresentedRelease() != ZYNDECK_VERSION &&
+        config_center_->SetLastPresentedRelease(ZYNDECK_VERSION) != 0) {
       LOG_WARN("Could not persist the displayed release version");
     }
   });
@@ -3209,7 +3209,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_open_portable_service([this] {
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
     if (portable_service_install_state_.load(std::memory_order_acquire) ==
         PortableServiceInstallState::installing) return;
     JoinPortableWindowsServiceInstallThread();
@@ -3224,7 +3224,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_install_portable_service([this, main] {
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
     portable_service_do_not_remind_ = false;
     main->set_portable_service_do_not_remind(false);
     if (main->get_gallery_mode()) ui_->main->show();
@@ -3232,7 +3232,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_cancel_portable_service([this, main] {
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
     if (portable_service_install_state_.load(std::memory_order_acquire) ==
         PortableServiceInstallState::installing) {
       return;
@@ -3248,7 +3248,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_acknowledge_portable_service([this] {
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
     show_portable_service_install_window_ = false;
     portable_service_installed_ =
         portable_service_install_state_.load(std::memory_order_acquire) ==
@@ -3257,7 +3257,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
 #endif
   });
   main->on_acknowledge_portable_service_suppressed([this] {
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
     show_portable_service_prompt_suppressed_window_ = false;
 #endif
   });
@@ -4405,7 +4405,7 @@ void GuiApplication::Tick() {
       !ui_->file_dialog_open && !HasActiveSession()) {
     ui_->main->set_release_welcome_open(true);
     ui_->main->set_release_welcome_pending(false);
-    if (config_center_->SetLastPresentedRelease(CROSSDESK_VERSION) != 0) {
+    if (config_center_->SetLastPresentedRelease(ZYNDECK_VERSION) != 0) {
       LOG_WARN("Could not persist the displayed release version");
     }
   }
@@ -4433,7 +4433,7 @@ void GuiApplication::Tick() {
 }
 
 void GuiApplication::PollUpdateCheck() {
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
   if (updater_) {
     // The event loop is running and initialization has completed.
     static bool startup_confirmed = false;
@@ -5357,7 +5357,7 @@ void GuiApplication::SyncMainWindow() {
         main->set_update_check_status(ui::UpdateCheckStatus::CertificateError);
         break;
     }
-    main->set_current_version(CROSSDESK_VERSION);
+    main->set_current_version(ZYNDECK_VERSION);
     main->set_latest_version(UiText(latest_version_));
     main->set_release_name(UiText(release_name_));
     main->set_release_date(UiText(release_date_));
@@ -5645,7 +5645,7 @@ void GuiApplication::SyncPlatformDialogs() {
         state != VbCableSetup::installing && state != VbCableSetup::restart_required);
   }
 #endif
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
   CheckPortableWindowsService();
   const PortableServiceInstallState state =
       portable_service_install_state_.load(std::memory_order_acquire);
@@ -6842,7 +6842,7 @@ void GuiApplication::SyncStreamWindow(StreamView& view) {
 
   const auto net = props->net_traffic_stats_.Load();
   if (props->net_traffic_stats_button_pressed_) {
-    static const auto local_system = UiText(PlatformVersion(ClientPlatform(), CROSSDESK_VERSION));
+    static const auto local_system = UiText(PlatformVersion(ClientPlatform(), ZYNDECK_VERSION));
     stream->set_stats_controller(local_system);
     stream->set_stats_host(UiText(PlatformVersion(remote_platform, remote_version)));
     stream->set_stats_capture(UiText(status == MiniRtcConnectionConnected && !codecs.capture_method.empty()
@@ -9252,7 +9252,7 @@ std::string GuiApplication::DiagnosticReport(bool failure) const {
   char report[2048]{};
   if (MiniRtcReadDiagnosticReport(DiagnosticDirectory().c_str(), host.c_str(), port,
                                   failure, report, sizeof(report)) != 0) return {};
-  return std::string("ZynDeck ") + CROSSDESK_VERSION + " (" + SDL_GetPlatform() + ")\n" + report;
+  return std::string("ZynDeck ") + ZYNDECK_VERSION + " (" + SDL_GetPlatform() + ")\n" + report;
 }
 
 void GuiApplication::ExportDiagnosticLogs() {
@@ -9306,7 +9306,7 @@ void GuiApplication::ExportDiagnosticLogs() {
 #endif
       ui_->diagnostic_export = std::async(std::launch::async,
           [directories = std::move(directories), destination] {
-            return feedback::ExportDiagnostics(directories, destination, CROSSDESK_VERSION);
+            return feedback::ExportDiagnostics(directories, destination, ZYNDECK_VERSION);
           });
     } catch (...) {
       for (const auto& window : {ui_->main, ui_->wall}) {
@@ -10505,7 +10505,7 @@ void GuiApplication::SyncGallery() {
   if (visible && ui_->wall->get_gallery_network_open() &&
       now - ui_->gallery_network_synced >= 1s) {
     ui_->gallery_network_synced = now;
-    ui_->wall->set_gallery_controller_system(UiText(PlatformVersion(ClientPlatform(), CROSSDESK_VERSION)));
+    ui_->wall->set_gallery_controller_system(UiText(PlatformVersion(ClientPlatform(), ZYNDECK_VERSION)));
     // This list follows live connections, independently of the wall's current
     // group and page. Never show saved, queued or still-connecting devices.
     std::vector<std::string> connected_ids;
@@ -11116,7 +11116,7 @@ void GuiApplication::Cleanup() {
   ui_->clipboard_notification.reset();
   ui_->timer.stop();
   ui_->video_timer.stop();
-#if _WIN32 && CROSSDESK_PORTABLE
+#if _WIN32 && ZYNDECK_PORTABLE
   JoinPortableWindowsServiceInstallThread();
 #endif
   privacy_.Disable();
@@ -11142,7 +11142,7 @@ void GuiApplication::Cleanup() {
   if (update_checker_) {
     update_checker_->Stop();
   }
-#if CROSSDESK_HAS_UPDATER
+#if ZYNDECK_HAS_UPDATER
   updater_.reset();
 #endif
   SDL_Quit();

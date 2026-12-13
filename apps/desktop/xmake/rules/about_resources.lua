@@ -1,5 +1,5 @@
 -- Embed notices so the About pages also work in offline/portable installations.
-rule("crossdesk.about_resources")
+rule("zyndeck.about_resources")
     after_load(function(target)
         target:add("includedirs", path.join(target:autogendir(), "about"))
     end)
@@ -39,7 +39,7 @@ rule("crossdesk.about_resources")
             aom = {"libaom", "https://aomedia.googlesource.com/aom/+/v"}
         }
         local components = {{
-            id = "zyndeck", name = "ZynDeck", version = config.get("CROSSDESK_VERSION") or "0.0.0",
+            id = "zyndeck", name = "ZynDeck", version = config.get("ZYNDECK_VERSION") or "0.0.0",
             license = "GPL-3.0-only", sourceURL = source,
             documents = {{title = "GNU GPL v3", text = read("LICENSE")}}
         }, {

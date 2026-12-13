@@ -1,5 +1,5 @@
 ---
-name: crossdesk
+name: zyndeck
 description: Orient on ZynDeck (zyndeck/zyndeck), a cross-platform remote desktop with DeskHub, terminal CLI, and MCP. Use when the user asks what ZynDeck is, how to connect by device ID or LAN IP, which client or doc to open, or how to contribute without inventing commands.
 ---
 
@@ -31,7 +31,7 @@ ZynDeck is a lightweight remote desktop for Windows, macOS, and Linux hosts, con
 
 ## Repo map
 
-- `apps/desktop` — Slint desktop controller/host (Xmake target `crossdesk`)
+- `apps/desktop` — Slint desktop controller/host (Xmake target `zyndeck`)
 - `apps/cli` — terminal controller (`zyndeck-cli`)
 - `apps/mcp` — local MCP server and panels (`@zyndeck/mcp`)
 - `apps/android`, `apps/ios`, `apps/harmony` — mobile / HarmonyOS controllers

@@ -12,11 +12,11 @@ Office PC 在近期设备和 DeskHub 中使用官网首页，会话画面设置�
 
 ## 桌面客户端
 
-桌面墙的第二排依次展示 Studio Mac 的 Kitty 视频画面、Build Server 的构建终端和 Test Device 的 CPU 负载。构建终端素材 `fixtures/build-terminal.png` 可在运行 `xmake build crossdesk_wire` 后截取。CPU 曲线来自 macOS 活动监视器的「窗口 → CPU 历史记录」，将完整窗口分别保存为 `fixtures/cpu-history.png` 和 `fixtures/cpu-history-en.png`。更新素材后重新生成 `gallery` 和 `gallery-focus`。
+桌面墙的第二排依次展示 Studio Mac 的 Kitty 视频画面、Build Server 的构建终端和 Test Device 的 CPU 负载。构建终端素材 `fixtures/build-terminal.png` 可在运行 `xmake build zyndeck_wire` 后截取。CPU 曲线来自 macOS 活动监视器的「窗口 → CPU 历史记录」，将完整窗口分别保存为 `fixtures/cpu-history.png` 和 `fixtures/cpu-history-en.png`。更新素材后重新生成 `gallery` 和 `gallery-focus`。
 
 以下命令在已配置构建依赖与 Python Pillow 的 macOS 工程根目录执行。采集时使用 2× 显示器，并允许终端录制屏幕。捕获源码、可执行文件和原始窗口图均保存在工程外临时目录。
 
-先检查 `/tmp/zyndeck-ui-capture-page` 和 `/tmp/zyndeck-ui-capture-language`：旧覆盖文件存在且非空时会优先于环境变量，需确认并移开后再捕获。`CROSSDESK_UI_CAPTURE_DEMO_ASSETS` 指向本目录，供近期设备缩略图使用。
+先检查 `/tmp/zyndeck-ui-capture-page` 和 `/tmp/zyndeck-ui-capture-language`：旧覆盖文件存在且非空时会优先于环境变量，需确认并移开后再捕获。`ZYNDECK_UI_CAPTURE_DEMO_ASSETS` 指向本目录，供近期设备缩略图使用。
 
 ### 生成捕获程序
 
@@ -104,9 +104,9 @@ source += '''} // namespace
 int main() {
   const auto options = LoadCaptureOptions();
   if (!options.enabled || options.snapshot_path.empty()) return 1;
-  auto window = crossdesk::ui::MainWindow::create();
-  auto stream = crossdesk::ui::StreamWindow::create();
-  auto server = crossdesk::ui::ServerWindow::create();
+  auto window = zyndeck::ui::MainWindow::create();
+  auto stream = zyndeck::ui::StreamWindow::create();
+  auto server = zyndeck::ui::ServerWindow::create();
   if (!RegisterFontAwesome(window->window()) || !RegisterFontAwesome(stream->window()) ||
       !RegisterFontAwesome(server->window())) return 2;
   window->set_local_id("123 456 789");
@@ -118,7 +118,7 @@ int main() {
 # Documentation-only additions for the current UI.
 source = source.replace('window->set_current_version("v1.5.2");',
     'window->set_current_version("development");\n'
-    '    window->set_update_check_status(crossdesk::ui::UpdateCheckStatus::Idle);')
+    '    window->set_update_check_status(zyndeck::ui::UpdateCheckStatus::Idle);')
 source = source.replace('  // Preview DeskHub with the same demo images, without opening any sessions.',
     '  if (options.page == "feedback") window->set_feedback_open(true);\n'
     '  // Preview DeskHub with the same demo images, without opening any sessions.')
@@ -146,7 +146,7 @@ source = source.replace('      // Let settings scroll animations settle as well 
 source = source.replace('options.page.rfind("settings", 0) == 0 ? 350 : 150',
     'options.page == "stream-video-settings" ? 650 : options.page.rfind("settings", 0) == 0 ? 350 : 150')
 source = source.replace('int RunCaptureMode(', r'''int CaptureFileBrowser(const CaptureOptions &options) {
-  auto files = crossdesk::ui::FileBrowserWindow::create();
+  auto files = zyndeck::ui::FileBrowserWindow::create();
   if (!RegisterFontAwesome(files->window())) return 2;
   const bool zh = options.language == 0;
   files->set_chinese(zh);
@@ -161,13 +161,13 @@ source = source.replace('int RunCaptureMode(', r'''int CaptureFileBrowser(const 
   files->set_remote_up(true);
   files->set_local_status(zh ? "4 个项目" : "4 items");
   files->set_remote_status(zh ? "4 个项目" : "4 items");
-  std::vector<crossdesk::ui::BrowserEntry> local, remote;
+  std::vector<zyndeck::ui::BrowserEntry> local, remote;
   for (int pane = 0; pane < 2; ++pane) {
     const char *names[] = {"Design assets", "Release notes.md", "Roadmap.pdf", "Screenshots.zip"};
     const char *sizes[] = {"—", "12 KB", "248 KB", "8.4 MB"};
     auto &entries = pane == 0 ? local : remote;
     for (int i = 0; i < 4; ++i) {
-      crossdesk::ui::BrowserEntry entry{};
+      zyndeck::ui::BrowserEntry entry{};
       entry.name = names[i];
       entry.path = slint::SharedString((std::string(pane == 0 ? "/Users/demo/Documents/" : "/home/demo/Documents/") + names[i]).c_str());
       entry.directory = i == 0;
@@ -177,31 +177,31 @@ source = source.replace('int RunCaptureMode(', r'''int CaptureFileBrowser(const 
       entries.push_back(entry);
     }
   }
-  files->set_local_entries(std::make_shared<slint::VectorModel<crossdesk::ui::BrowserEntry>>(local));
-  files->set_remote_entries(std::make_shared<slint::VectorModel<crossdesk::ui::BrowserEntry>>(remote));
+  files->set_local_entries(std::make_shared<slint::VectorModel<zyndeck::ui::BrowserEntry>>(local));
+  files->set_remote_entries(std::make_shared<slint::VectorModel<zyndeck::ui::BrowserEntry>>(remote));
   for (int pane = 0; pane < 2; ++pane) {
-    std::vector<crossdesk::ui::BrowserTreeEntry> tree;
+    std::vector<zyndeck::ui::BrowserTreeEntry> tree;
     const char *names[] = {"demo", "Desktop", "Documents", "Downloads"};
     for (int i = 0; i < 4; ++i) {
-      crossdesk::ui::BrowserTreeEntry entry{};
+      zyndeck::ui::BrowserTreeEntry entry{};
       entry.name = names[i]; entry.depth = i == 0 ? 0 : 1;
       entry.path = slint::SharedString((std::string(pane == 0 ? "/Users/demo" : "/home/demo") + (i == 0 ? "" : std::string("/") + names[i])).c_str());
       entry.expanded = i == 0; entry.selected = i == 2;
       tree.push_back(entry);
     }
-    auto model = std::make_shared<slint::VectorModel<crossdesk::ui::BrowserTreeEntry>>(tree);
+    auto model = std::make_shared<slint::VectorModel<zyndeck::ui::BrowserTreeEntry>>(tree);
     if (pane == 0) files->set_local_tree(model); else files->set_remote_tree(model);
   }
   files->set_local_selected(1);
   files->set_transfer_ready(true);
   files->set_can_upload(true);
   files->set_tasks_expanded(true);
-  crossdesk::ui::BrowserTask task{};
+  zyndeck::ui::BrowserTask task{};
   task.id = 1; task.name = "Roadmap.pdf"; task.size = "248 KB";
   task.detail = zh ? "发送到远端" : "Send to remote";
   task.status = zh ? "已完成" : "Completed";
   task.progress = 1.0f;
-  files->set_tasks(std::make_shared<slint::VectorModel<crossdesk::ui::BrowserTask>>(std::vector{task}));
+  files->set_tasks(std::make_shared<slint::VectorModel<zyndeck::ui::BrowserTask>>(std::vector{task}));
   files->set_task_summary(zh ? "1 个任务 · 已完成 1" : "1 task · 1 completed");
   files->window().set_size(slint::LogicalSize({960.0f, 620.0f}));
   files->show();
@@ -216,9 +216,9 @@ source = source.replace('int RunCaptureMode(', r'''int CaptureFileBrowser(const 
 }
 
 ''' + 'int RunCaptureMode(')
-source = source.replace('  auto window = crossdesk::ui::MainWindow::create();',
+source = source.replace('  auto window = zyndeck::ui::MainWindow::create();',
     '  if (options.page == "files") return CaptureFileBrowser(options);\n'
-    '  auto window = crossdesk::ui::MainWindow::create();')
+    '  auto window = zyndeck::ui::MainWindow::create();')
 # Capture the native frame after the demo state has settled.
 source = source.replace('namespace {', 'bool CaptureTitledWindow(const char *path);\n\nnamespace {', 1)
 start = source.index('bool WriteWindowSnapshot(')
@@ -288,11 +288,11 @@ for locale in zh en; do
     if [ "$page" = gallery-focus ]; then image_page=deskhub-focus; fi
     snapshot="$capture_dir/raw/desktop-$image_page-$locale.png"
     SLINT_BACKEND=winit-software SLINT_SCALE_FACTOR=2 \
-      CROSSDESK_UI_CAPTURE=1 \
-      CROSSDESK_UI_CAPTURE_DEMO_ASSETS="$assets" \
-      CROSSDESK_UI_CAPTURE_PAGE="$page" \
-      CROSSDESK_UI_CAPTURE_LANGUAGE="$language" \
-      CROSSDESK_UI_CAPTURE_SNAPSHOT="$snapshot" \
+      ZYNDECK_UI_CAPTURE=1 \
+      ZYNDECK_UI_CAPTURE_DEMO_ASSETS="$assets" \
+      ZYNDECK_UI_CAPTURE_PAGE="$page" \
+      ZYNDECK_UI_CAPTURE_LANGUAGE="$language" \
+      ZYNDECK_UI_CAPTURE_SNAPSHOT="$snapshot" \
       "$capture_dir/readme_capture"
   done
 done

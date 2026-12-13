@@ -14,7 +14,7 @@ namespace crossdesk {
 
 inline bool LinuxUnicodeHexInputEnabled() {
   static const bool enabled = [] {
-    const char* value = std::getenv("CROSSDESK_WAYLAND_GTK_TEXT_INPUT");
+    const char* value = std::getenv("ZYNDECK_WAYLAND_GTK_TEXT_INPUT");
     return value && std::string_view(value) == "1";
   }();
   return enabled;

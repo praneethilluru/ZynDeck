@@ -52,8 +52,8 @@ jobs:
     env:
       # Exercise the minimum supported version; local builds may use newer Xmake.
       XMAKE_MIN_VERSION: "3.1.1"
-      CROSSDESK_SOURCE_TAG: ${{ inputs.source_tag || '' }}
-      CROSSDESK_RELEASE_BUILD: ${{ inputs.source_tag && 'YES' || 'NO' }}
+      ZYNDECK_SOURCE_TAG: ${{ inputs.source_tag || '' }}
+      ZYNDECK_RELEASE_BUILD: ${{ inputs.source_tag && 'YES' || 'NO' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -85,15 +85,15 @@ jobs:
 
       - name: Install native build tools
         run: |
-          crossdesk_missing_packages=()
-          for crossdesk_package in build-essential cmake ninja-build pkg-config autoconf automake libtool nasm; do
-            if [[ "$(dpkg-query -W -f='${Status}' "${crossdesk_package}" 2>/dev/null || true)" != "install ok installed" ]]; then
-              crossdesk_missing_packages+=("${crossdesk_package}")
+          zyndeck_missing_packages=()
+          for zyndeck_package in build-essential cmake ninja-build pkg-config autoconf automake libtool nasm; do
+            if [[ "$(dpkg-query -W -f='${Status}' "${zyndeck_package}" 2>/dev/null || true)" != "install ok installed" ]]; then
+              zyndeck_missing_packages+=("${zyndeck_package}")
             fi
           done
-          if (( ${#crossdesk_missing_packages[@]} )); then
+          if (( ${#zyndeck_missing_packages[@]} )); then
             sudo apt-get update
-            sudo apt-get install -y --no-install-recommends "${crossdesk_missing_packages[@]}"
+            sudo apt-get install -y --no-install-recommends "${zyndeck_missing_packages[@]}"
           fi
           if ! python3 -c 'import setuptools, wheel, pip' >/dev/null 2>&1; then
             python3 -m pip install setuptools wheel
@@ -213,7 +213,7 @@ jobs:
           else:
               # Older standalone releases predate the resolver and Gradle properties.
               # Keep their original package version when retrying an existing tag.
-              tag = os.environ["CROSSDESK_SOURCE_TAG"]
+              tag = os.environ["ZYNDECK_SOURCE_TAG"]
               match = re.fullmatch(r"android-v([0-9]+\.[0-9]+\.[0-9]+)-([0-9]{8})", tag)
               config = Path("apps/android/app/build.gradle").read_text()
               name = re.search(r"versionName\s+'([^']+)'", config)

@@ -11,7 +11,7 @@
 #include "platform.h"
 #include "privacy_controller.h"
 #include "rd_log.h"
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
 #include "screen_capturer_drm.h"
 #endif
 #if defined(CROSSDESK_HAS_WAYLAND_CAPTURER) && CROSSDESK_HAS_WAYLAND_CAPTURER
@@ -23,7 +23,7 @@ namespace crossdesk {
 
 namespace {
 
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
 constexpr bool kDrmBuildEnabled = true;
 #else
 constexpr bool kDrmBuildEnabled = false;
@@ -82,7 +82,7 @@ int ScreenCapturerLinux::Init(const int fps, cb_desktop_data cb) {
   const char* force_backend = getenv("CROSSDESK_SCREEN_BACKEND");
   if (force_backend && force_backend[0] != '\0') {
     if (strcmp(force_backend, "drm") == 0) {
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
       LOG_INFO("Linux screen capturer forced backend: DRM");
       return InitDrm();
 #else
@@ -372,7 +372,7 @@ bool ScreenCapturerLinux::RefreshIdleDisplays(const std::function<bool(size_t)>&
   bool changed = false;
   if (backend_ == BackendType::kX11)
     changed = static_cast<ScreenCapturerX11*>(impl_.get())->RefreshDisplays(publish);
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
   if (backend_ == BackendType::kDrm)
     changed = static_cast<ScreenCapturerDrm*>(impl_.get())->RefreshIdleOutputs(publish);
 #endif
@@ -413,7 +413,7 @@ int ScreenCapturerLinux::InitX11() {
 }
 
 int ScreenCapturerLinux::InitDrm() {
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
   auto backend = std::make_unique<ScreenCapturerDrm>();
   const int ret = backend->Init(fps_, callback_);
   if (ret != 0) {
@@ -463,7 +463,7 @@ int ScreenCapturerLinux::RefreshCurrentBackend() {
       backend_name = "X11";
       break;
     case BackendType::kDrm:
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
       backend = std::make_unique<ScreenCapturerDrm>();
       backend_name = "DRM";
       break;
@@ -504,7 +504,7 @@ int ScreenCapturerLinux::RefreshCurrentBackend() {
 }
 
 bool ScreenCapturerLinux::TryFallbackToDrm(bool show_cursor) {
-#if defined(CROSSDESK_HAS_DRM) && CROSSDESK_HAS_DRM
+#if defined(ZYNDECK_HAS_DRM) && ZYNDECK_HAS_DRM
   return StartFallback(std::make_unique<ScreenCapturerDrm>(), BackendType::kDrm, "DRM", show_cursor);
 #else
   return false;

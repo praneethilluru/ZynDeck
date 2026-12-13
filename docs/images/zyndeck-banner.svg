@@ -1,26 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="104" viewBox="0 0 468 104" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">ZynDeck</title>
-  <desc id="desc">ZynDeck geometric logo and studio wordmark</desc>
+  <desc id="desc">ZynDeck logo and geometric wordmark</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B0F17"/>
-      <stop offset="100%" stop-color="#131A26"/>
+    <radialGradient id="ambientGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 32) rotate(52) scale(86)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151E30"/>
+      <stop offset="55%" stop-color="#0D1320"/>
+      <stop offset="100%" stop-color="#070A12"/>
     </linearGradient>
-    <linearGradient id="acc" x1="20" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rimGrad" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="topBlade" x1="28" y1="30" x2="96" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="diagRibbon" x1="94" y1="30" x2="34" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="48%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="botBlade" x1="32" y1="80" x2="100" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="zynGrad" x1="116" y1="18" x2="262" y2="86" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#4F8CF6"/>
       <stop offset="100%" stop-color="#6366F1"/>
     </linearGradient>
+    <linearGradient id="deckGrad" x1="268" y1="18" x2="458" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="60%" stop-color="#7C8BE6"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
   </defs>
-  <rect width="520" height="120" rx="18" fill="url(#bg)"/>
-  <rect x="1" y="1" width="518" height="118" rx="17" fill="none" stroke="#1E293B" stroke-width="2"/>
-  <g transform="translate(22,12) scale(0.75)">
-    <rect x="6" y="6" width="116" height="116" rx="26" fill="#0B0F17" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2.5"/>
-    <path d="M26 42C26 35.373 31.373 30 38 30H72V40H38C36.895 40 36 40.895 36 42V66H26V42Z" fill="url(#acc)"/>
-    <path d="M102 86C102 92.627 96.627 98 90 98H56V88H90C91.105 88 92 87.105 92 86V62H102V86Z" fill="url(#acc)"/>
-    <path d="M40 46H88L46 82H88" fill="none" stroke="url(#acc)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="96" cy="34" r="6" fill="#38BDF8"/>
-    <circle cx="32" cy="94" r="6" fill="#818CF8"/>
+
+  <!-- Emblem (84x84 at 10,10) -->
+  <g transform="translate(10, 10) scale(0.65625)">
+    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)"/>
+    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#ambientGlow)"/>
+    <rect x="6" y="6" width="116" height="116" rx="28" stroke="url(#rimGrad)" stroke-width="2.6"/>
+    <rect x="8.5" y="8.5" width="111" height="111" rx="25.5" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+    <path d="M30 34C30 30.686 32.686 28 36 28H92C96.4 28 98.8 33.1 95.9 36.4L88.4 44H36C32.686 44 30 41.314 30 38V34Z" fill="url(#topBlade)"/>
+    <path d="M98 94C98 97.314 95.314 100 92 100H36C31.6 100 29.2 94.9 32.1 91.6L39.6 84H92C95.314 84 98 86.686 98 90V94Z" fill="url(#botBlade)"/>
+    <path d="M77.5 28H94.5C97.8 28 99.6 31.9 97.4 34.4L50.5 100H33.5C30.2 100 28.4 96.1 30.6 93.6L77.5 28Z" fill="url(#diagRibbon)"/>
   </g>
-  <text x="136" y="63" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8" fill="#F1F5F9">Zyn<tspan fill="url(#acc)">Deck</tspan></text>
-  <text x="138" y="90" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">Zero-Latency P2P Remote Desktop · AI MCP · DeckWall</text>
+
+  <!-- Vector Wordmark: Zyn (Cyan -> Indigo) -->
+  <g fill="url(#zynGrad)">
+    <!-- Z -->
+    <path d="M116 22H158V31.5L128.5 68.5H158.5V78H115V68.5L144.5 31.5H116V22Z"/>
+    <!-- y -->
+    <path d="M167 38H177.5L186.5 64.5L195.5 38H205.5L190 81.5C187.3 89.2 182.5 93.5 175 93.5C172.3 93.5 169.8 93 168 92.2V83.6C169.6 84.2 171.3 84.5 172.9 84.5C176.7 84.5 178.9 82.6 180.5 78.2L181.1 76.5L167 38Z"/>
+    <!-- n -->
+    <path d="M214 38H224V43.8C226.8 39.6 231.2 37.2 236.8 37.2C245.5 37.2 251 43.2 251 53.5V78H241V55.2C241 48.8 237.6 45.6 232.6 45.6C227.3 45.6 224 49.4 224 56V78H214V38Z"/>
+  </g>
+
+  <!-- Vector Wordmark: Deck (Indigo -> Cool Periwinkle) -->
+  <g fill="url(#deckGrad)">
+    <!-- D -->
+    <path fill-rule="evenodd" d="M268 22H288C304.5 22 315 33 315 50C315 67 304.5 78 288 78H268V22ZM278.5 31.5V68.5H287.8C298.2 68.5 304.3 61.5 304.3 50C304.3 38.5 298.2 31.5 287.8 31.5H278.5Z"/>
+    <!-- e -->
+    <path fill-rule="evenodd" d="M342.5 37.2C354.6 37.2 362.2 46 362.2 58.6V61.2H333C333.8 67.3 338 70.8 344.1 70.8C348.8 70.8 352.2 69.1 354.8 66.2L360.8 71.7C357 76.4 351 78.8 343.7 78.8C330.8 78.8 322.8 70.2 322.8 58C322.8 45.6 330.8 37.2 342.5 37.2ZM333.2 53.8H352.2C351.7 48.2 348.2 44.8 342.7 44.8C337.4 44.8 334 48.2 333.2 53.8Z"/>
+    <!-- c -->
+    <path d="M389.5 37.2C397.5 37.2 403.5 41.1 406.2 47.6L397.5 51.6C395.9 47.7 393.2 45.6 389.3 45.6C383.2 45.6 379.5 50.4 379.5 58C379.5 65.6 383.2 70.4 389.3 70.4C393.4 70.4 396.2 68.2 397.9 64.2L406.5 68.2C403.6 74.9 397.6 78.8 389.5 78.8C377.1 78.8 369.2 70.3 369.2 58C369.2 45.7 377.1 37.2 389.5 37.2Z"/>
+    <!-- k -->
+    <path d="M415 20H425V54.8L441.5 38H454L437 55.2L455 78H442.4L429.8 61.8L425 66.5V78H415V20Z"/>
+  </g>
 </svg>

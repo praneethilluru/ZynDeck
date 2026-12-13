@@ -102,8 +102,8 @@ python3 -c "from pathlib import Path; p=Path('zyndeck-update-public.der').read_b
 
 在 GitHub 仓库配置：
 
-- Actions variable `CROSSDESK_UPDATE_PUBLIC_KEY`：上述 64 位小写十六进制公钥。
-- Actions secret `CROSSDESK_UPDATE_PRIVATE_KEY`：PEM 私钥文件的完整内容。
+- Actions variable `ZYNDECK_UPDATE_PUBLIC_KEY`：上述 64 位小写十六进制公钥。
+- Actions secret `ZYNDECK_UPDATE_PRIVATE_KEY`：PEM 私钥文件的完整内容。
 
 桌面构建工作流将公钥传给 Xmake。只有发布清单生成步骤读取私钥。
 首次需要手动安装包含升级器、公钥及新安装元数据的版本。
@@ -138,8 +138,8 @@ Linux、macOS、Windows 和发布任务。无日期标签使用前置任务运�
 本地构建可以设置同名环境变量，或使用：
 
 ```sh
-xmake f --CROSSDESK_UPDATE_PUBLIC_KEY=<64位小写十六进制公钥>
-xmake b crossdesk
+xmake f --ZYNDECK_UPDATE_PUBLIC_KEY=<64位小写十六进制公钥>
+xmake b zyndeck
 ```
 
 没有公钥的构建可以正常运行和检查版本，但不执行自动安装。
@@ -170,12 +170,12 @@ xmake b crossdesk
 
 - Windows：安装目录必须匹配 HKLM 卸载记录中的 `InstallLocation`。
   停止 ZynDeck 服务并等待其退出；确认同一路径的主程序全部结束后，
-  以 `/S /CROSSDESK_UPDATE /D=...` 调用 NSIS。升级模式不按进程名强杀
+  以 `/S /ZYNDECK_UPDATE /D=...` 调用 NSIS。升级模式不按进程名强杀
   程序，且由升级器负责重启。原先运行的服务会尝试恢复。
 - macOS：支持 `/Applications/ZynDeck.app`，通过系统授权调用
   `/usr/sbin/installer` 安装 PKG。其他安装位置使用手动下载。
   升级器只能依赖系统动态库，打包时验证这一点。
-- Linux：支持 `/usr/lib/crossdesk/zyndeck-bin`，根据 `package-name`
+- Linux：支持 `/usr/lib/zyndeck/zyndeck-bin`，根据 `package-name`
   选择普通包或虚拟桌面包。使用 `pkexec` 授权和 `apt-get install`
   安装本地 DEB；禁止包管理器自动删除依赖。需要可用的授权代理。
   重启时恢复原来的 `--headless`、`--no-headless`、`--headless-display`、

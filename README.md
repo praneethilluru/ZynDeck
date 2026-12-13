@@ -98,7 +98,7 @@ xmake b -vy zyndeck
 For portable Windows builds without updater/unlock components:
 
 ```bash
-xmake f -m release --CROSSDESK_PORTABLE=true -y
+xmake f -m release --ZYNDECK_PORTABLE=true -y
 xmake b -vy zyndeck
 ```
 
@@ -159,4 +159,4 @@ Detailed topology and server deployment guides are available in [`docs/SELF_HOST
 
 **Author & Maintainer:** Praneeth Reddy
 
-ZynDeck is licensed under the **GNU General Public License v3.0 (GPL-3.0-only)** — see [`LICENSE`](LICENSE). Third-party open-source notices and upstream CrossDesk/GPL-3.0 attributions are preserved in [`LICENSE`](LICENSE), `ThirdPartyLicenses.json`, and component license files across the repository.
+ZynDeck is licensed under the **GNU General Public License v3.0 (GPL-3.0-only)** — see [`LICENSE`](LICENSE). Third-party open-source component notices are preserved in [`LICENSE`](LICENSE), `ThirdPartyLicenses.json`, and component license files across the repository.

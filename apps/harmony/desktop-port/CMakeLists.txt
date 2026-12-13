@@ -56,7 +56,7 @@ target_include_directories(slint_desktop SYSTEM PRIVATE ${PACKAGE_INCLUDES})
 file(GLOB QUEUE_INCLUDE "${HARMONY}/.native/packages/c/concurrentqueue/*/*/include/concurrentqueue/moodycamel")
 target_include_directories(slint_desktop SYSTEM PRIVATE ${QUEUE_INCLUDE} "${SLINT_DESKTOP_DEPS}")
 target_compile_definitions(slint_desktop PRIVATE FMT_CONSTEVAL= ASIO_STANDALONE CPPHTTPLIB_OPENSSL_SUPPORT
-    CROSSDESK_VERSION="${CROSSDESK_VERSION}" CROSSDESK_HARMONY_DESKTOP=1 CROSSDESK_PUBLIC_PROXY_WSS_PORT=9099)
+    ZYNDECK_VERSION="${ZYNDECK_VERSION}" ZYNDECK_HARMONY_DESKTOP=1 ZYNDECK_PUBLIC_PROXY_WSS_PORT=9099)
 # Use exactly the native dependency versions built by scripts/build.py.
 set(NATIVE_LIB "${HARMONY}/.native/build/harmony/arm64-v8a/release/libminirtc.a")
 if(NOT EXISTS "${NATIVE_LIB}")

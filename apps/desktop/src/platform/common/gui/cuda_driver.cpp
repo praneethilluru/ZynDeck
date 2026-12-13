@@ -1,6 +1,6 @@
 #include "platform/common/gui/cuda_driver.h"
 
-#if CROSSDESK_HAS_CUDA_DRIVER
+#if ZYNDECK_HAS_CUDA_DRIVER
 #if defined(_WIN32)
 #include <windows.h>
 #else

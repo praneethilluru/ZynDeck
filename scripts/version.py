@@ -110,7 +110,7 @@ def fields(snapshot, component):
             result["native_version"] = [Field("apps/mcp/src/native.ts", r'^export const NATIVE_VERSION = "(?P<value>[^"\n]+)";')]
         return result
     if component == "desktop":
-        return {"version": [Field("apps/desktop/xmake/options.lua", r'option\("CROSSDESK_VERSION"\)\s*set_default\("(?P<value>[^"\n]+)"\)')]}
+        return {"version": [Field("apps/desktop/xmake/options.lua", r'option\("ZYNDECK_VERSION"\)\s*set_default\("(?P<value>[^"\n]+)"\)')]}
     if component == "android":
         return {key: [Field("apps/android/gradle.properties", rf'^{prop}=(?P<value>[^\r\n]+)\r?$')]
                 for key, prop in (("version", "zyndeckVersionName"), ("build", "zyndeckVersionCode"))}

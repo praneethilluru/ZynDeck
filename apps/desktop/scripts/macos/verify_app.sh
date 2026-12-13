@@ -138,7 +138,7 @@ codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 # A distribution build must not silently fall back to an ad-hoc/development
 # identity, omit a secure timestamp, or leave its updater/runtime unsigned.
 APP_SIGNATURE="$(codesign --display --verbose=4 "$APP_BUNDLE" 2>&1)"
-if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" != "-" ||
+if [[ "${ZYNDECK_MACOS_SIGN_IDENTITY:--}" != "-" ||
       "$APP_SIGNATURE" == *"Authority=Developer ID Application: "* ]]; then
     EXPECTED_TEAM="$(printf '%s\n' "$APP_SIGNATURE" | sed -n 's/^TeamIdentifier=//p')"
     verify_distribution_signature() {
@@ -160,8 +160,8 @@ if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" != "-" ||
             echo "Signing team mismatch: $target" >&2
             return 1
         fi
-        if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" != "-" ]] &&
-           ! printf '%s\n' "$signature" | grep -Fxq "Authority=$CROSSDESK_MACOS_SIGN_IDENTITY"; then
+        if [[ "${ZYNDECK_MACOS_SIGN_IDENTITY:--}" != "-" ]] &&
+           ! printf '%s\n' "$signature" | grep -Fxq "Authority=$ZYNDECK_MACOS_SIGN_IDENTITY"; then
             echo "Unexpected signing identity: $target" >&2
             return 1
         fi

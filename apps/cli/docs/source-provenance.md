@@ -6,7 +6,7 @@ ZynDeck CLI 的源码位于 [ZynDeck 仓库](https://github.com/zyndeck/zyndeck)
 
 CLI 使用 [MiniRTC](https://github.com/kunkundi/minirtc)；具体版本由主仓库的 `deps/submodules/minirtc` 子模块提交记录。克隆时使用 `--recurse-submodules`，或在已有仓库执行 `git submodule update --init --recursive`。更新依赖后需重新构建 CLI。
 
-npm 原生包附带 `source/` 源码快照，保留 CLI、共享库、构建配置和 MiniRTC 的目录结构。需要自行编译时，在源码目录按 [构建步骤](terminal-client.md#构建与安装) 配置 `--CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y`。
+npm 原生包附带 `source/` 源码快照，保留 CLI、共享库、构建配置和 MiniRTC 的目录结构。需要自行编译时，在源码目录按 [构建步骤](terminal-client.md#构建与安装) 配置 `--ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y`。
 
 ZynDeck 使用 [GPL-3.0-only](../../../LICENSE)，MiniRTC 保留其 LGPL-3.0 及第三方许可声明。其他依赖分别适用各自许可证；具体材料以所用版本附带的许可证和源码说明为准。
 
@@ -24,6 +24,6 @@ CLI 从独立开发目录整合到 ZynDeck，入口、打包脚本、npm 启动�
 
 MiniRTC 已在提交 `b9ee1fa7fe038fdf771f5dec1b1d561d78273f15` 中合入凭据日志脱敏：Join、排队 Join、取消 Join、Leave 四个日志点只记录 `@` 前的 ID，不记录密码。`apps/cli/scripts/prepare-deps.sh` 仅按主仓库记录初始化子模块，不再应用独立补丁；更新 MiniRTC 时只需更新子模块提交。共享子模块中的脱敏同样适用于桌面程序；该修改没有改变鉴权、TLS、TURN 或媒体协议。
 
-npm 原生包携带 CLI、共享库、构建配置和 MiniRTC 的源码快照，不复制桌面、移动端、测试或本机构建缓存。源码包保留仓库目录结构，在 `source/` 中配置 `--CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y` 后构建。
+npm 原生包携带 CLI、共享库、构建配置和 MiniRTC 的源码快照，不复制桌面、移动端、测试或本机构建缓存。源码包保留仓库目录结构，在 `source/` 中配置 `--ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y` 后构建。
 
 LICENSE 沿用 ZynDeck GPL-3.0；MiniRTC 子模块保留其 LGPL-3.0 和第三方声明。外部 Xmake 依赖的许可证、对应源码及重链接材料仍需随正式版本提供。

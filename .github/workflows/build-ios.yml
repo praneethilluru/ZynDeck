@@ -48,7 +48,7 @@ jobs:
       version: ${{ steps.ios_version.outputs.version }}
     env:
       GITHUB_TOKEN: ${{ github.token }}
-      CROSSDESK_SOURCE_TAG: ${{ inputs.source_tag || '' }}
+      ZYNDECK_SOURCE_TAG: ${{ inputs.source_tag || '' }}
       IOS_DEPLOYMENT_TARGET: "16.0"
       EXPECTED_IOS_SDK: "27.1"
       # Exercise the minimum supported version; local builds may use newer Xmake.
@@ -60,7 +60,7 @@ jobs:
         env:
           PATCH_NUMBER: ${{ inputs.patch || '0' }}
         run: |
-          VERSION_REF="${CROSSDESK_SOURCE_TAG:-${GITHUB_REF##*/}}"
+          VERSION_REF="${ZYNDECK_SOURCE_TAG:-${GITHUB_REF##*/}}"
           VERSION_REF="${VERSION_REF#ios-}"
           VERSION_BASE="${VERSION_REF#v}"
           BUILD_DATE=$(TZ=Asia/Shanghai date +%Y%m%d)
@@ -116,18 +116,18 @@ jobs:
       - name: Select corresponding source tag
         shell: bash
         run: |
-          if [[ -n "${CROSSDESK_SOURCE_TAG}" ]]; then
-            echo "CROSSDESK_RELEASE_BUILD=YES" >> "${GITHUB_ENV}"
+          if [[ -n "${ZYNDECK_SOURCE_TAG}" ]]; then
+            echo "ZYNDECK_RELEASE_BUILD=YES" >> "${GITHUB_ENV}"
           elif [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            echo "CROSSDESK_SOURCE_TAG=${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
-            echo "CROSSDESK_RELEASE_BUILD=YES" >> "${GITHUB_ENV}"
+            echo "ZYNDECK_SOURCE_TAG=${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
+            echo "ZYNDECK_RELEASE_BUILD=YES" >> "${GITHUB_ENV}"
           fi
 
       - name: Resolve iOS version
         id: ios_version
         shell: bash
         run: |
-          if [[ "${CROSSDESK_SOURCE_TAG}" == v* ]]; then
+          if [[ "${ZYNDECK_SOURCE_TAG}" == v* ]]; then
             # Combined releases share the desktop version, including the date
             # and optional hotfix suffix in the artifact filename.
             IOS_VERSION_BASE="${VERSION_NUM#v}"
@@ -146,8 +146,8 @@ jobs:
             echo "Invalid iOS marketing version: ${IOS_VERSION_BASE}" >&2
             exit 1
           fi
-          if [[ "${CROSSDESK_SOURCE_TAG}" == ios-v* && "${CROSSDESK_SOURCE_TAG#ios-}" != "${VERSION_NUM}" ]]; then
-            echo "iOS source tag does not match the app version: ${CROSSDESK_SOURCE_TAG} vs ${VERSION_NUM}" >&2
+          if [[ "${ZYNDECK_SOURCE_TAG}" == ios-v* && "${ZYNDECK_SOURCE_TAG#ios-}" != "${VERSION_NUM}" ]]; then
+            echo "iOS source tag does not match the app version: ${ZYNDECK_SOURCE_TAG} vs ${VERSION_NUM}" >&2
             exit 1
           fi
           echo "IOS_VERSION_BASE=${IOS_VERSION_BASE}" >> "${GITHUB_ENV}"
@@ -330,7 +330,7 @@ jobs:
           fi
 
           VERIFY_FLAGS=()
-          if [[ "${CROSSDESK_RELEASE_BUILD:-NO}" == "YES" ]]; then
+          if [[ "${ZYNDECK_RELEASE_BUILD:-NO}" == "YES" ]]; then
             VERIFY_FLAGS+=(--require-release)
           fi
           python3 apps/ios/scripts/verify_app_bundle.py "${APP_PATH}" \

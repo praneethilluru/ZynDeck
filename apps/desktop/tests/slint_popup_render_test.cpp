@@ -217,7 +217,7 @@ bool VerifyAutostartSettings(RenderTestPlatform& platform) {
     return screen.Region(int(toggle_x - 18), int(toggle_y - 10), 36, 20);
   };
   const auto save_snapshot = [&](const std::string& suffix) {
-    if (const char* snapshot = std::getenv("CROSSDESK_AUTOSTART_UI_SNAPSHOT")) {
+    if (const char* snapshot = std::getenv("ZYNDECK_AUTOSTART_UI_SNAPSHOT")) {
       std::ofstream out(std::string(snapshot) + suffix, std::ios::binary);
       out << "P6\n" << screen.extent.width << ' ' << screen.extent.height << "\n255\n";
       for (const auto pixel : screen.pixels) { out.put(pixel.r); out.put(pixel.g); out.put(pixel.b); }

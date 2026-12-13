@@ -18,9 +18,9 @@
 
 ```bash
 # 安装包
-crossdesk
+zyndeck
 # 源码构建
-xmake r crossdesk
+xmake r zyndeck
 ```
 
 多个可用桌面同时存在时也会自动选择：优先启动环境中的桌面，其次是当前登录会话、系统标记的活动主桌面、其他活动桌面和仍在线的桌面。没有系统会话信息或优先级相同时，按稳定的显示顺序选择，避免每次启动切到不同桌面。失效会话与没有窗口管理器的空白 Xvfb 不会作为已有桌面选中。
@@ -32,7 +32,7 @@ xmake r crossdesk
 `--headless` 可用于显式触发这套自动选择流程，例如忽略终端里失效的 Wayland 环境变量。`--headless-display` 仅供需要覆盖默认选择的高级使用者或调试使用：
 
 ```bash
-crossdesk --headless-display :10  # 示例编号，以实际会话为准
+zyndeck --headless-display :10  # 示例编号，以实际会话为准
 ```
 
 此覆盖选项只连接指定的已有桌面；无法连接或没有运行窗口管理器时会报错，不会悄悄创建另一块屏幕。
@@ -44,7 +44,7 @@ crossdesk --headless-display :10  # 示例编号，以实际会话为准
 无头模式下，终端只显示设备 ID、连接密码、在线状态和操作结果，常规日志写入文件。在 SSH / 无图形环境下普通启动会自动进入此模式；也可显式启用：
 
 ```bash
-xmake r crossdesk --headless
+xmake r zyndeck --headless
 ```
 
 程序运行后，在同一个终端输入命令并回车：
@@ -98,13 +98,13 @@ settings set file_path /home/user/Received Files
 
 修改密码需要连接到信令服务器。控制台会显示提交、确认和重新连接的结果；仅在服务器确认后采用新密码，并沿用 GUI 的凭据持久化与超时恢复流程。离线、密码格式错误或修改尚未完成时，会给出明确提示。密码修改会触发重新连接。
 
-启动时终端会显示 ZynDeck 日志路径。启动和桌面选择记录在 `crossdesk.log`，传输记录在 `minirtc.log`。两者按 5 MiB 轮转，各保留最多 3 份备份，重启后继续使用同一组文件。设备 ID 和密码直接显示在交互终端。非交互运行（例如 systemd 或重定向输出）时会隐藏明文密码，标准输入关闭后服务继续运行。
+启动时终端会显示 ZynDeck 日志路径。启动和桌面选择记录在 `zyndeck.log`，传输记录在 `minirtc.log`。两者按 5 MiB 轮转，各保留最多 3 份备份，重启后继续使用同一组文件。设备 ID 和密码直接显示在交互终端。非交互运行（例如 systemd 或重定向输出）时会隐藏明文密码，标准输入关闭后服务继续运行。
 
 交互控制台在前台运行，内置 daemon 设置在此模式下不会将进程分离。当前已有旧版本进程时，需要退出旧实例后启动新版本才能使用控制台。
 
 ## 创建独立虚拟桌面
 
-Debian/Ubuntu 的普通版 `crossdesk` 不依赖 Xvfb 或 Xfce，复用已有桌面无需额外安装它们。需要完整独立桌面时，可选择 `zyndeck-virtual-desktop-xfce` 安装包：它包含同一份 ZynDeck 程序，并通过 APT 强依赖安装 Xvfb、Xfce 和 D-Bus 会话工具（`--no-install-recommends` 也不会跳过）。这些组件由系统软件源提供，安装包不是完整的离线桌面环境。
+Debian/Ubuntu 的普通版 `zyndeck` 不依赖 Xvfb 或 Xfce，复用已有桌面无需额外安装它们。需要完整独立桌面时，可选择 `zyndeck-virtual-desktop-xfce` 安装包：它包含同一份 ZynDeck 程序，并通过 APT 强依赖安装 Xvfb、Xfce 和 D-Bus 会话工具（`--no-install-recommends` 也不会跳过）。这些组件由系统软件源提供，安装包不是完整的离线桌面环境。
 
 两个包只能安装一个。先退出 ZynDeck，使用 `sudo apt install ./所选安装包.deb` 升级或切换版本，再启动程序，原有用户配置会保留。安装与切换不会自动启动虚拟会话、修改默认桌面或删除此前安装的 Xfce。更新下载按已安装的包类型选择；若对应下载尚未发布或元数据不完整，会打开 Releases 列表供选择，不会自动改用另一种包。
 
@@ -112,7 +112,7 @@ Debian/Ubuntu 的普通版 `crossdesk` 不依赖 Xvfb 或 Xfce，复用已有桌
 
 ```bash
 sudo apt install xvfb xfce4 dbus
-crossdesk --headless-size 1920x1080 --headless-session startxfce4
+zyndeck --headless-size 1920x1080 --headless-session startxfce4
 ```
 
 默认分辨率为 1920×1080，宽高必须是 320–8192 范围内的偶数。`--headless-session` 接收一个可执行程序名称或路径，通过独立的 `dbus-run-session` 启动。需要参数时，创建可执行脚本，在脚本中用 `exec` 启动桌面或窗口管理器。
@@ -121,7 +121,7 @@ crossdesk --headless-size 1920x1080 --headless-session startxfce4
 
 ```bash
 sudo apt install xvfb
-crossdesk --headless-session none
+zyndeck --headless-session none
 ```
 
 裸 Xvfb 只提供屏幕，**不会生成 Dock、任务栏或原来的应用窗口**。只使用 `--headless-size` 而未指定桌面会话也属于这一情况，启动诊断日志会记录提示。此前“只看到 ZynDeck，其余一片黑”就是因为进入了这种独立裸显示。
@@ -148,7 +148,7 @@ Description=ZynDeck virtual desktop
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/crossdesk --headless-size 1920x1080 --headless-session startxfce4
+ExecStart=/usr/bin/zyndeck --headless-size 1920x1080 --headless-session startxfce4
 Restart=on-failure
 RestartSec=5
 KillMode=mixed
@@ -164,7 +164,7 @@ systemctl --user enable --now zyndeck-headless.service
 journalctl --user -u zyndeck-headless.service -f
 ```
 
-需要复用原桌面的服务应将 `ExecStart` 改为 `/usr/bin/crossdesk`（自动发现和选择；确保已有图形会话登录）。如需在用户未登录时运行用户服务，管理员需为该用户启用 linger：`sudo loginctl enable-linger 用户名`。独立 Xvfb 模式下内置 daemon 选项不会生效；systemd 负责重启整个虚拟桌面。停止该模式会结束虚拟桌面中的应用，请先保存工作。
+需要复用原桌面的服务应将 `ExecStart` 改为 `/usr/bin/zyndeck`（自动发现和选择；确保已有图形会话登录）。如需在用户未登录时运行用户服务，管理员需为该用户启用 linger：`sudo loginctl enable-linger 用户名`。独立 Xvfb 模式下内置 daemon 选项不会生效；systemd 负责重启整个虚拟桌面。停止该模式会结束虚拟桌面中的应用，请先保存工作。
 
 ## 运行限制
 

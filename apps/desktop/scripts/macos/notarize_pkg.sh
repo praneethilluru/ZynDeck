@@ -15,8 +15,8 @@ fi
 
 pkgutil --check-signature "$PACKAGE_FILE"
 NOTARY_ARGS=(--keychain-profile "$CROSSDESK_MACOS_NOTARY_PROFILE")
-if [[ -n "${CROSSDESK_MACOS_KEYCHAIN:-}" ]]; then
-    NOTARY_ARGS+=(--keychain "$CROSSDESK_MACOS_KEYCHAIN")
+if [[ -n "${ZYNDECK_MACOS_KEYCHAIN:-}" ]]; then
+    NOTARY_ARGS+=(--keychain "$ZYNDECK_MACOS_KEYCHAIN")
 fi
 UPLOAD_ARGS=()
 case "${CROSSDESK_MACOS_NOTARY_S3_ACCELERATION:-true}" in

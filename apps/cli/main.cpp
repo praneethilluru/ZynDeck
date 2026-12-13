@@ -1132,9 +1132,9 @@ int main(int argc, char **argv) {
       i = 1;
     }
     SessionOptions options;
-    options.network_proxy = Env("CROSSDESK_NETWORK_PROXY");
-    options.proxy_username = Env("CROSSDESK_PROXY_USERNAME");
-    options.proxy_password = Env("CROSSDESK_PROXY_PASSWORD");
+    options.network_proxy = Env("ZYNDECK_NETWORK_PROXY");
+    options.proxy_username = Env("ZYNDECK_PROXY_USERNAME");
+    options.proxy_password = Env("ZYNDECK_PROXY_PASSWORD");
     options.diagnostic_directory = DiagnosticDirectory();
     bool last_failure = false;
     std::string renderer = "auto", device;
@@ -1189,7 +1189,7 @@ int main(int argc, char **argv) {
             char original[MiniRtcSignalingProxyCapacity]{};
             if (MiniRtcNormalizeNetworkProxy(options.network_proxy.data(), options.network_proxy.size(), original, sizeof(original)) != 0 ||
                 std::string_view(original) != normalized)
-              throw std::invalid_argument("proxy credentials are scoped to CROSSDESK_NETWORK_PROXY");
+              throw std::invalid_argument("proxy credentials are scoped to ZYNDECK_NETWORK_PROXY");
           }
           options.network_proxy = normalized;
         } else if (a == "--server")

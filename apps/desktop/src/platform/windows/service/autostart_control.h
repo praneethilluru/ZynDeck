@@ -15,7 +15,7 @@ namespace crossdesk {
 // Windows startup preferences control the machine host and its GUI handoff.
 // Portable and Debug builds keep the existing unattended-mode restriction.
 // Evaluate in the application target: callers such as config_center do not
-// carry the application's CROSSDESK_PORTABLE define.
+// carry the application's ZYNDECK_PORTABLE define.
 bool SupportsServiceAutostart();
 bool IsServiceAutostartEnabled();
 // Stop this installation for the current run, preserving its boot and logon entries.

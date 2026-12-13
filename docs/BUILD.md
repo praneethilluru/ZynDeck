@@ -8,7 +8,7 @@
 
 ## 构建依赖
 
-默认只构建桌面客户端。终端主控可通过 `--CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y` 单独构建；同时开启两个选项可构建两个客户端。CLI 的依赖准备、运行和安装见 [终端客户端](../apps/cli/README.md)。
+默认只构建桌面客户端。终端主控可通过 `--ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y` 单独构建；同时开启两个选项可构建两个客户端。CLI 的依赖准备、运行和安装见 [终端客户端](../apps/cli/README.md)。
 
 - Git、[Xmake](https://xmake.io/guide/quick-start.html)（桌面端和移动端均要求 3.1.1 或更新版本）及下文对应平台的编译工具链。
 - 构建脚本通过 Xmake 管理 **CMake 3.x（≥ 3.21、< 4.0）**、**Rust 1.95.0** 等依赖；首次构建需要下载工具与源码。具体约束见 [Slint 包配置](../deps/thirdparty/slint/xmake.lua)。
@@ -21,10 +21,10 @@
 
 ```powershell
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
-xmake f -c -p windows -a x64 -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+cd zyndeck
+xmake f -c -p windows -a x64 -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 性能复测应使用 `release`；`debug` 保留调试信息并关闭主程序编译优化。
@@ -32,8 +32,8 @@ xmake r crossdesk
 在 x64 构建机上生成适用于 32 位 Windows 10 的 x86 便携版：
 
 ```powershell
-xmake f -c -p windows -a x86 -m release --CROSSDESK_PORTABLE=true --USE_CUDA=false -y
-xmake b crossdesk
+xmake f -c -p windows -a x86 -m release --ZYNDECK_PORTABLE=true --USE_CUDA=false -y
+xmake b zyndeck
 .\build\windows\x86\release\ZynDeck.exe
 ```
 
@@ -42,8 +42,8 @@ xmake b crossdesk
 制作安装版需要 NSIS，确保 `makensis` 在 `PATH` 中。以下命令将 x86 非便携版本编译到单独的目录，生成包含更新程序和 Windows 服务的安装包：
 
 ```powershell
-xmake f -c -p windows -a x86 -m release -o build/installer --CROSSDESK_VERSION=1.7.8 --CROSSDESK_PORTABLE=false --USE_CUDA=false -y
-xmake b crossdesk
+xmake f -c -p windows -a x86 -m release -o build/installer --ZYNDECK_VERSION=1.7.8 --ZYNDECK_PORTABLE=false --USE_CUDA=false -y
+xmake b zyndeck
 .\apps\desktop\scripts\windows\pkg.ps1 -Arch x86 -Version v1.7.8 -BuildRoot build/installer
 ```
 
@@ -59,10 +59,10 @@ xmake b crossdesk
 
 ```bash
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
-xmake f -c -m release --target_minver=14.0 --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+cd zyndeck
+xmake f -c -m release --target_minver=14.0 --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 当前 CI 对 Intel 与 Apple Silicon 均设置 macOS 14.0 为最低目标版本，使用的 Xcode/SDK 版本见 [CI 工作流](../.github/workflows/build.yml)。打包时按本机架构执行一个脚本：
@@ -85,12 +85,12 @@ Developer ID 安装包通过 `preinstall` 检查覆盖前的旧应用。检测�
 默认打包对应用使用 ad-hoc 签名，不签名安装包，适用于本地开发。对外分发时，需要在钥匙串安装同一团队的 `Developer ID Application`、`Developer ID Installer` 证书及对应私钥，并设置以下环境变量（替换证书名称与团队 ID）：
 
 ```bash
-export CROSSDESK_MACOS_SIGN_IDENTITY='Developer ID Application: Your Organization (TEAMID)'
-export CROSSDESK_MACOS_INSTALLER_IDENTITY='Developer ID Installer: Your Organization (TEAMID)'
+export ZYNDECK_MACOS_SIGN_IDENTITY='Developer ID Application: Your Organization (TEAMID)'
+export ZYNDECK_MACOS_INSTALLER_IDENTITY='Developer ID Installer: Your Organization (TEAMID)'
 
 # 仅首次配置：按提示输入 Apple ID 和 App 专用密码，保存到本机钥匙串。
 xcrun notarytool store-credentials zyndeck-notary --team-id TEAMID
-export CROSSDESK_MACOS_NOTARY_PROFILE=zyndeck-notary
+export ZYNDECK_MACOS_NOTARY_PROFILE=zyndeck-notary
 
 # 先完成上面的 release 编译；Intel 改用 pkg_x64.sh。
 ./apps/desktop/scripts/macos/pkg_arm64.sh 1.4.3
@@ -101,15 +101,15 @@ export CROSSDESK_MACOS_NOTARY_PROFILE=zyndeck-notary
 已有签名安装包可以单独提交公证：
 
 ```bash
-CROSSDESK_MACOS_NOTARY_PROFILE=zyndeck-notary \
+ZYNDECK_MACOS_NOTARY_PROFILE=zyndeck-notary \
   bash apps/desktop/scripts/macos/notarize_pkg.sh zyndeck-macos-arm64-1.4.3.pkg
 ```
 
-上传成功后会立即显示提交 ID，并保存 `.notary-submit.json`；公证结果及日志保存在安装包旁的 `.notary.json`、`.notary-log.json` 文件中。失败或超时会终止打包并保留产物及提交 ID。默认等待 30 分钟，可用 `CROSSDESK_MACOS_NOTARY_TIMEOUT` 调整。超时后可用 `xcrun notarytool wait <提交ID> --keychain-profile zyndeck-notary` 继续等待，确认 `Accepted` 后执行 `xcrun stapler staple <安装包>`、`xcrun stapler validate <安装包>` 和 `spctl --assess --type install --verbose=2 <安装包>`。
+上传成功后会立即显示提交 ID，并保存 `.notary-submit.json`；公证结果及日志保存在安装包旁的 `.notary.json`、`.notary-log.json` 文件中。失败或超时会终止打包并保留产物及提交 ID。默认等待 30 分钟，可用 `ZYNDECK_MACOS_NOTARY_TIMEOUT` 调整。超时后可用 `xcrun notarytool wait <提交ID> --keychain-profile zyndeck-notary` 继续等待，确认 `Accepted` 后执行 `xcrun stapler staple <安装包>`、`xcrun stapler validate <安装包>` 和 `spctl --assess --type install --verbose=2 <安装包>`。
 
-若加速上传出现连接超时，可设置 `CROSSDESK_MACOS_NOTARY_S3_ACCELERATION=false`，使用普通 S3 上传通道重试；默认值为 `true`。上传失败也可能已在 Apple 端创建记录，重试前先用 `xcrun notarytool history --keychain-profile zyndeck-notary` 检查提交历史。
+若加速上传出现连接超时，可设置 `ZYNDECK_MACOS_NOTARY_S3_ACCELERATION=false`，使用普通 S3 上传通道重试；默认值为 `true`。上传失败也可能已在 Apple 端创建记录，重试前先用 `xcrun notarytool history --keychain-profile zyndeck-notary` 检查提交历史。
 
-自定义钥匙串可通过 `CROSSDESK_MACOS_KEYCHAIN` 指定，证书私钥与公证 Profile 都需要存放在该钥匙串。不要将私钥、P12 文件或密码提交到仓库。苹果说明：[Developer ID 证书](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/)、[公证要求](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)。
+自定义钥匙串可通过 `ZYNDECK_MACOS_KEYCHAIN` 指定，证书私钥与公证 Profile 都需要存放在该钥匙串。不要将私钥、P12 文件或密码提交到仓库。苹果说明：[Developer ID 证书](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/)、[公证要求](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)。
 
 ### GitHub Actions 自动签名与公证
 
@@ -169,20 +169,20 @@ Ubuntu 20.04 默认的 GCC 9 缺少 Slint C++ API 所需的部分 C++20 标准�
 
 ```bash
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
+cd zyndeck
 
 # 已经克隆过仓库时执行这一行
 git submodule update --init --recursive
 
-xmake f -c -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false --toolchain=gcc-10 -y
-xmake b -vy crossdesk
+xmake f -c -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false --toolchain=gcc-10 -y
+xmake b -vy zyndeck
 ```
 
 这里应使用 `--toolchain=gcc-10`，以确保 ZynDeck 及 xmake 在配置阶段构建的
 libyuv 等第三方包都使用 GCC 10。只指定 `--cc`/`--cxx` 时，依赖安装可能仍回退到
 系统默认的 `/bin/cc` 和 `/bin/c++`。`-c` 会清除旧配置，切换编译器时必须保留。
 
-amd64 构建结果位于 `build/linux/x86_64/release/crossdesk`，arm64 构建结果位于 `build/linux/arm64/release/crossdesk`。
+amd64 构建结果位于 `build/linux/x86_64/release/zyndeck`，arm64 构建结果位于 `build/linux/arm64/release/zyndeck`。
 
 基础的 X11 构建也使用 D-Bus 管理屏幕共享期间的电源状态。启用 DRM 采集还需要 `libdrm-dev`，启用 Wayland 采集需要 PipeWire 开发头文件。Ubuntu 20.04 使用仓库提供的 PipeWire 头文件 SDK，Ubuntu 22.04 及以上可改用系统的 `libpipewire-0.3-dev` 和 `libspa-0.2-dev` 包。
 
@@ -192,8 +192,8 @@ sudo apt-get install -y libdrm-dev
 sudo ./docker/linux-build/install-pipewire-sdk.sh
 
 xmake f -c -m release --USE_WAYLAND=true --USE_DRM=true --USE_CUDA=false \
-  --CROSSDESK_VERSION=1.4.3 --toolchain=gcc-10 -y
-xmake b -vy crossdesk
+  --ZYNDECK_VERSION=1.4.3 --toolchain=gcc-10 -y
+xmake b -vy zyndeck
 ```
 
 生成 Debian 安装包（必须在对应架构上先完成 Release 编译）：
@@ -208,7 +208,7 @@ xmake b -vy crossdesk
 
 每次打包从同一份编译产物生成普通版 `zyndeck-linux-<arch>-<version>.deb` 和虚拟桌面版 `zyndeck-virtual-desktop-xfce-linux-<arch>-<version>.deb`。两者都包含完整程序，只有后者强依赖 Xvfb、Xfce 和 D-Bus 会话工具；编译和打包本身不需要安装这些组件。源码运行时如需创建完整虚拟桌面，请按 [无头运行说明](HEADLESS.md) 准备可选依赖。项目构建镜像和 CI 可保留这些组件用于测试。
 
-打包脚本会将 Slint 共享运行库安装到软件包私有目录 `/usr/lib/crossdesk`，无需用户另外安装 `libslint_cpp.so`。同目录的 `package-name` 标记由安装包管理，用于选择更新下载，不写入用户配置。
+打包脚本会将 Slint 共享运行库安装到软件包私有目录 `/usr/lib/zyndeck`，无需用户另外安装 `libslint_cpp.so`。同目录的 `package-name` 标记由安装包管理，用于选择更新下载，不写入用户配置。
 PipeWire 不属于强制运行时依赖：程序在运行时检测宿主系统的 PipeWire 0.3，
 没有该运行库时仍可使用 X11（以及构建时启用的 DRM）捕获。
 
@@ -218,43 +218,43 @@ PipeWire 不属于强制运行时依赖：程序在运行时检测宿主系统�
 --USE_CUDA=true/false: 启用 CUDA 硬件编解码，默认不启用
 --USE_WAYLAND=true/false: 在 Linux 上启用 Wayland/PipeWire 捕获，默认不启用
 --USE_DRM=true/false: 在 Linux 上启用 DRM 捕获，默认不启用
---CROSSDESK_PORTABLE=true/false: 构建便携版本，默认不启用
---CROSSDESK_VERSION=xxx: 指定 ZynDeck 的版本
---CROSSDESK_UPDATE_PUBLIC_KEY=xxx: 可选的 Ed25519 更新验签公钥，64 个小写十六进制字符；默认为空，不启用自动安装更新
+--ZYNDECK_PORTABLE=true/false: 构建便携版本，默认不启用
+--ZYNDECK_VERSION=xxx: 指定 ZynDeck 的版本
+--ZYNDECK_UPDATE_PUBLIC_KEY=xxx: 可选的 Ed25519 更新验签公钥，64 个小写十六进制字符；默认为空，不启用自动安装更新
 --MINIRTC_ENABLE_AOM=true/false: 编译可选 libaom 后端，默认不启用；AV1 软件回退使用 SVT-AV1 / dav1d
 
 # 示例
-xmake f --CROSSDESK_VERSION=1.4.3 --USE_CUDA=true
+xmake f --ZYNDECK_VERSION=1.4.3 --USE_CUDA=true
 ```
 
 运行：
 
 ```bash
-xmake r crossdesk
+xmake r zyndeck
 ```
 
 <a id="update-public-key"></a>
 
 ### 更新公钥（可选）
 
-`CROSSDESK_UPDATE_PUBLIC_KEY` 在编译时嵌入桌面客户端，用于验证升级清单的 Ed25519 签名。自行构建可以省略：程序仍可正常编译、运行和检查新版本，但只提供手动下载入口，不执行应用内自动安装。
+`ZYNDECK_UPDATE_PUBLIC_KEY` 在编译时嵌入桌面客户端，用于验证升级清单的 Ed25519 签名。自行构建可以省略：程序仍可正常编译、运行和检查新版本，但只提供手动下载入口，不执行应用内自动安装。
 
 需要应用内自动安装更新时，在对应平台的 `xmake f` 配置命令中加入此参数，再编译。例如，已完成平台配置后执行（将占位符替换为实际公钥）：
 
 ```sh
-xmake f --CROSSDESK_UPDATE_PUBLIC_KEY="<64位小写十六进制公钥>"
-xmake b crossdesk
+xmake f --ZYNDECK_UPDATE_PUBLIC_KEY="<64位小写十六进制公钥>"
+xmake b zyndeck
 ```
 
 也可以在构建前设置同名环境变量；Xmake 配置值优先于环境变量。公钥必须是 32 字节 Ed25519 公钥的十六进制表示，共 64 个小写字符；非空但格式不正确时，构建配置会报错。发布清单必须由对应私钥签名，并满足安装位置等升级条件；便携版始终使用手动下载。
 
-GitHub Actions 从仓库变量 `CROSSDESK_UPDATE_PUBLIC_KEY` 读取公钥；对应私钥仅用于签署发布清单。密钥生成、清单签名和安装条件见 [升级器构建与发布](UPDATER.md#升级器构建与发布)。
+GitHub Actions 从仓库变量 `ZYNDECK_UPDATE_PUBLIC_KEY` 读取公钥；对应私钥仅用于签署发布清单。密钥生成、清单签名和安装条件见 [升级器构建与发布](UPDATER.md#升级器构建与发布)。
 
 <a id="不使用-cuda-构建"></a>
 
 ## 本机未安装 CUDA 时构建 CUDA 版本
 
-对于**未安装 CUDA 环境的 Linux 开发者，如果希望编译后的成果物拥有硬件编解码能力**，这里提供了预配置的 [Ubuntu 20.04 兼容构建镜像](https://hub.docker.com/r/crossdesk/ubuntu20.04)。该镜像内置必要的构建依赖，可生成兼容 glibc 2.31 的两种 Linux 安装包。
+对于**未安装 CUDA 环境的 Linux 开发者，如果希望编译后的成果物拥有硬件编解码能力**，这里提供了预配置的 [Ubuntu 20.04 兼容构建镜像](https://hub.docker.com/r/zyndeck/ubuntu20.04)。该镜像内置必要的构建依赖，可生成兼容 glibc 2.31 的两种 Linux 安装包。
 
 镜像版本和 amd64 / arm64 差异见 [构建镜像说明](../docker/linux-build/README.md)。以下 CUDA 示例适用于 amd64 镜像；进入容器、下载工程后执行：
 
@@ -262,8 +262,8 @@ GitHub Actions 从仓库变量 `CROSSDESK_UPDATE_PUBLIC_KEY` 读取公钥；对�
 export CUDA_PATH=/usr/local/cuda
 export XMAKE_GLOBALDIR=/data
 
-xmake f --root -c -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=true --toolchain=gcc-10 -y
-xmake b --root -vy crossdesk
+xmake f --root -c -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=true --toolchain=gcc-10 -y
+xmake b --root -vy zyndeck
 ```
 
 对于**未安装 CUDA 环境的 Windows 开发者**，执行下面的命令安装 CUDA 编译环境：
@@ -290,7 +290,7 @@ $env:CUDA_PATH = "C:\path\to\cuda_installdir"
 
 ```powershell
 xmake f --USE_CUDA=true
-xmake b -vy crossdesk
+xmake b -vy zyndeck
 ```
 
 ### 运行时连接问题
@@ -331,14 +331,14 @@ xmake f -m debug
 -y ：自动确认提示
 
 # 示例
-xmake b -vy crossdesk
+xmake b -vy zyndeck
 ```
 
 ### 运行选项
 
 ```bash
 # 使用调试器启动当前构建；不会自动切换为 Debug 编译模式
-xmake r -d crossdesk
+xmake r -d zyndeck
 ```
 
 更多使用方法可参考 [Xmake 官方文档](https://xmake.io/guide/quick-start.html)。

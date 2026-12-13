@@ -1018,7 +1018,7 @@ export component StreamWindow inherits Window {
     in property <bool> privacy-unsupported: false;
     // Privacy feedback stays on its toolbar button and hover tooltip.
     in property <string> privacy-status-text: "Privacy screen";
-    // Numeric values mirror crossdesk::RemoteCursorShape and Slint's MouseCursor.
+    // Numeric values mirror wire RemoteCursorShape and Slint's MouseCursor.
     in property <bool> use-remote-cursor: true;
     private property <MouseCursor> video-mouse-cursor:
         root.sensitivity-capture-active || !root.remote-cursor-over-frame

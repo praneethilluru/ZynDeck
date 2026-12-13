@@ -94,7 +94,7 @@ directory where you want to place the checkout:
 
 ```sh
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
+cd zyndeck
 ```
 
 For an existing checkout, run `git submodule update --init --recursive` from
@@ -122,7 +122,7 @@ with Xmake precompiled package downloads disabled.
    target and scheme.
 2. Under **Signing & Capabilities**, select your own development team and set
    a bundle identifier available to that team. The checked-in signing team
-   and `com.chunkdash.crossdesk` identifier belong to ChunkDash.
+   and `com.zyndeck.mobile` identifier belong to ChunkDash.
 3. Connect and select a physical iPhone or iPad, configure device trust and
    Developer Mode as prompted by Xcode, then build and run. See Apple's
    [device setup guide](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices).
@@ -459,7 +459,7 @@ and rejects a build if they are present, including in cached archives.
 ## Third-party licenses
 
 **设置 → 关于** shows the app version and links to the application's
-license, open-source components, and source/build information. `crossdesk_wire`
+license, open-source components, and source/build information. `zyndeck_wire`
 is part of ZynDeck's own source and is covered by its application license,
 not a separate third-party entry. OpenFEC is acknowledged at the top of the
 open-source components page, with its INRIA copyright, CeCILL-C terms and limited
@@ -483,7 +483,7 @@ python3 apps/ios/scripts/generate_third_party_licenses.py --generate
 The collector uses original checksum-verified archives, including GLib's
 `COPYING` file even when Xmake excludes it from an extracted build directory.
 It reuses matching Xmake downloads or caches downloads outside the repository
-in `~/.cache/crossdesk/licenses/`. License text is preserved, with explicit
+in `~/.cache/zyndeck/licenses/`. License text is preserved, with explicit
 character decoding for the legacy OpenFEC files. Copyright comment blocks are
 collected from the reviewed runtime source directories; the catalog is an
 attribution superset, not a claim that every source file survives linker
@@ -748,7 +748,7 @@ xcodebuild -project apps/ios/ZynDeckMobile.xcodeproj \
   -scheme ZynDeckMobile -configuration Release \
   -destination 'generic/platform=iOS' \
   -archivePath /tmp/ZynDeckMobile.xcarchive \
-  CROSSDESK_RELEASE_BUILD=YES archive
+  ZYNDECK_RELEASE_BUILD=YES archive
 
 python3 apps/ios/scripts/verify_app_bundle.py \
   /tmp/ZynDeckMobile.xcarchive/Products/Applications/ZynDeckMobile.app \

@@ -11,29 +11,29 @@ Authoritative guides: [docs/BUILD_EN.md](https://github.com/zyndeck/zyndeck/blob
 
 ```sh
 git clone --recurse-submodules https://github.com/zyndeck/zyndeck.git
-cd crossdesk
+cd zyndeck
 ```
 
 Needs **Git**, **Xmake 3.1.1+**, and the platform C++/SDK toolchain. First builds fetch tools and archives via Xmake (CMake 3.x ≥ 3.21 and < 4.0, Rust 1.95.0, and others per [docs/BUILD_EN.md](https://github.com/zyndeck/zyndeck/blob/dev/docs/BUILD_EN.md)).
 
 ## Desktop client
 
-Configure version with `--CROSSDESK_VERSION` when packaging. Examples from [docs/BUILD_EN.md](https://github.com/zyndeck/zyndeck/blob/dev/docs/BUILD_EN.md):
+Configure version with `--ZYNDECK_VERSION` when packaging. Examples from [docs/BUILD_EN.md](https://github.com/zyndeck/zyndeck/blob/dev/docs/BUILD_EN.md):
 
 **Windows (x64, developer PowerShell):**
 
 ```powershell
-xmake f -c -p windows -a x64 -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+xmake f -c -p windows -a x64 -m release --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 **macOS:**
 
 ```bash
-xmake f -c -m release --target_minver=14.0 --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
-xmake b -vy crossdesk
-xmake r crossdesk
+xmake f -c -m release --target_minver=14.0 --ZYNDECK_VERSION=1.4.3 --USE_CUDA=false -y
+xmake b -vy zyndeck
+xmake r zyndeck
 ```
 
 **Linux:** follow [docs/BUILD_EN.md#linux](https://github.com/zyndeck/zyndeck/blob/dev/docs/BUILD_EN.md#linux) for distro packages and the optional virtual-desktop Xfce build.
@@ -44,14 +44,14 @@ Default Xmake options build the desktop target and leave the CLI off. Packaging/
 
 ```sh
 ./apps/cli/scripts/prepare-deps.sh
-xmake f -y --CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y --USE_CUDA=n -m release
+xmake f -y --ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y --USE_CUDA=n -m release
 xmake build zyndeck-cli
 ```
 
 Restore desktop-only defaults with:
 
 ```sh
-xmake f -y --CROSSDESK_BUILD_DESKTOP=y --CROSSDESK_BUILD_CLI=n
+xmake f -y --ZYNDECK_BUILD_DESKTOP=y --ZYNDECK_BUILD_CLI=n
 ```
 
 ## MCP from source
@@ -70,19 +70,19 @@ From `apps/mcp`, start the Node server with the absolute path to the CLI you bui
 node dist/main.js serve --stdio --native-binary "$PWD/../../build/macosx/arm64/release/zyndeck-cli"
 ```
 
-You can also set `CROSSDESK_NATIVE_BINARY` in the MCP server’s environment. The `build-cli` workflow produces platform packages with the native CLI bundled. The `build-mcp` workflow produces the generic MCP package.
+You can also set `ZYNDECK_NATIVE_BINARY` in the MCP server’s environment. The `build-cli` workflow produces platform packages with the native CLI bundled. The `build-mcp` workflow produces the generic MCP package.
 
 ## Linux headless host console
 
 ID-mode headless only. If the host is set to IP-direct-only, the console exits. Start with the ZynDeck user:
 
 ```sh
-crossdesk --headless
+zyndeck --headless
 # or from a configured build tree:
-xmake r crossdesk --headless
+xmake r zyndeck --headless
 ```
 
-Type commands **in that same console** (not as separate `crossdesk settings …` argv):
+Type commands **in that same console** (not as separate `zyndeck settings …` argv):
 
 | Command | Purpose |
 | --- | --- |

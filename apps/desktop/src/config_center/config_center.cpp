@@ -838,7 +838,7 @@ int ConfigCenter::SetSignalingProxy(const std::string& proxy) {
   if (!url) return -1;
   return SetProxySettings({url->empty() ? ProxyMode::Off : ProxyMode::SignalingOnly, *url});
 }
-int ConfigCenter::PublicProxySignalPort() { return CROSSDESK_PUBLIC_PROXY_WSS_PORT; }
+int ConfigCenter::PublicProxySignalPort() { return ZYNDECK_PUBLIC_PROXY_WSS_PORT; }
 
 MiniRtcPeerPtr* ConfigCenter::CreateIdPeer(const MiniRtcParams* params, const char* log, MiniRtcVideoCodec codec,
                                              std::optional<bool> self_hosted) const {

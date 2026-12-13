@@ -45,19 +45,19 @@ Register the server once in the client you use. Substitute the absolute paths to
 
 ```sh
 # Codex desktop
-codex mcp add crossdesk -- "/absolute/path/node" "/absolute/path/zyndeck-mcp/node_modules/@zyndeck/mcp/dist/main.js" serve --stdio --panel=browser --browser-launch=host
+codex mcp add zyndeck -- "/absolute/path/node" "/absolute/path/zyndeck-mcp/node_modules/@zyndeck/mcp/dist/main.js" serve --stdio --panel=browser --browser-launch=host
 
 # Claude Code
-claude mcp add --scope user crossdesk -- "/absolute/path/node" "/absolute/path/zyndeck-mcp/node_modules/@zyndeck/mcp/dist/main.js" serve --stdio
+claude mcp add --scope user zyndeck -- "/absolute/path/node" "/absolute/path/zyndeck-mcp/node_modules/@zyndeck/mcp/dist/main.js" serve --stdio
 ```
 
 For Codex CLI with a graphical session, change `--browser-launch=host` to `--browser-launch=system`. For a headless terminal, replace both desktop panel flags with `--panel=terminal`. Claude Code uses automatic panel selection. Restart the client after registration.
 
 ## User authorization flow
 
-1. Call `crossdesk_open` and keep the returned `view_id`. For a saved device with prior authorization, use `crossdesk_connect` with its alias and the requested mode.
+1. Call `zyndeck_open` and keep the returned `view_id`. For a saved device with prior authorization, use `zyndeck_connect` with its alias and the requested mode.
 2. Open any returned `browser_launch_url` immediately, including for an already connected device. In Codex desktop, pass it to `open_in_codex` with `target.type=browser`, `target.url=browser_launch_url`, and `placement=right`. The DSH integration opens it automatically. Treat the launcher as a credential and keep its contents private. If the host cannot open it, show the returned `pairing_command`. For `terminal_command`, ask the user to run it in a separate local terminal. With a local npm installation, invoke those commands with the same absolute Node and entry-point paths used for registration, followed by the returned arguments.
-3. For a new authorization, the user chooses the device and grants view or control access in the panel. While they do so, call `crossdesk_get_session` with the `view_id` and `wait_ms=25000`. Repeat on `wait_timed_out` and use the returned `session_id` once ready.
+3. For a new authorization, the user chooses the device and grants view or control access in the panel. While they do so, call `zyndeck_get_session` with the `view_id` and `wait_ms=25000`. Repeat on `wait_timed_out` and use the returned `session_id` once ready.
 
 Optional panel choices: save device, remember password, allow future automatic connections (latter two require save device).
 
@@ -67,19 +67,19 @@ Documented in [apps/mcp/DEVELOPMENT.md](https://github.com/zyndeck/zyndeck/blob/
 
 | Tool | Role |
 | --- | --- |
-| `crossdesk_open` | Open panel; returns `view_id` |
-| `crossdesk_list_devices` | Local device book / auth summary |
-| `crossdesk_connect` | Connect by **saved authorized alias** only |
-| `crossdesk_get_session` | Status / wait (`session_id` **or** `view_id`) |
-| `crossdesk_list_sessions` | Up to 8 concurrent sessions |
-| `crossdesk_screenshot` / `crossdesk_wait` | Observe |
-| `crossdesk_action` | Mouse/keyboard (`move`, `click`, `type_text`, `hotkey`, `sequence`, …) |
-| `crossdesk_desktop` / `crossdesk_desktop_action` / `crossdesk_wait_ui` | Structured UI when the host supports it |
-| `crossdesk_files_*` / `zyndeck_clipboard_*` | Files and text clipboard when authorized |
+| `zyndeck_open` | Open panel; returns `view_id` |
+| `zyndeck_list_devices` | Local device book / auth summary |
+| `zyndeck_connect` | Connect by **saved authorized alias** only |
+| `zyndeck_get_session` | Status / wait (`session_id` **or** `view_id`) |
+| `zyndeck_list_sessions` | Up to 8 concurrent sessions |
+| `zyndeck_screenshot` / `zyndeck_wait` | Observe |
+| `zyndeck_action` | Mouse/keyboard (`move`, `click`, `type_text`, `hotkey`, `sequence`, …) |
+| `zyndeck_desktop` / `zyndeck_desktop_action` / `zyndeck_wait_ui` | Structured UI when the host supports it |
+| `zyndeck_files_*` / `zyndeck_clipboard_*` | Files and text clipboard when authorized |
 | `zyndeck_unlock` | Lock-screen unlock via saved system password or panel |
-| `crossdesk_disconnect` | Tear down |
+| `zyndeck_disconnect` | Tear down |
 
-Destructive-leaning tools include `crossdesk_action`, `zyndeck_unlock`, `zyndeck_clipboard_set`, `crossdesk_files_transfer`, `crossdesk_files_cancel`, `crossdesk_system_command`, and `crossdesk_drag_across`. Prefer screenshots after actions; reuse `operation_id` only to query an in-flight request, never to blindly retry uncertain input.
+Destructive-leaning tools include `zyndeck_action`, `zyndeck_unlock`, `zyndeck_clipboard_set`, `zyndeck_files_transfer`, `zyndeck_files_cancel`, `zyndeck_system_command`, and `zyndeck_drag_across`. Prefer screenshots after actions; reuse `operation_id` only to query an in-flight request, never to blindly retry uncertain input.
 
 ## Source builds
 
@@ -87,7 +87,7 @@ From repo root (see [apps/mcp/DEVELOPMENT.md](https://github.com/zyndeck/zyndeck
 
 ```sh
 sh apps/cli/scripts/prepare-deps.sh
-xmake f -y --CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y --USE_CUDA=n -m release
+xmake f -y --ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y --USE_CUDA=n -m release
 xmake build zyndeck-cli
 cd apps/mcp && npm ci && npm run build
 ```

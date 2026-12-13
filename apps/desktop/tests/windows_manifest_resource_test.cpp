@@ -103,7 +103,7 @@ int main() {
   bool ok = true;
   ok &= ExpectContains("zyndeck.rc", rc, "zyndeck.manifest");
   ok &= ExpectContains("zyndeck.rc", rc, "zyndeck_debug.manifest");
-  ok &= ExpectContains("zyndeck.rc", rc, "CROSSDESK_DEBUG");
+  ok &= ExpectContains("zyndeck.rc", rc, "ZYNDECK_DEBUG");
   ok &= ExpectContains("zyndeck.rc", rc, "RT_MANIFEST");
   ok &= ExpectContains("zyndeck_portable.rc", portable_rc,
                        "zyndeck_portable.manifest");
@@ -134,7 +134,7 @@ int main() {
                        "apps/desktop/resources/windows/zyndeck_session_helper.rc");
   ok &= ExpectContains("apps/desktop/xmake/targets.lua", targets,
                        "apps/desktop/resources/windows/wgc_plugin.rc");
-  ok &= ExpectContains("apps/desktop/xmake/targets.lua", targets, "CROSSDESK_PORTABLE");
+  ok &= ExpectContains("apps/desktop/xmake/targets.lua", targets, "ZYNDECK_PORTABLE");
   ok &= ExpectContains("zyndeck.manifest", manifest,
                        "level=\"requireAdministrator\"");
   ok &= ExpectContains("zyndeck.manifest", manifest,

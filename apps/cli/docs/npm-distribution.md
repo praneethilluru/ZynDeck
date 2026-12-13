@@ -116,7 +116,7 @@ npx --yes --offline \
 
 也可先 `npm install --ignore-scripts` 安装这两个本地 tarball，再使用安装目录中的 `zyndeck-cli`。验证交互观看需要真实 TTY 与授权的被控端，doctor 不会建立远程连接。
 
-Pi 等宿主应直接启动原生程序以可靠控制进程和专用密码描述符。全局安装后，用 `zyndeck-cli --print-binary-path` 获取路径，再将该路径设为 `CROSSDESK_CLI`；不要把整条 npx 命令放进此变量。
+Pi 等宿主应直接启动原生程序以可靠控制进程和专用密码描述符。全局安装后，用 `zyndeck-cli --print-binary-path` 获取路径，再将该路径设为 `ZYNDECK_CLI`；不要把整条 npx 命令放进此变量。
 
 ## CI 与发布
 
@@ -163,7 +163,7 @@ git push origin cli-v0.2.1
 | npm 字段 | 值 |
 | --- | --- |
 | Organization or user | `kunkundi`（GitHub 仓库所有者，不是 npm scope） |
-| Repository | `crossdesk` |
+| Repository | `zyndeck` |
 | Workflow filename | `release-cli.yml`（只填写文件名） |
 | Environment name | `npm` |
 | Allowed actions | 勾选 **Allow npm publish**；本流程不需要 **Allow npm dist-tag** |

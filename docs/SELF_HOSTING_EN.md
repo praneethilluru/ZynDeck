@@ -20,14 +20,14 @@ Edit `.env` in a text editor and complete these values before starting the servi
 
 | Variable | Value |
 | --- | --- |
-| `CROSSDESK_IMAGE` | A fixed release tag matching the configuration |
+| `ZYNDECK_IMAGE` | A fixed release tag matching the configuration |
 | `EXTERNAL_IP` / `INTERNAL_IP` | Your actual public / private server IPs |
-| `CROSSDESK_SERVER_PORT` | Signaling port, e.g. `9099` |
+| `ZYNDECK_SERVER_PORT` | Signaling port, e.g. `9099` |
 | `COTURN_PORT` | Relay port, e.g. `3478` |
 | `MIN_PORT` / `MAX_PORT` | TURN media port range |
 | `COTURN_AUTH_SECRET` | Secret shared by signaling and Coturn; never enter it in clients |
 | `COTURN_STATELESS_NONCE_SECRET` | A separately generated, persistent nonce secret |
-| `CROSSDESK_DATA_DIR` / `CROSSDESK_LOG_DIR` | Persistent data, certificate, and log locations |
+| `ZYNDECK_DATA_DIR` / `ZYNDECK_LOG_DIR` | Persistent data, certificate, and log locations |
 
 Generate each secret separately with `openssl rand -hex 32`. Allow signaling TCP, relay TCP/UDP, and the selected media UDP range through the firewall and cloud security group. Mounts and networking are defined in the [official Compose file](https://github.com/zyndeck/zyndeck-server/blob/admin-dashboard/compose.yaml).
 

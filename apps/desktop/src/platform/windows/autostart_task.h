@@ -8,8 +8,8 @@ namespace crossdesk::platform {
 
 // Keep this in sync with crossdesk.rc and crossdesk_portable.rc. Elevating a
 // portable build manually must not change its normal login startup policy.
-#if !defined(CROSSDESK_DEBUG) && \
-    (!defined(CROSSDESK_PORTABLE) || !CROSSDESK_PORTABLE)
+#if !defined(ZYNDECK_DEBUG) && \
+    (!defined(ZYNDECK_PORTABLE) || !ZYNDECK_PORTABLE)
 inline constexpr bool kAutostartRequiresElevation = true;
 #else
 inline constexpr bool kAutostartRequiresElevation = false;

@@ -57,7 +57,7 @@ zyndeck-cli 123456789 --server your-server.example --port 9099
 | `--zoom 1..32\|native` | Fit zoom or native detail |
 | `--cell-aspect auto\|0.2..2` | Character width/height |
 
-Proxy credentials: env `CROSSDESK_NETWORK_PROXY`, `CROSSDESK_PROXY_USERNAME`, `CROSSDESK_PROXY_PASSWORD` (preferred over embedding secrets in the URL).
+Proxy credentials: env `ZYNDECK_NETWORK_PROXY`, `ZYNDECK_PROXY_USERNAME`, `ZYNDECK_PROXY_PASSWORD` (preferred over embedding secrets in the URL).
 
 Other commands:
 
@@ -92,7 +92,7 @@ From the repository root:
 
 ```sh
 ./apps/cli/scripts/prepare-deps.sh
-xmake f -y --CROSSDESK_BUILD_DESKTOP=n --CROSSDESK_BUILD_CLI=y --USE_CUDA=n -m release
+xmake f -y --ZYNDECK_BUILD_DESKTOP=n --ZYNDECK_BUILD_CLI=y --USE_CUDA=n -m release
 xmake build zyndeck-cli
 xmake run zyndeck-cli doctor --json
 ```

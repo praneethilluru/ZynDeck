@@ -13,11 +13,11 @@
 #include <stdexcept>
 #include <vector>
 
-#ifndef CROSSDESK_UPDATE_PUBLIC_KEY
-#define CROSSDESK_UPDATE_PUBLIC_KEY ""
+#ifndef ZYNDECK_UPDATE_PUBLIC_KEY
+#define ZYNDECK_UPDATE_PUBLIC_KEY ""
 #endif
-#ifndef CROSSDESK_VERSION
-#define CROSSDESK_VERSION "0.0.0"
+#ifndef ZYNDECK_VERSION
+#define ZYNDECK_VERSION "0.0.0"
 #endif
 
 namespace crossdesk::updater {
@@ -69,8 +69,8 @@ std::string ExpectedFilename(const std::string& platform, const std::string& ver
 }
 }  // namespace
 
-std::string PublicKey() { return CROSSDESK_UPDATE_PUBLIC_KEY; }
-std::string BuildVersion() { return CROSSDESK_VERSION; }
+std::string PublicKey() { return ZYNDECK_UPDATE_PUBLIC_KEY; }
+std::string BuildVersion() { return ZYNDECK_VERSION; }
 std::string PathUtf8(const fs::path& path) { return path.u8string(); }
 
 Artifact VerifyEnvelope(const std::string& envelope, const std::string& public_key,

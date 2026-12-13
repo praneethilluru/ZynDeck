@@ -2,7 +2,7 @@
 
 #include "screen_capturer_wayland_build.h"
 
-#if !CROSSDESK_WAYLAND_BUILD_ENABLED
+#if !ZYNDECK_WAYLAND_BUILD_ENABLED
 #error \
     "Wayland capturer requires USE_WAYLAND=true and Wayland development headers"
 #endif

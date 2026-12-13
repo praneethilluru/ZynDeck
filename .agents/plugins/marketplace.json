@@ -8,7 +8,7 @@
       "name": "zyndeck",
       "source": {
         "source": "local",
-        "path": "./plugins/crossdesk"
+        "path": "./plugins/zyndeck"
       },
       "policy": {
         "installation": "AVAILABLE",

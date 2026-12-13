@@ -220,7 +220,7 @@ void ConfigureMainCapturePage(
 
 #if _WIN32
   window->set_custom_titlebar(false);
-#if CROSSDESK_PORTABLE
+#if ZYNDECK_PORTABLE
   window->set_portable_service_settings_visible(true);
 #endif
 #elif defined(__linux__)

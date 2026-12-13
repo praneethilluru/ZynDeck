@@ -15,8 +15,8 @@ function main(plat, arch, configfile)
         plat = plat,
         arch = arch,
         mode = "release",
-        CROSSDESK_BUILD_DESKTOP = false,
-        CROSSDESK_BUILD_CLI = true,
+        ZYNDECK_BUILD_DESKTOP = false,
+        ZYNDECK_BUILD_CLI = true,
         USE_CUDA = false,
         policies = "package.librarydeps.strict_compatibility"
     }
