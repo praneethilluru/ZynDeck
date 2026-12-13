@@ -239,7 +239,7 @@ jobs:
       VERSION_NUM: ${{ needs.prepare-version.outputs.version }}
       MACOSX_DEPLOYMENT_TARGET: "14.0"
       EXPECTED_MACOS_SDK: "26.5"
-      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.sign_macos) }}
+      MACOS_SIGNING_EXPLICIT: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_macos }}
     strategy:
       fail-fast: false
       matrix:
@@ -258,8 +258,8 @@ jobs:
             package_script: ./apps/desktop/scripts/macos/pkg_arm64.sh
 
     steps:
-      - name: Validate macOS signing secrets
-        if: env.MACOS_SIGNING_REQUIRED == 'true'
+      - name: Check macOS signing secrets
+        id: macos_signing_config
         shell: bash
         env:
           MACOS_APP_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_APP_CERTIFICATE_P12_BASE64 }}
@@ -273,11 +273,21 @@ jobs:
           for name in MACOS_APP_CERTIFICATE_P12_BASE64 MACOS_INSTALLER_CERTIFICATE_P12_BASE64 \
             MACOS_P12_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
             if [[ -z "${!name:-}" ]]; then
-              echo "::error::Missing required Actions secret: ${name}"
               missing=1
+              if [[ "${MACOS_SIGNING_EXPLICIT}" == "true" ]]; then
+                echo "::error::Missing required Actions secret: ${name}"
+              fi
             fi
           done
-          exit "$missing"
+          if (( missing == 0 )); then
+            echo "enabled=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+            if [[ "${MACOS_SIGNING_EXPLICIT}" == "true" ]]; then
+              exit 1
+            fi
+            echo "macOS signing secrets not configured; packaging unsigned .pkg."
+          fi
 
       - name: Select Xcode 26.6
         shell: bash
@@ -330,7 +340,7 @@ jobs:
 
       - name: Import Developer ID certificates and notarization credentials
         id: macos_signing
-        if: env.MACOS_SIGNING_REQUIRED == 'true'
+        if: steps.macos_signing_config.outputs.enabled == 'true'
         shell: bash
         env:
           MACOS_APP_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_APP_CERTIFICATE_P12_BASE64 }}
@@ -366,7 +376,7 @@ jobs:
 
       - name: Notarize and staple macOS installer
         id: macos_notarization
-        if: env.MACOS_SIGNING_REQUIRED == 'true'
+        if: steps.macos_signing_config.outputs.enabled == 'true'
         timeout-minutes: 65
         shell: bash
         env:
@@ -378,7 +388,7 @@ jobs:
             "zyndeck-macos-${{ matrix.arch }}-${VERSION_NUM}.pkg"
 
       - name: Upload macOS notarization diagnostics
-        if: always() && env.MACOS_SIGNING_REQUIRED == 'true'
+        if: always() && steps.macos_signing_config.outputs.enabled == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: macos-notarization-${{ matrix.arch }}-${{ env.VERSION_NUM }}
@@ -387,7 +397,7 @@ jobs:
           retention-days: 14
 
       - name: Preserve signed installer after notarization failure
-        if: failure() && env.MACOS_SIGNING_REQUIRED == 'true' && steps.macos_package.outcome == 'success'
+        if: failure() && steps.macos_signing_config.outputs.enabled == 'true' && steps.macos_package.outcome == 'success'
         uses: actions/upload-artifact@v6
         with:
           name: macos-pending-notarization-${{ matrix.arch }}-${{ env.VERSION_NUM }}
@@ -408,7 +418,7 @@ jobs:
           cp zyndeck-macos-${{ matrix.arch }}-${{ env.VERSION_NUM }}.pkg release/
 
       - name: Remove macOS signing credentials
-        if: always() && env.MACOS_SIGNING_REQUIRED == 'true'
+        if: always() && steps.macos_signing_config.outputs.enabled == 'true'
         shell: bash
         run: |
           security delete-keychain "${RUNNER_TEMP}/zyndeck-macos-signing/signing.keychain-db" 2>/dev/null || true
