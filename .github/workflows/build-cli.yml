@@ -11,8 +11,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    if: matrix.runner != 'macos-15-intel' || !startsWith(github.ref, 'refs/heads/') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:

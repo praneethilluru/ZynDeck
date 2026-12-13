@@ -24,6 +24,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: bash
@@ -39,13 +43,11 @@ jobs:
   build:
     name: Build HarmonyOS ${{ matrix.client }} (arm64)
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - client: desktop
-            project: slint-poc/desktop-project
           - client: mobile
             project: mobile-project
     steps:

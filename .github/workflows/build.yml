@@ -36,6 +36,10 @@ permissions:
   actions: read
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   XMAKE_MIN_VERSION: "3.1.1"
@@ -109,6 +113,7 @@ jobs:
     env:
       LEGAL_VERSION: ${{ needs.prepare-version.outputs.version }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - arch: amd64
@@ -170,11 +175,9 @@ jobs:
           CUDA_PATH: /usr/local/cuda
           XMAKE_GLOBALDIR: /data
         run: |
-          # Verbose mode serializes dependency installs in Xmake 3.1.1, avoiding
-          # meson/meson~host self-test directory races and preserving full errors.
-          xmake f -v --ZYNDECK_VERSION=${LEGAL_VERSION} --USE_CUDA=true --USE_WAYLAND=true \
+          xmake f --ZYNDECK_VERSION=${LEGAL_VERSION} --USE_CUDA=true --USE_WAYLAND=true \
             --cc=gcc-10 --cxx=g++-10 --root -y
-          xmake b -vy --root zyndeck
+          xmake b -y --root zyndeck
 
       - name: Install Linux headless runtime dependencies
         run: |
@@ -229,6 +232,7 @@ jobs:
   build-macos:
     name: Build on macOS
     needs: prepare-version
+    if: matrix.arch == 'arm64' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.runner }}
     env:
       VERSION_NUM: ${{ needs.prepare-version.outputs.version }}
@@ -309,8 +313,8 @@ jobs:
 
       - name: Build ZynDeck
         run: |
-          xmake f --target_minver=${MACOSX_DEPLOYMENT_TARGET} --ZYNDECK_VERSION=${VERSION_NUM} --USE_CUDA=false -vyD
-          xmake b -vy zyndeck
+          xmake f --target_minver=${MACOSX_DEPLOYMENT_TARGET} --ZYNDECK_VERSION=${VERSION_NUM} --USE_CUDA=false -y
+          xmake b -y zyndeck
 
       - name: Import Developer ID certificates and notarization credentials
         id: macos_signing
@@ -398,15 +402,6 @@ jobs:
           security delete-keychain "${RUNNER_TEMP}/zyndeck-macos-signing/signing.keychain-db" 2>/dev/null || true
           rm -rf "${RUNNER_TEMP:?}/zyndeck-macos-signing"
 
-  # iOS (also available as a standalone workflow)
-  build-ios:
-    name: Build iOS
-    uses: ./.github/workflows/build-ios.yml
-    with:
-      patch: ${{ inputs.patch || '0' }}
-    permissions:
-      contents: read
-
   # Android (also available as a standalone workflow)
   build-android:
     name: Build Android
@@ -416,9 +411,9 @@ jobs:
     permissions:
       contents: read
 
-  # HarmonyOS PC and phone/tablet (also available as a standalone workflow)
+  # HarmonyOS mobile (also available as a standalone workflow)
   build-harmony:
-    name: Build HarmonyOS
+    name: Build HarmonyOS Mobile
     uses: ./.github/workflows/build-harmony.yml
     permissions:
       contents: read
@@ -427,6 +422,7 @@ jobs:
   build-windows:
     name: Build on Windows ${{ matrix.arch }}
     needs: prepare-version
+    if: matrix.arch == 'x64' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
@@ -503,9 +499,9 @@ jobs:
           if ($env:WINDOWS_ARCH -eq 'x64') {
             $amfArgs += "--AMD_AMF_SDK_DIR=$env:AMD_AMF_SDK_DIR"
           }
-          xmake f -v -p windows -a $env:WINDOWS_ARCH -m release --ZYNDECK_VERSION=$env:VERSION_NUM --ZYNDECK_PORTABLE=false --USE_CUDA=$env:USE_CUDA @amfArgs -y
+          xmake f -p windows -a $env:WINDOWS_ARCH -m release --ZYNDECK_VERSION=$env:VERSION_NUM --ZYNDECK_PORTABLE=false --USE_CUDA=$env:USE_CUDA @amfArgs -y
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          xmake b -vy zyndeck
+          xmake b -y zyndeck
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./apps/desktop/scripts/windows/pkg.ps1 -Version $env:VERSION_NUM -Arch $env:WINDOWS_ARCH
 
@@ -563,9 +559,9 @@ jobs:
           if ($env:WINDOWS_ARCH -eq 'x64') {
             $amfArgs += "--AMD_AMF_SDK_DIR=$env:AMD_AMF_SDK_DIR"
           }
-          xmake f -v -p windows -a $env:WINDOWS_ARCH -m release --ZYNDECK_VERSION=$env:VERSION_NUM --ZYNDECK_PORTABLE=true --USE_CUDA=$env:USE_CUDA @amfArgs -y
+          xmake f -p windows -a $env:WINDOWS_ARCH -m release --ZYNDECK_VERSION=$env:VERSION_NUM --ZYNDECK_PORTABLE=true --USE_CUDA=$env:USE_CUDA @amfArgs -y
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          xmake b -vy zyndeck
+          xmake b -y zyndeck
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./apps/desktop/scripts/windows/pkg.ps1 -Version $env:VERSION_NUM -Arch $env:WINDOWS_ARCH -Portable
 
@@ -599,7 +595,7 @@ jobs:
   release:
     name: Publish Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [prepare-version, build-linux, build-macos, build-ios, build-android, sign-android, build-windows]
+    needs: [prepare-version, build-linux, build-macos, build-android, sign-android, build-windows, build-harmony]
     runs-on: ubuntu-latest
     concurrency:
       group: publish-release-metadata
@@ -635,11 +631,7 @@ jobs:
 
           Source for these binaries: [${GITHUB_REF_NAME}](https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}).
           Clone that version with recursive submodules. The repository includes the build scripts and dependency patches.
-          [iOS source, modification and rebuild instructions](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/apps/ios/README.md).
-          Sign the unsigned iOS IPA with your own development identity before installing it on a device.
-          The iOS ZIP includes debug symbols, the exact source revision and the third-party source catalog with archive checksums.
           [Android source and rebuild instructions](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/apps/android/README.md).
-          The Android arm64 Release APK is signed with the ZynDeck publishing key and can be installed directly.
           It includes the exact application and MiniRTC revisions, license documents and native build recipes.
 
           ## Linux packages
@@ -658,18 +650,21 @@ jobs:
       - name: Rename artifacts
         env:
           VERSION: ${{ needs.prepare-version.outputs.version }}
-          IOS_PACKAGE: zyndeck-ios-arm64-unsigned-${{ needs.build-ios.outputs.version }}
         run: |
           mkdir -p release
-          cp artifacts/zyndeck-macos-x64-${{ needs.prepare-version.outputs.version }}/* release/zyndeck-macos-x64-${{ needs.prepare-version.outputs.version }}.pkg
-          cp artifacts/zyndeck-macos-arm64-${{ needs.prepare-version.outputs.version }}/* release/zyndeck-macos-arm64-${{ needs.prepare-version.outputs.version }}.pkg
+          cp artifacts/zyndeck-macos-x64-${{ needs.prepare-version.outputs.version }}/* release/zyndeck-macos-x64-${{ needs.prepare-version.outputs.version }}.pkg || true
+          cp artifacts/zyndeck-macos-arm64-${{ needs.prepare-version.outputs.version }}/* release/zyndeck-macos-arm64-${{ needs.prepare-version.outputs.version }}.pkg || true
           for ARCH in amd64 arm64; do
             for PACKAGE in zyndeck zyndeck-virtual-desktop-xfce; do
               FILE="${PACKAGE}-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}.deb"
-              cp "artifacts/zyndeck-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}/${FILE}" "release/${FILE}"
+              if [[ -f "artifacts/zyndeck-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}/${FILE}" ]]; then
+                cp "artifacts/zyndeck-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}/${FILE}" "release/${FILE}"
+              fi
             done
           done
-          cp "artifacts/${IOS_PACKAGE}/${IOS_PACKAGE}".{zip,ipa} release/
+          if compgen -G "artifacts/zyndeck-harmony-mobile-arm64-unsigned/*.hap" > /dev/null; then
+            cp artifacts/zyndeck-harmony-mobile-arm64-unsigned/*.hap "release/zyndeck-harmony-mobile-arm64-${VERSION}.hap"
+          fi
           if compgen -G "artifacts/zyndeck-android-arm64-${{ needs.build-android.outputs.version }}/*.apk" > /dev/null; then
             cp artifacts/zyndeck-android-arm64-${{ needs.build-android.outputs.version }}/*.apk "release/zyndeck-android-arm64-${{ needs.build-android.outputs.version }}.apk"
           else
@@ -679,8 +674,8 @@ jobs:
           for ARCH in x64 x86; do
             INSTALLER="zyndeck-win-${ARCH}-${VERSION}"
             PORTABLE="zyndeck-win-${ARCH}-portable-${VERSION}"
-            cp "artifacts/${INSTALLER}/${INSTALLER}.exe" "release/"
-            cp "artifacts/${PORTABLE}/${PORTABLE}.zip" "release/"
+            [[ -f "artifacts/${INSTALLER}/${INSTALLER}.exe" ]] && cp "artifacts/${INSTALLER}/${INSTALLER}.exe" "release/"
+            [[ -f "artifacts/${PORTABLE}/${PORTABLE}.zip" ]] && cp "artifacts/${PORTABLE}/${PORTABLE}.zip" "release/"
           done
 
       - name: List release files

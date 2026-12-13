@@ -3285,7 +3285,7 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     SyncMainWindow();
   });
   main->on_send_wol([](slint::SharedString mac_address) {
-    return lan::LanDiscovery::SendWakeOnLan(std::string(mac_address));
+    lan::LanDiscovery::SendWakeOnLan(std::string(mac_address));
   });
   main->on_recent_open_files([this](slint::SharedString id) {
     OpenFileManager(std::string(id));
