@@ -232,7 +232,6 @@ jobs:
   build-macos:
     name: Build on macOS
     needs: prepare-version
-    if: matrix.arch == 'arm64' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.runner }}
     env:
       VERSION_NUM: ${{ needs.prepare-version.outputs.version }}
@@ -242,19 +241,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: x64
-            binary_arch: x86_64
-            runner: macos-26-intel
-            cache-key: intel-macos26-xcode26.6-min14
-            out-dir: ./build/macosx/x86_64/release/zyndeck
-            package_script: ./apps/desktop/scripts/macos/pkg_x64.sh
-          - arch: arm64
-            binary_arch: arm64
-            runner: macos-26
-            cache-key: arm-macos26-xcode26.6-min14
-            out-dir: ./build/macosx/arm64/release/zyndeck
-            package_script: ./apps/desktop/scripts/macos/pkg_arm64.sh
+        include: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && fromJSON('[{"arch":"x64","binary_arch":"x86_64","runner":"macos-26-intel","cache-key":"intel-macos26-xcode26.6-min14","out-dir":"./build/macosx/x86_64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_x64.sh"},{"arch":"arm64","binary_arch":"arm64","runner":"macos-26","cache-key":"arm-macos26-xcode26.6-min14","out-dir":"./build/macosx/arm64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_arm64.sh"}]') || fromJSON('[{"arch":"arm64","binary_arch":"arm64","runner":"macos-26","cache-key":"arm-macos26-xcode26.6-min14","out-dir":"./build/macosx/arm64/release/zyndeck","package_script":"./apps/desktop/scripts/macos/pkg_arm64.sh"}]') }}
 
     steps:
       - name: Validate macOS signing secrets
@@ -422,17 +409,10 @@ jobs:
   build-windows:
     name: Build on Windows ${{ matrix.arch }}
     needs: prepare-version
-    if: matrix.arch == 'x64' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: x64
-            cuda: "true"
-            cache: intel
-          - arch: x86
-            cuda: "false"
-            cache: x86
+        include: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && fromJSON('[{"arch":"x64","cuda":"true","cache":"intel"},{"arch":"x86","cuda":"false","cache":"x86"}]') || fromJSON('[{"arch":"x64","cuda":"true","cache":"intel"}]') }}
     runs-on: windows-2022
     env:
       VERSION_NUM: ${{ needs.prepare-version.outputs.version }}
