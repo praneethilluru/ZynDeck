@@ -3047,8 +3047,9 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
   });
   main->on_open_manual_download([this] {
     const auto& latest = update_checker_->latest();
-    OpenUrl(latest && !latest->download_url.empty() ? latest->download_url
-                                                   : "https://zyndeck.io");
+    OpenUrl(latest && !latest->download_url.empty()
+                ? latest->download_url
+                : "https://github.com/praneethilluru/ZynDeck/releases");
   });
   main->on_open_download([this, main] {
 #if ZYNDECK_HAS_UPDATER
@@ -3303,7 +3304,8 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
     } catch (...) {
     }
     const std::string uri = lan::LanDiscovery::BuildPairingUri(
-        local_id, lan_ip, lan_port, ClientPlatform(), password_saved_);
+        local_id, lan_ip, lan_port, HostPlatformName(ClientPlatform()),
+        password_saved_);
     for (const auto& w : {ui_->main, ui_->wall}) {
       w->set_qr_pairing_uri(UiText(uri));
     }
@@ -5220,8 +5222,8 @@ void GuiApplication::SyncMainWindow() {
         } catch (...) {
         }
       }
-      ui_->lan_discovery.Start(client_id_, local_host_name_, ClientPlatform(),
-                               lan_port);
+      ui_->lan_discovery.Start(client_id_, GetHostName(),
+                               HostPlatformName(ClientPlatform()), lan_port);
       ui_->lan_discovery_started = true;
     }
     if (now - ui_->last_studio_sync >= 750ms) {
