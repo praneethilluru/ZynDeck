@@ -1,0 +1,3 @@
+- insert:
+    - id: zyndeck-sidebar
+      name: '@zyndeck/dsh-zyndeck-sidebar'

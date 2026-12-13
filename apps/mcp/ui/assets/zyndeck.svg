@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="zdBg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#131A26"/>
+    </linearGradient>
+    <linearGradient id="zdAccent" x1="24" y1="24" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#zdBg)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M26 42C26 35.373 31.373 30 38 30H72V40H38C36.895 40 36 40.895 36 42V66H26V42Z" fill="url(#zdAccent)"/>
+  <path d="M102 86C102 92.627 96.627 98 90 98H56V88H90C91.105 88 92 87.105 92 86V62H102V86Z" fill="url(#zdAccent)"/>
+  <path d="M40 46H88L46 82H88" stroke="url(#zdAccent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="34" r="6" fill="#38BDF8"/>
+  <circle cx="32" cy="94" r="6" fill="#818CF8"/>
+</svg>

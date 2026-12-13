@@ -1,0 +1,19 @@
+{
+  "name": "@zyndeck/cli",
+  "version": "0.2.0",
+  "private": true,
+  "description": "ZynDeck remote desktop controller for the terminal",
+  "license": "GPL-3.0-only",
+  "author": "Praneeth Reddy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zyndeck/zyndeck.git",
+    "directory": "apps/cli"
+  },
+  "homepage": "https://github.com/zyndeck/zyndeck#readme",
+  "bugs": { "url": "https://github.com/zyndeck/zyndeck/issues" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "pack:npm": "node scripts/pack-npm.cjs"
+  }
+}

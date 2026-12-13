@@ -1,0 +1,39 @@
+import { Palette } from "std-widgets.slint";
+
+export global UiTheme {
+    in-out property <ColorScheme> color-scheme <=> Palette.color-scheme;
+    private property <color> fluent-background: Palette.background;
+    out property <bool> dark: color-scheme == ColorScheme.unknown
+        ? fluent-background.red < 128 : color-scheme == ColorScheme.dark;
+
+    // ZynDeck Dark-Slate Studio Palette (#0B0F17 canvas, #131A26 cards, #38BDF8/#6366F1 accents)
+    out property <color> surface: pick(#ffffff, #131a26);
+    out property <color> panel: pick(#f8fafc, #0f1521);
+    out property <color> text: primary-text(#1e293b);
+    out property <color> muted-text: secondary-text(#64748b);
+    out property <color> disabled-text: inactive-text(#94a3b8);
+    out property <color> failure-text: pick(#dc2626, #f87171);
+    out property <color> danger-text: pick(#b91c1c, #fca5a5);
+
+    public pure function pick(day: color, night: color) -> color {
+        return self.dark ? night : day;
+    }
+
+    public pure function primary-text(day: color) -> color { return pick(day, #f1f5f9); }
+    public pure function secondary-text(day: color) -> color { return pick(day, #94a3b8); }
+    public pure function inactive-text(day: color) -> color { return pick(day, #64748b); }
+    public pure function error-text(day: color) -> color { return pick(day, #f87171); }
+    public pure function subtle-text(day: color) -> color { return pick(day, #94a3b8); }
+    public pure function accent-text(day: color) -> color { return pick(day, #38bdf8); }
+    public pure function indigo-text(day: color) -> color { return pick(day, #818cf8); }
+    public pure function success-text(day: color) -> color { return pick(day, #34d399); }
+    public pure function warning-text(day: color) -> color { return pick(day, #fbbf24); }
+
+    public pure function neutral-fill(day: color) -> color { return pick(day, #1a2334); }
+    public pure function accent-fill(day: color) -> color { return pick(day, #11263c); }
+    public pure function indigo-fill(day: color) -> color { return pick(day, #1e2246); }
+    public pure function success-fill(day: color) -> color { return pick(day, #0e2e26); }
+    public pure function warning-fill(day: color) -> color { return pick(day, #2e2411); }
+    public pure function error-fill(day: color) -> color { return pick(day, #351921); }
+    public pure function scrim(day: color) -> color { return pick(day, #05080ecc); }
+}

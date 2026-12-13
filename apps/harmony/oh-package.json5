@@ -1,0 +1,7 @@
+{
+  "modelVersion": "6.0.0",
+  "name": "zyndeck-harmony",
+  "version": "0.1.0",
+  "description": "ZynDeck for HarmonyOS PC and phone",
+  "dependencies": {}
+}

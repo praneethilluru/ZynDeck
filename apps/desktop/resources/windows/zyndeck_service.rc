@@ -1,0 +1,4 @@
+#define CROSSDESK_FILE_DESCRIPTION "ZynDeck Service"
+#define CROSSDESK_ORIGINAL_FILENAME "zyndeck_service.exe"
+
+#include "version_info.rcinc"

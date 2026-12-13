@@ -1,0 +1,20 @@
+{
+  "name": "zyndeck",
+  "interface": {
+    "displayName": "ZynDeck agent skills"
+  },
+  "plugins": [
+    {
+      "name": "zyndeck",
+      "source": {
+        "source": "local",
+        "path": "./plugins/crossdesk"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
